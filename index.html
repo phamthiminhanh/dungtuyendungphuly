@@ -689,7 +689,7 @@
                         <div class="pt-2">
                             <button type="submit" id="btn-submit-application" class="btn-shimmer w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 hover:from-red-700 hover:to-amber-600 text-white font-black text-base sm:text-xl shadow-xl shadow-orange-500/30 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-3">
                                 <i class="fa-solid fa-paper-plane"></i>
-                                <span>GỬI HỒ SƠ ĐĂNG KÝ NGAY</span>
+                                <span>GỬI HỒ SƠ ĐĂNG KÝ ĐI LÀM</span>
                             </button>
                             <p id="cloud-sync-hint" class="text-center text-[11px] font-semibold text-emerald-700 mt-2 flex items-center justify-center gap-1.5">
                                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -988,6 +988,14 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="btn-toggle-sound" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-deep-950 font-black text-xs sm:text-sm flex items-center gap-1.5 shadow transition-colors">
+                    <i id="sound-toggle-icon" class="fa-solid fa-bell"></i>
+                    <span id="sound-toggle-label">Chuông báo: BẬT</span>
+                </button>
+                <button type="button" id="btn-test-sound" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow transition-colors">
+                    <i class="fa-solid fa-volume-high"></i>
+                    <span>Nghe thử chuông (5s)</span>
+                </button>
                 <button type="button" id="btn-export-csv" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow">
                     <i class="fa-solid fa-file-excel"></i>
                     <span>Xuất file Excel (CSV)</span>
@@ -1110,6 +1118,36 @@
         </div>
     </div>
 
+    <!-- REALTIME NEW APPLICANT TOAST NOTIFICATION -->
+    <div id="new-applicant-toast" class="fixed top-20 right-4 z-[60] hidden max-w-sm w-[calc(100vw-2rem)] bg-deep-950 text-white border-2 border-amber-400 rounded-2xl p-4 shadow-2xl transition-all duration-300">
+        <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-amber-400 text-deep-950 flex items-center justify-center font-black shrink-0">
+                    <i class="fa-solid fa-bell animate-wiggle"></i>
+                </span>
+                <div>
+                    <span class="inline-block px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-black uppercase">Hồ sơ mới vừa đăng ký!</span>
+                    <h4 id="toast-applicant-name" class="text-sm font-black text-white mt-0.5"></h4>
+                </div>
+            </div>
+            <button type="button" id="btn-close-toast" class="text-slate-400 hover:text-white text-sm p-1">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <p id="toast-applicant-detail" class="text-xs text-slate-300 mt-2 leading-relaxed"></p>
+        <div class="mt-3 flex items-center gap-2">
+            <a id="toast-call-link" href="tel:0828223786" class="flex-1 py-2 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs text-center">
+                <i class="fa-solid fa-phone mr-1"></i> Gọi ngay
+            </a>
+            <button type="button" id="toast-view-admin-btn" class="flex-1 py-2 px-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-deep-950 font-black text-xs">
+                Xem hồ sơ
+            </button>
+            <button type="button" id="toast-stop-ring-btn" class="py-2 px-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs shrink-0" title="Ngắt tiếng chuông reo">
+                <i class="fa-solid fa-bell-slash mr-1"></i> Tắt chuông
+            </button>
+        </div>
+    </div>
+
     <!-- JAVASCRIPT MODULE: Firebase Firestore Cloud Sync + Marquee, Typewriter, Counters, Live Ticker, Jobs & Admin Logic -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -1118,14 +1156,205 @@
 
         // Initialize Firebase using runtime environment globals
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'dung-tuyen-dung-chau-son';
+        const STORAGE_BACKUP_KEY = `dung_td_applicants_backup_${appId}`;
+        const STORAGE_PASS_KEY = `dung_td_admin_pass_${appId}`;
         let db = null;
         let auth = null;
         let currentUser = null;
         let cloudApplicantsList = [];
+        let backupApplicantsList = loadBackupApplicants();
         let unsubscribeApplicants = null;
         let unsubscribeAdminConfig = null;
-        let adminPassword = window._cachedAdminPass || '0828223786';
+        let adminPassword = loadBackupPassword();
         let pendingDeleteDocId = null;
+        let isInitialApplicantsLoaded = false;
+        const knownApplicantIds = new Set();
+
+        function loadBackupApplicants() {
+            try {
+                const raw = window.localStorage.getItem(STORAGE_BACKUP_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function saveBackupApplicants(list) {
+            try {
+                window.localStorage.setItem(STORAGE_BACKUP_KEY, JSON.stringify(list));
+            } catch (_) {}
+        }
+
+        function loadBackupPassword() {
+            try {
+                return window.localStorage.getItem(STORAGE_PASS_KEY) || window._cachedAdminPass || '0828223786';
+            } catch (_) {
+                return window._cachedAdminPass || '0828223786';
+            }
+        }
+
+        function saveBackupPassword(pass) {
+            try {
+                window.localStorage.setItem(STORAGE_PASS_KEY, pass);
+            } catch (_) {}
+        }
+
+        // Gộp danh sách từ đám mây (Firestore) và bản sao lưu dự phòng theo mã hồ sơ (CS-xxxx) để không bao giờ mất dữ liệu
+        function getMergedApplicantsList() {
+            const byCodeMap = new Map();
+            backupApplicantsList.forEach((item) => {
+                const key = item.code || item.id;
+                if (key) byCodeMap.set(key, { ...item });
+            });
+            cloudApplicantsList.forEach((item) => {
+                const key = item.code || item.id;
+                if (key) {
+                    const prev = byCodeMap.get(key) || {};
+                    byCodeMap.set(key, { ...prev, ...item });
+                }
+            });
+            const merged = Array.from(byCodeMap.values());
+            merged.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+            return merged;
+        }
+
+        function upsertBackupApplicant(record) {
+            const key = record.code || record.id;
+            const idx = backupApplicantsList.findIndex((x) => (x.code || x.id) === key);
+            if (idx >= 0) {
+                backupApplicantsList[idx] = { ...backupApplicantsList[idx], ...record };
+            } else {
+                backupApplicantsList.unshift(record);
+            }
+            saveBackupApplicants(backupApplicantsList);
+        }
+
+        // ================= WEB AUDIO API 5-SECOND PHONE RING BELL SYSTEM =================
+        let soundAlertEnabled = true;
+        let sharedAudioCtx = null;
+        let activeRingOscillators = [];
+        let activeRingStopTimer = null;
+
+        function ensureAudioContext() {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            if (!sharedAudioCtx) {
+                sharedAudioCtx = new AudioCtx();
+            }
+            if (sharedAudioCtx.state === 'suspended') {
+                sharedAudioCtx.resume().catch(() => {});
+            }
+            return sharedAudioCtx;
+        }
+
+        function stopRingingSound() {
+            if (activeRingStopTimer) {
+                clearTimeout(activeRingStopTimer);
+                activeRingStopTimer = null;
+            }
+            activeRingOscillators.forEach((osc) => {
+                try {
+                    osc.stop();
+                    osc.disconnect();
+                } catch (_) {}
+            });
+            activeRingOscillators = [];
+        }
+
+        function playTingSound(forceTest = false) {
+            if (!soundAlertEnabled && !forceTest) return;
+            try {
+                stopRingingSound();
+                const ctx = ensureAudioContext();
+                if (!ctx) return;
+
+                const now = ctx.currentTime;
+                const totalDuration = 5.0; // Reo liên tục đúng 5 giây (5000ms)
+
+                // Tạo 2 bộ dao động tần số hài hòa tạo âm sắc chuông điện thoại ngân vang rõ nét
+                const osc1 = ctx.createOscillator();
+                const osc2 = ctx.createOscillator();
+                const masterGain = ctx.createGain();
+
+                osc1.type = 'triangle';
+                osc2.type = 'sine';
+                osc1.frequency.setValueAtTime(1046.50, now); // C6
+                osc2.frequency.setValueAtTime(1318.51, now); // E6
+
+                // Lập trình các hồi chuông reo liên tiếp trong trọn vẹn 5 giây (3 hồi reo: 0-1.35s, 1.75-3.10s, 3.50-5.00s)
+                masterGain.gain.setValueAtTime(0.0001, now);
+                const bursts = [
+                    { start: 0.0, end: 1.35 },
+                    { start: 1.75, end: 3.10 },
+                    { start: 3.50, end: 5.00 }
+                ];
+
+                bursts.forEach((b) => {
+                    const pulseStep = 0.065; // Nhịp rung chuông điện thoại
+                    for (let t = b.start; t < b.end; t += pulseStep) {
+                        const hitTime = now + t;
+                        const offTime = Math.min(now + t + pulseStep * 0.65, now + b.end);
+                        masterGain.gain.setValueAtTime(0.001, hitTime);
+                        masterGain.gain.exponentialRampToValueAtTime(0.36, hitTime + 0.01);
+                        masterGain.gain.exponentialRampToValueAtTime(0.02, offTime);
+                    }
+                    masterGain.gain.setValueAtTime(0.0001, now + b.end + 0.02);
+                });
+
+                osc1.connect(masterGain);
+                osc2.connect(masterGain);
+                masterGain.connect(ctx.destination);
+
+                osc1.start(now);
+                osc2.start(now);
+                osc1.stop(now + totalDuration + 0.05);
+                osc2.stop(now + totalDuration + 0.05);
+
+                activeRingOscillators = [osc1, osc2];
+                activeRingStopTimer = setTimeout(() => {
+                    stopRingingSound();
+                }, (totalDuration + 0.1) * 1000);
+            } catch (err) {
+                console.warn('Audio playback skipped:', err);
+            }
+        }
+
+        function showNewApplicantToast(applicant) {
+            const toast = document.getElementById('new-applicant-toast');
+            if (!toast) return;
+            const cleanPhone = String(applicant.phone || '').replace(/[^0-9]/g, '');
+            document.getElementById('toast-applicant-name').textContent = `${applicant.fullname || 'Ứng viên mới'} (${applicant.phone || ''})`;
+            document.getElementById('toast-applicant-detail').innerHTML = `Đăng ký vào: <strong class="text-amber-300">${escapeHtml(applicant.company || 'KCN Châu Sơn')}</strong> • Quê: ${escapeHtml(applicant.hometown || '')}`;
+            document.getElementById('toast-call-link').href = `tel:${cleanPhone}`;
+
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastHideTimer);
+            window._toastHideTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 14000);
+        }
+
+        function updateSoundToggleUI() {
+            const btn = document.getElementById('btn-toggle-sound');
+            const icon = document.getElementById('sound-toggle-icon');
+            const label = document.getElementById('sound-toggle-label');
+            if (!btn || !icon || !label) return;
+            if (soundAlertEnabled) {
+                btn.className = 'px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-deep-950 font-black text-xs sm:text-sm flex items-center gap-1.5 shadow transition-colors';
+                icon.className = 'fa-solid fa-bell';
+                label.textContent = 'Chuông báo: BẬT';
+            } else {
+                btn.className = 'px-3.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-300 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow transition-colors';
+                icon.className = 'fa-solid fa-bell-slash';
+                label.textContent = 'Chuông báo: TẮT';
+            }
+        }
+
+        // Unlock AudioContext on first user interaction anywhere on the page
+        ['click', 'touchstart', 'keydown'].forEach((evt) => {
+            window.addEventListener(evt, () => ensureAudioContext(), { once: true, passive: true });
+        });
 
         async function initCloudBackend() {
             try {
@@ -1173,6 +1402,7 @@
                     if (snap.exists() && snap.data().password) {
                         adminPassword = String(snap.data().password);
                         window._cachedAdminPass = adminPassword;
+                        saveBackupPassword(adminPassword);
                     }
                 },
                 (err) => {
@@ -1188,13 +1418,29 @@
                 applicantsCol,
                 (snapshot) => {
                     const items = [];
+                    let newestNewApplicant = null;
+
                     snapshot.forEach((docSnap) => {
-                        items.push({ id: docSnap.id, ...docSnap.data() });
+                        const data = { id: docSnap.id, ...docSnap.data() };
+                        items.push(data);
+                        if (!knownApplicantIds.has(docSnap.id)) {
+                            knownApplicantIds.add(docSnap.id);
+                            if (isInitialApplicantsLoaded) {
+                                newestNewApplicant = data;
+                            }
+                        }
                     });
-                    // Sort newest first in memory (RULE 2)
+                    // Sort newest first in memory (RULE 2) and sync dual storage
                     items.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
                     cloudApplicantsList = items;
+                    items.forEach((it) => upsertBackupApplicant(it));
                     renderAdminDashboard();
+
+                    if (isInitialApplicantsLoaded && newestNewApplicant) {
+                        playTingSound(false);
+                        showNewApplicantToast(newestNewApplicant);
+                    }
+                    isInitialApplicantsLoaded = true;
                 },
                 (err) => {
                     console.error('Applicants snapshot error:', err);
@@ -1881,23 +2127,34 @@
 
                 if (db && currentUser) {
                     const applicantsCol = collection(db, 'artifacts', appId, 'public', 'data', 'applicants');
-                    await addDoc(applicantsCol, {
+                    const docRef = await addDoc(applicantsCol, {
                         ...record,
                         createdAt: serverTimestamp(),
                         uid: currentUser.uid
                     });
+                    upsertBackupApplicant({ id: docRef.id, ...record });
                 } else {
-                    // Fallback in-memory list if Firestore unavailable
-                    cloudApplicantsList.unshift({ id: 'mem-' + Date.now(), ...record });
+                    // Fallback storage if Firestore unavailable
+                    const memId = 'local-' + Date.now();
+                    const memRec = { id: memId, ...record };
+                    knownApplicantIds.add(memId);
+                    upsertBackupApplicant(memRec);
                     renderAdminDashboard();
+                    playTingSound(false);
+                    showNewApplicantToast(memRec);
                 }
             } catch (err) {
                 console.error('Error saving applicant to Firestore:', err);
-                cloudApplicantsList.unshift({ id: 'mem-' + Date.now(), ...record });
+                const memId = 'local-' + Date.now();
+                const memRec = { id: memId, ...record };
+                knownApplicantIds.add(memId);
+                upsertBackupApplicant(memRec);
                 renderAdminDashboard();
+                playTingSound(false);
+                showNewApplicantToast(memRec);
             } finally {
                 submitBtn.disabled = false;
-                submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span>GỬI HỒ SƠ ĐĂNG KÝ NGAY</span>';
+                submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span>GỬI HỒ SƠ ĐĂNG KÝ ĐI LÀM</span>';
             }
 
             lastSubmittedCandidate = record;
@@ -2023,10 +2280,11 @@
         }
 
         function renderAdminDashboard() {
-            const total = cloudApplicantsList.length;
-            const pending = cloudApplicantsList.filter(a => (a.status || 'Mới đăng ký') === 'Mới đăng ký').length;
-            const contacted = cloudApplicantsList.filter(a => a.status === 'Đã gọi điện' || a.status === 'Hẹn phỏng vấn').length;
-            const hired = cloudApplicantsList.filter(a => a.status === 'Đã nhận việc').length;
+            const allApplicants = getMergedApplicantsList();
+            const total = allApplicants.length;
+            const pending = allApplicants.filter(a => (a.status || 'Mới đăng ký') === 'Mới đăng ký').length;
+            const contacted = allApplicants.filter(a => a.status === 'Đã gọi điện' || a.status === 'Hẹn phỏng vấn').length;
+            const hired = allApplicants.filter(a => a.status === 'Đã nhận việc').length;
 
             document.getElementById('stat-total').textContent = total;
             document.getElementById('stat-pending').textContent = pending;
@@ -2037,7 +2295,7 @@
             const compFilter = document.getElementById('admin-filter-company').value;
             const statusFilter = document.getElementById('admin-filter-status').value;
 
-            const filtered = cloudApplicantsList.filter(item => {
+            const filtered = allApplicants.filter(item => {
                 const matchText = !q ||
                     (item.fullname || '').toLowerCase().includes(q) ||
                     (item.phone || '').toLowerCase().includes(q) ||
@@ -2092,7 +2350,7 @@
                             <div class="text-[11px] text-slate-500 mt-0.5">Ghi chú: ${escapeHtml(app.note)}</div>
                         </td>
                         <td class="py-3.5 px-4 align-top whitespace-nowrap">
-                            <select onchange="updateApplicantStatus('${app.id}', this.value)" class="px-2.5 py-1.5 rounded-xl border text-xs font-extrabold outline-none cursor-pointer ${getStatusBadgeClass(curStatus)}">
+                            <select onchange="updateApplicantStatus('${app.id}', '${escapeHtml(app.code)}', this.value)" class="px-2.5 py-1.5 rounded-xl border text-xs font-extrabold outline-none cursor-pointer ${getStatusBadgeClass(curStatus)}">
                                 <option value="Mới đăng ký" ${curStatus === 'Mới đăng ký' ? 'selected' : ''}>🟡 Mới đăng ký</option>
                                 <option value="Đã gọi điện" ${curStatus === 'Đã gọi điện' ? 'selected' : ''}>🔵 Đã gọi điện</option>
                                 <option value="Hẹn phỏng vấn" ${curStatus === 'Hẹn phỏng vấn' ? 'selected' : ''}>🟣 Hẹn phỏng vấn</option>
@@ -2101,7 +2359,7 @@
                             </select>
                         </td>
                         <td class="py-3.5 px-4 align-top text-center">
-                            <button type="button" onclick="promptDeleteApplicant('${app.id}', '${escapeHtml(app.fullname)} (${escapeHtml(app.code)})')" class="w-8 h-8 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 inline-flex items-center justify-center transition-colors" title="Xóa hồ sơ">
+                            <button type="button" onclick="promptDeleteApplicant('${app.id}', '${escapeHtml(app.code)}', '${escapeHtml(app.fullname)} (${escapeHtml(app.code)})')" class="w-8 h-8 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 inline-flex items-center justify-center transition-colors" title="Xóa hồ sơ">
                                 <i class="fa-solid fa-trash-can text-xs"></i>
                             </button>
                         </td>
@@ -2110,40 +2368,52 @@
             }).join('');
         }
 
-        window.updateApplicantStatus = async function(docId, newStatus) {
+        let pendingDeleteCode = null;
+
+        window.updateApplicantStatus = async function(docId, code, newStatus) {
             try {
-                if (db && currentUser && !docId.startsWith('mem-')) {
+                const backupTarget = backupApplicantsList.find(a => a.code === code || a.id === docId);
+                if (backupTarget) {
+                    backupTarget.status = newStatus;
+                    saveBackupApplicants(backupApplicantsList);
+                }
+                const cloudTarget = cloudApplicantsList.find(a => a.code === code || a.id === docId);
+                if (cloudTarget) cloudTarget.status = newStatus;
+                renderAdminDashboard();
+
+                if (db && currentUser && docId && !docId.startsWith('local-') && !docId.startsWith('mem-')) {
                     const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'applicants', docId);
                     await updateDoc(docRef, { status: newStatus });
-                } else {
-                    const target = cloudApplicantsList.find(a => a.id === docId);
-                    if (target) target.status = newStatus;
-                    renderAdminDashboard();
                 }
             } catch (err) {
                 console.error('Failed to update status:', err);
             }
         };
 
-        window.promptDeleteApplicant = function(docId, label) {
+        window.promptDeleteApplicant = function(docId, code, label) {
             pendingDeleteDocId = docId;
+            pendingDeleteCode = code;
             document.getElementById('delete-target-label').textContent = label;
             document.getElementById('admin-delete-confirm-bar').classList.remove('hidden');
         };
 
         async function executeDeleteApplicant() {
-            if (!pendingDeleteDocId) return;
+            if (!pendingDeleteDocId && !pendingDeleteCode) return;
             const targetId = pendingDeleteDocId;
+            const targetCode = pendingDeleteCode;
             pendingDeleteDocId = null;
+            pendingDeleteCode = null;
             document.getElementById('admin-delete-confirm-bar').classList.add('hidden');
 
+            backupApplicantsList = backupApplicantsList.filter(a => a.code !== targetCode && a.id !== targetId);
+            saveBackupApplicants(backupApplicantsList);
+            cloudApplicantsList = cloudApplicantsList.filter(a => a.code !== targetCode && a.id !== targetId);
+            renderAdminDashboard();
+
             try {
-                if (db && currentUser && !targetId.startsWith('mem-')) {
+                if (db && currentUser && targetId && !targetId.startsWith('local-') && !targetId.startsWith('mem-')) {
                     const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'applicants', targetId);
                     await deleteDoc(docRef);
-                } else {
-                    cloudApplicantsList = cloudApplicantsList.filter(a => a.id !== targetId);
-                    renderAdminDashboard();
                 }
             } catch (err) {
                 console.error('Failed to delete applicant:', err);
@@ -2151,8 +2421,9 @@
         }
 
         function exportApplicantsToCSV() {
+            const allApplicants = getMergedApplicantsList();
             const headers = ['Mã Hồ Sơ', 'Thời Gian Nộp', 'Họ Và Tên', 'Số Điện Thoại', 'Năm Sinh', 'Giới Tính', 'Quê Quán', 'Công Ty Đăng Ký', 'Thời Gian / Ca Làm', 'Ghi Chú', 'Trạng Thái'];
-            const rows = cloudApplicantsList.map(a => [
+            const rows = allApplicants.map(a => [
                 a.code || '',
                 a.submittedAt || '',
                 a.fullname || '',
@@ -2261,6 +2532,38 @@
             document.getElementById('admin-filter-status').addEventListener('change', renderAdminDashboard);
             document.getElementById('btn-export-csv').addEventListener('click', exportApplicantsToCSV);
 
+            // Sound Alert & Realtime Toast Controls
+            document.getElementById('btn-toggle-sound').addEventListener('click', () => {
+                soundAlertEnabled = !soundAlertEnabled;
+                updateSoundToggleUI();
+                if (soundAlertEnabled) {
+                    playTingSound(true);
+                } else {
+                    stopRingingSound();
+                }
+            });
+            document.getElementById('btn-test-sound').addEventListener('click', () => {
+                playTingSound(true);
+            });
+            document.getElementById('toast-stop-ring-btn').addEventListener('click', () => {
+                stopRingingSound();
+            });
+            document.getElementById('toast-call-link').addEventListener('click', () => {
+                stopRingingSound();
+            });
+            document.getElementById('btn-close-toast').addEventListener('click', () => {
+                stopRingingSound();
+                document.getElementById('new-applicant-toast').classList.add('hidden');
+            });
+            document.getElementById('toast-view-admin-btn').addEventListener('click', () => {
+                stopRingingSound();
+                document.getElementById('new-applicant-toast').classList.add('hidden');
+                const dash = document.getElementById('admin-dashboard-modal');
+                if (dash.classList.contains('hidden')) {
+                    openAdminLoginModal();
+                }
+            });
+
             // Change Password Controls
             document.getElementById('btn-toggle-change-pass').addEventListener('click', () => {
                 document.getElementById('admin-change-pass-bar').classList.toggle('hidden');
@@ -2274,6 +2577,7 @@
                 if (newPass.length < 4) return;
                 adminPassword = newPass;
                 window._cachedAdminPass = newPass;
+                saveBackupPassword(newPass);
                 if (db && currentUser) {
                     try {
                         const configDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'admin_auth');
@@ -2290,6 +2594,7 @@
             document.getElementById('btn-confirm-delete-doc').addEventListener('click', executeDeleteApplicant);
             document.getElementById('btn-cancel-delete-doc').addEventListener('click', () => {
                 pendingDeleteDocId = null;
+                pendingDeleteCode = null;
                 document.getElementById('admin-delete-confirm-bar').classList.add('hidden');
             });
         });
