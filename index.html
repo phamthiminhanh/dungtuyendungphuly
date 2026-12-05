@@ -25,6 +25,19 @@
                 }
             }
         }
+
+        // Define poster fallback early in <head> so inline onerror never throws ReferenceError
+        window.handlePosterFallback = function(imgEl) {
+            if (!imgEl) return;
+            if (imgEl.dataset.triedAlt !== '1') {
+                imgEl.dataset.triedAlt = '1';
+                imgEl.src = '3333.jpg';
+                return;
+            }
+            imgEl.classList.add('hidden');
+            var fallbackEl = document.getElementById('rich-poster-fallback');
+            if (fallbackEl) fallbackEl.classList.remove('hidden');
+        };
     </script>
     <style>
         /* Custom Animated Effects, Marquee, Gradient Text & Shimmer */
@@ -315,26 +328,19 @@
                                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
                                     <span class="text-xs font-extrabold text-emerald-300 uppercase tracking-wider">Đại diện tuyển dụng trực tiếp</span>
                                 </div>
-                                <div class="flex items-center gap-2">
-                                    <label for="upload-poster-input" title="Tải ảnh banner của bạn từ máy" class="cursor-pointer px-2 py-0.5 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-deep-950 text-[11px] font-bold text-slate-200 transition-colors flex items-center gap-1">
-                                        <i class="fa-solid fa-camera"></i>
-                                        <span>Đổi ảnh</span>
-                                    </label>
-                                    <input type="file" id="upload-poster-input" accept="image/*" class="hidden">
-                                    <span class="text-xs font-black text-amber-400">0828.223.786</span>
-                                </div>
+                                <span class="text-xs font-black text-amber-400">0828.223.786</span>
                             </div>
 
-                            <!-- Official Poster Image Container with Rich Built-in Poster Fallback -->
+                            <!-- Official Poster Image Container (Locked to Official Banner) -->
                             <div class="btn-shimmer rounded-2xl overflow-hidden border border-white/20 shadow-lg bg-gradient-to-b from-sky-400 via-sky-200 to-emerald-100 relative">
                                 <img 
                                     id="recruiter-poster-img"
-                                    src="3333_3.jpg" 
+                                    src="3333_4.jpg" 
                                     alt="Tuyển Dụng Việc Làm Tại KCN Châu Sơn - Chị Nguyễn Dung 0828223786" 
                                     class="w-full h-auto object-cover block"
                                     onerror="handlePosterFallback(this)"
                                 >
-                                <!-- Rich Interactive Poster View (Automatically displayed if local 3333_3.jpg file is not hosted alongside HTML) -->
+                                <!-- Seamless Built-in Poster Fallback (Displays automatically if local 3333_4.jpg is not served alongside HTML) -->
                                 <div id="rich-poster-fallback" class="hidden p-4 sm:p-5 text-slate-900 relative overflow-hidden select-none">
                                     <!-- Sky & Industrial Gate Backdrop -->
                                     <div class="flex items-center justify-between gap-2 mb-2">
@@ -1687,58 +1693,11 @@
             });
         }
 
-        // Handle Recruiter Poster Fallback & Local File Upload
-        window.handlePosterFallback = function(imgEl) {
-            if (imgEl.dataset.triedAlt !== '1') {
-                imgEl.dataset.triedAlt = '1';
-                imgEl.src = '3333.jpg';
-                return;
-            }
-            imgEl.classList.add('hidden');
-            const fallbackEl = document.getElementById('rich-poster-fallback');
-            if (fallbackEl) fallbackEl.classList.remove('hidden');
-        };
-
-        function setupPosterUploader() {
-            const input = document.getElementById('upload-poster-input');
-            const imgEl = document.getElementById('recruiter-poster-img');
-            const fallbackEl = document.getElementById('rich-poster-fallback');
-
-            // Load previously saved custom poster if user uploaded one
-            try {
-                const savedPoster = localStorage.getItem('dung_tuyen_dung_poster');
-                if (savedPoster && imgEl) {
-                    imgEl.src = savedPoster;
-                    imgEl.classList.remove('hidden');
-                    if (fallbackEl) fallbackEl.classList.add('hidden');
-                }
-            } catch (e) {
-                console.error(e);
-            }
-
-            if (!input) return;
-            input.addEventListener('change', (e) => {
-                const file = e.target.files && e.target.files[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = function(evt) {
-                    const dataUrl = evt.target.result;
-                    imgEl.src = dataUrl;
-                    imgEl.classList.remove('hidden');
-                    if (fallbackEl) fallbackEl.classList.add('hidden');
-                    try {
-                        localStorage.setItem('dung_tuyen_dung_poster', dataUrl);
-                    } catch (err) {
-                        console.warn('Ảnh dung lượng lớn nên chỉ hiển thị tạm thời:', err);
-                    }
-                };
-                reader.readAsDataURL(file);
-            });
-        }
-
         // Init Everything
         window.addEventListener('DOMContentLoaded', () => {
-            setupPosterUploader();
+            try {
+                localStorage.removeItem('dung_tuyen_dung_poster');
+            } catch (e) {}
             startTypewriter();
             startLiveApplicantTicker();
             startCounters();
