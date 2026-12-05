@@ -24,7 +24,7 @@
                     }
                 }
             }
-        }
+        };
 
         // Define poster fallback early in <head> so inline onerror never throws ReferenceError
         window.handlePosterFallback = function(imgEl) {
@@ -40,7 +40,6 @@
         };
     </script>
     <style>
-        /* Custom Animated Effects, Marquee, Gradient Text & Shimmer */
         body {
             background-color: #f8fafc;
             overflow-x: hidden;
@@ -100,7 +99,7 @@
             animation: blinkCursor 0.8s infinite;
         }
 
-        /* 4. Animated Glowing Conic Border for Recruiter Card & Registration Form */
+        /* 4. Animated Glowing Conic Border */
         @keyframes spinGlow {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
@@ -128,7 +127,7 @@
             border-radius: 25px;
         }
 
-        /* 5. Light Sweep Shimmer Effect on Buttons & Poster */
+        /* 5. Light Sweep Shimmer Effect */
         @keyframes shimmerSweep {
             0% { transform: translateX(-140%) skewX(-22deg); }
             60%, 100% { transform: translateX(240%) skewX(-22deg); }
@@ -149,7 +148,7 @@
             pointer-events: none;
         }
 
-        /* 6. Subtle Floating & Phone Ring Animations */
+        /* 6. Floating & Phone Ring Animations */
         @keyframes floatSlow {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-7px); }
@@ -206,7 +205,7 @@
     <!-- Confetti Celebration Canvas -->
     <canvas id="confetti-canvas"></canvas>
 
-    <!-- 1. TOP BREAKING MARQUEE TICKER (Chữ chạy ngang liên tục) -->
+    <!-- 1. TOP BREAKING MARQUEE TICKER -->
     <div class="bg-gradient-to-r from-red-600 via-orange-600 to-amber-500 text-white py-2 border-b border-yellow-300/40 marquee-wrapper overflow-hidden relative z-50 shadow-md">
         <div class="animate-marquee-left items-center gap-8 text-xs sm:text-sm font-black tracking-wide uppercase">
             <span>🔥 TUYỂN GẤP ĐI LÀM NGAY TẠI KCN CHÂU SƠN • THU NHẬP 9 - 16 TRIỆU/THÁNG • KHÔNG THU PHÍ • PHỎNG VẤN ĐỖ ĐI LÀM LUÔN • LIÊN HỆ CHỊ NGUYỄN DUNG: 0828.223.786 🔥</span>
@@ -258,7 +257,7 @@
     <section class="hero-vibrant-bg text-white pt-8 pb-14 sm:pt-12 sm:pb-16 relative overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             
-            <!-- Live Candidate Ticker Bar (Bảng tin ứng viên vừa đăng ký trực tiếp) -->
+            <!-- Live Candidate Ticker Bar -->
             <div class="mb-7 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-2.5 flex items-center gap-3 overflow-hidden shadow-inner">
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500 text-deep-950 text-[11px] font-black uppercase shrink-0">
                     <span class="w-2 h-2 rounded-full bg-deep-950 animate-ping"></span> TRỰC TIẾP
@@ -270,7 +269,7 @@
 
             <!-- 2-Column Hero Grid -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                <!-- Left Column: Typewriter Heading, Key Highlights, Counters & CTAs -->
+                <!-- Left Column -->
                 <div class="lg:col-span-7 space-y-6">
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-extrabold">
                         <i class="fa-solid fa-location-dot text-orange-400"></i>
@@ -331,7 +330,7 @@
                                 <span class="text-xs font-black text-amber-400">0828.223.786</span>
                             </div>
 
-                            <!-- Official Poster Image Container (Locked to Official Banner) -->
+                            <!-- Official Poster Image Container -->
                             <div class="btn-shimmer rounded-2xl overflow-hidden border border-white/20 shadow-lg bg-gradient-to-b from-sky-400 via-sky-200 to-emerald-100 relative">
                                 <img 
                                     id="recruiter-poster-img"
@@ -340,9 +339,8 @@
                                     class="w-full h-auto object-cover block"
                                     onerror="handlePosterFallback(this)"
                                 >
-                                <!-- Seamless Built-in Poster Fallback (Displays automatically if local 3333_4.jpg is not served alongside HTML) -->
+                                <!-- Seamless Built-in Poster Fallback -->
                                 <div id="rich-poster-fallback" class="hidden p-4 sm:p-5 text-slate-900 relative overflow-hidden select-none">
-                                    <!-- Sky & Industrial Gate Backdrop -->
                                     <div class="flex items-center justify-between gap-2 mb-2">
                                         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-600 text-white text-[11px] font-black shadow">
                                             <i class="fa-solid fa-bullhorn animate-wiggle"></i> THÔNG BÁO TUYỂN GẤP
@@ -365,7 +363,6 @@
                                     </div>
 
                                     <div class="grid grid-cols-12 gap-3 items-center mt-3 bg-white/85 backdrop-blur-sm rounded-2xl p-3 border border-white shadow">
-                                        <!-- Recruiter Avatar Badge -->
                                         <div class="col-span-4 flex flex-col items-center text-center">
                                             <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-amber-300 via-orange-400 to-red-500 p-1 shadow-md">
                                                 <div class="w-full h-full rounded-full bg-amber-50 flex flex-col items-center justify-center text-blue-950">
@@ -376,7 +373,6 @@
                                             <span class="mt-1.5 px-2 py-0.5 rounded-full bg-blue-900 text-white text-[10px] font-black">Nguyễn Dung</span>
                                         </div>
 
-                                        <!-- 4 Key Highlights from Poster -->
                                         <div class="col-span-8 space-y-1.5 text-xs font-extrabold text-blue-950">
                                             <div class="flex items-center gap-2 bg-sky-50 px-2.5 py-1.5 rounded-xl border border-sky-200">
                                                 <i class="fa-solid fa-circle-check text-blue-700"></i>
@@ -397,7 +393,6 @@
                                         </div>
                                     </div>
 
-                                    <!-- Bottom Contact Strip matching Poster -->
                                     <div class="mt-3 grid grid-cols-12 gap-2 items-center">
                                         <div class="col-span-6 bg-blue-900 text-white rounded-2xl p-2.5 text-center shadow">
                                             <div class="text-xs font-black text-amber-300">Gia nhập ngay hôm nay!</div>
@@ -432,17 +427,15 @@
         </div>
     </section>
 
-    <!-- 3. DUAL-DIRECTION COMPANY MARQUEE RIBBON (Hai dải chữ chạy ngược chiều tên các tập đoàn lớn) -->
+    <!-- 3. DUAL-DIRECTION COMPANY MARQUEE RIBBON -->
     <section class="bg-deep-950 border-y border-white/10 py-5 overflow-hidden select-none">
         <div class="marquee-wrapper space-y-3">
-            <!-- Row 1: Moving Left -->
             <div class="animate-marquee-left items-center gap-4">
                 <span class="px-4 py-2 rounded-full bg-white/5 border border-amber-400/30 text-amber-300 font-extrabold text-xs sm:text-sm">🏭 HONDA LOCK VIỆT NAM</span>
                 <span class="px-4 py-2 rounded-full bg-white/5 border border-sky-400/30 text-sky-300 font-extrabold text-xs sm:text-sm">⚡ SUMI VIỆT NAM</span>
                 <span class="px-4 py-2 rounded-full bg-white/5 border border-emerald-400/30 text-emerald-300 font-extrabold text-xs sm:text-sm">💡 SEOUL SEMICONDUCTOR VINA</span>
                 <span class="px-4 py-2 rounded-full bg-white/5 border border-orange-400/30 text-orange-300 font-extrabold text-xs sm:text-sm">📡 KMW VIỆT NAM</span>
                 <span class="px-4 py-2 rounded-full bg-white/5 border border-rose-400/30 text-rose-300 font-extrabold text-xs sm:text-sm">🥛 FRIESLANDCAMPINA (CÔ GÁI HÀ LAN)</span>
-                <!-- Duplicate for seamless loop -->
                 <span class="px-4 py-2 rounded-full bg-white/5 border border-amber-400/30 text-amber-300 font-extrabold text-xs sm:text-sm">🏭 HONDA LOCK VIỆT NAM</span>
                 <span class="px-4 py-2 rounded-full bg-white/5 border border-sky-400/30 text-sky-300 font-extrabold text-xs sm:text-sm">⚡ SUMI VIỆT NAM</span>
                 <span class="px-4 py-2 rounded-full bg-white/5 border border-emerald-400/30 text-emerald-300 font-extrabold text-xs sm:text-sm">💡 SEOUL SEMICONDUCTOR VINA</span>
@@ -450,14 +443,12 @@
                 <span class="px-4 py-2 rounded-full bg-white/5 border border-rose-400/30 text-rose-300 font-extrabold text-xs sm:text-sm">🥛 FRIESLANDCAMPINA (CÔ GÁI HÀ LAN)</span>
             </div>
 
-            <!-- Row 2: Moving Right -->
             <div class="animate-marquee-right items-center gap-4">
                 <span class="px-4 py-2 rounded-full bg-white/5 border border-emerald-400/30 text-emerald-300 font-extrabold text-xs sm:text-sm">🥤 NUMBER ONE HÀ NAM (TÂN HIỆP PHÁT)</span>
                 <span class="px-4 py-2 rounded-full bg-white/5 border border-amber-400/30 text-amber-300 font-extrabold text-xs sm:text-sm">🔊 ANAM ELECTRONICS VIỆT NAM</span>
                 <span class="px-4 py-2 rounded-full bg-white/5 border border-sky-400/30 text-sky-300 font-extrabold text-xs sm:text-sm">🧸 DREAM PLASTIC</span>
                 <span class="px-4 py-2 rounded-full bg-white/5 border border-purple-400/30 text-purple-300 font-extrabold text-xs sm:text-sm">⚙️ YUWA VIỆT NAM</span>
                 <span class="px-4 py-2 rounded-full bg-white/5 border border-orange-400/30 text-orange-300 font-extrabold text-xs sm:text-sm">👕 JY HÀ NAM</span>
-                <!-- Duplicate for seamless loop -->
                 <span class="px-4 py-2 rounded-full bg-white/5 border border-emerald-400/30 text-emerald-300 font-extrabold text-xs sm:text-sm">🥤 NUMBER ONE HÀ NAM (TÂN HIỆP PHÁT)</span>
                 <span class="px-4 py-2 rounded-full bg-white/5 border border-amber-400/30 text-amber-300 font-extrabold text-xs sm:text-sm">🔊 ANAM ELECTRONICS VIỆT NAM</span>
                 <span class="px-4 py-2 rounded-full bg-white/5 border border-sky-400/30 text-sky-300 font-extrabold text-xs sm:text-sm">🧸 DREAM PLASTIC</span>
@@ -471,7 +462,6 @@
     <section id="viec-lam-kcn" class="py-12 sm:py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
-            <!-- Section Heading -->
             <div class="text-center max-w-3xl mx-auto mb-8">
                 <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-black uppercase tracking-wider mb-2">
                     <i class="fa-solid fa-fire"></i> Danh sách việc làm mới nhất
@@ -487,7 +477,6 @@
             <!-- Filter & Search Controls -->
             <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-lg border border-slate-200/80 mb-8">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5">
-                    <!-- Instant Search -->
                     <div class="lg:col-span-4">
                         <label for="search-job-input" class="block text-[11px] font-extrabold text-slate-500 uppercase mb-1">Tìm tên công ty / vị trí</label>
                         <div class="relative">
@@ -496,7 +485,6 @@
                         </div>
                     </div>
 
-                    <!-- Industry Filter -->
                     <div class="lg:col-span-3">
                         <label for="filter-industry" class="block text-[11px] font-extrabold text-slate-500 uppercase mb-1">Ngành nghề</label>
                         <select id="filter-industry" class="w-full px-3.5 py-3 rounded-2xl border border-slate-300 focus:border-orange-500 outline-none text-sm font-bold bg-white">
@@ -509,7 +497,6 @@
                         </select>
                     </div>
 
-                    <!-- Salary Filter -->
                     <div class="lg:col-span-3">
                         <label for="filter-salary" class="block text-[11px] font-extrabold text-slate-500 uppercase mb-1">Mức thu nhập</label>
                         <select id="filter-salary" class="w-full px-3.5 py-3 rounded-2xl border border-slate-300 focus:border-orange-500 outline-none text-sm font-bold bg-white">
@@ -519,7 +506,6 @@
                         </select>
                     </div>
 
-                    <!-- Shift Filter -->
                     <div class="lg:col-span-2">
                         <label for="filter-shift" class="block text-[11px] font-extrabold text-slate-500 uppercase mb-1">Ca làm việc</label>
                         <select id="filter-shift" class="w-full px-3.5 py-3 rounded-2xl border border-slate-300 focus:border-orange-500 outline-none text-sm font-bold bg-white">
@@ -539,9 +525,7 @@
             </div>
 
             <!-- Jobs Grid -->
-            <div id="jobs-grid-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Populated dynamically with 3D tilt cards -->
-            </div>
+            <div id="jobs-grid-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
             <!-- Empty Filter Fallback -->
             <div id="empty-jobs-state" class="hidden bg-white rounded-3xl p-10 text-center border border-slate-200 shadow-sm">
@@ -552,14 +536,13 @@
         </div>
     </section>
 
-    <!-- 5. WORKER APPLICATION FORM SECTION (Glowing Border & Mobile Friendly) -->
+    <!-- 5. WORKER APPLICATION FORM SECTION -->
     <section id="form-dang-ky" class="py-12 sm:py-20 bg-gradient-to-b from-slate-100 to-slate-200/70">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <div class="glow-border-box shadow-2xl">
                 <div class="glow-border-inner bg-white overflow-hidden">
                     
-                    <!-- Form Top Banner -->
                     <div class="hero-vibrant-bg p-6 sm:p-9 text-white">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div>
@@ -579,9 +562,7 @@
                         </div>
                     </div>
 
-                    <!-- Form Fields -->
                     <form id="worker-apply-form" class="p-6 sm:p-9 space-y-5" novalidate>
-                        
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                             <div>
                                 <label for="inp-fullname" class="block text-sm font-extrabold text-deep-900 mb-1.5">
@@ -670,7 +651,6 @@
                             </label>
                             <select id="inp-company" class="w-full px-4 py-3.5 rounded-2xl border-2 border-orange-300 bg-orange-50/40 focus:border-orange-500 outline-none text-base font-extrabold text-deep-900">
                                 <option value="Tư vấn vị trí phù hợp nhất tại KCN Châu Sơn">⭐ Tư vấn vị trí phù hợp nhất tại KCN Châu Sơn</option>
-                                <!-- Populated with all 12 job options -->
                             </select>
                         </div>
 
@@ -710,7 +690,7 @@
         </div>
     </section>
 
-    <!-- 6. FAQ ACCORDION SECTION (Câu hỏi thường gặp) -->
+    <!-- 6. FAQ ACCORDION SECTION -->
     <section id="hoi-dap" class="py-12 sm:py-16 bg-white">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-8">
@@ -904,9 +884,7 @@
                 Hồ sơ của bạn đã được lưu trực tiếp lên hệ thống của <strong>Chị Nguyễn Dung (0828.223.786)</strong>.
             </p>
 
-            <div id="receipt-summary-card" class="mt-4 bg-slate-50 border border-slate-200 rounded-2xl p-4 text-left text-xs sm:text-sm space-y-1.5">
-                <!-- Populated dynamically on form submit -->
-            </div>
+            <div id="receipt-summary-card" class="mt-4 bg-slate-50 border border-slate-200 rounded-2xl p-4 text-left text-xs sm:text-sm space-y-1.5"></div>
 
             <div id="zalo-copied-alert" class="hidden mt-3 px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-extrabold">
                 ✓ Đã sao chép nội dung hồ sơ! Đang mở Zalo chị Nguyễn Dung...
@@ -967,7 +945,7 @@
         </div>
     </div>
 
-    <!-- MODAL 4: Fullscreen Dedicated Recruitment Server Station (Trạm Máy Chủ Tuyển Dụng KCN Châu Sơn) -->
+    <!-- MODAL 4: Fullscreen Dedicated Recruitment Server Station -->
     <div id="admin-dashboard-modal" class="fixed inset-0 z-50 hidden flex-col bg-slate-100 overflow-hidden">
         <!-- Top Server Station Header -->
         <div class="bg-deep-950 text-white px-4 sm:px-8 py-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 shrink-0 shadow-lg">
@@ -979,7 +957,7 @@
                     <div class="flex flex-wrap items-center gap-2">
                         <h2 class="text-base sm:text-xl font-black tracking-tight">TRẠM MÁY CHỦ TUYỂN DỤNG KCN CHÂU SƠN</h2>
                         <span id="admin-realtime-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> ĐÁM MÂY TRỰC TUYẾN
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> <span id="cloud-conn-status-text">ĐÃ KẾT NỐI ĐÁM MÂY TRỰC TUYẾN</span>
                         </span>
                         <span id="server-wakelock-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-300 text-[10px] font-extrabold">
                             <i class="fa-solid fa-display"></i> <span id="wakelock-status-text">Giữ sáng màn hình: Sẵn sàng</span>
@@ -1017,7 +995,7 @@
             </div>
         </div>
 
-        <!-- Dual Link Share Bar (Sao chép riêng Link Trang Công Nhân & Link Trạm Máy Chủ) -->
+        <!-- Dual Link Share Bar -->
         <div class="bg-slate-900 text-slate-200 px-4 sm:px-8 py-2.5 border-b border-white/10 shrink-0">
             <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div class="flex items-center gap-2">
@@ -1098,7 +1076,7 @@
                     </div>
                 </div>
 
-                <!-- Custom Delete Confirmation Banner (No browser confirm()) -->
+                <!-- Custom Delete Confirmation Banner -->
                 <div id="admin-delete-confirm-bar" class="hidden bg-red-50 border-2 border-red-300 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
                     <div class="text-sm font-bold text-red-800">
                         <i class="fa-solid fa-triangle-exclamation mr-1.5"></i>
@@ -1110,7 +1088,7 @@
                     </div>
                 </div>
 
-                <!-- Applicants Table (Desktop) & Cards (Mobile) -->
+                <!-- Applicants Table -->
                 <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse">
@@ -1125,9 +1103,7 @@
                                     <th class="py-3.5 px-4 text-center">Xóa</th>
                                 </tr>
                             </thead>
-                            <tbody id="admin-applicants-tbody" class="divide-y divide-slate-100 text-sm">
-                                <!-- Rendered dynamically from Firestore onSnapshot -->
-                            </tbody>
+                            <tbody id="admin-applicants-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
                         </table>
                     </div>
 
@@ -1174,68 +1150,318 @@
         </div>
     </div>
 
-    <!-- JAVASCRIPT MODULE: Firebase Firestore Cloud Sync + Marquee, Typewriter, Counters, Live Ticker, Jobs & Admin Logic -->
+    <!-- JAVASCRIPT MODULE -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // Initialize Firebase using runtime environment globals
+        // Environment & Storage Keys
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'dung-tuyen-dung-chau-son';
         const STORAGE_BACKUP_KEY = `dung_td_applicants_backup_${appId}`;
         const STORAGE_PASS_KEY = `dung_td_admin_pass_${appId}`;
+        const CLOUD_CHANNEL_ID = 'dung-tuyen-dung-chau-son-0828223786-hanam-live';
+        const NTFY_PUBSUB_URL = `https://ntfy.sh/${CLOUD_CHANNEL_ID}`;
+        const NTFY_SSE_URL = `https://ntfy.sh/${CLOUD_CHANNEL_ID}/sse?since=all`;
+
         let db = null;
         let auth = null;
         let currentUser = null;
         let cloudApplicantsList = [];
+        let remoteRelayApplicantsList = [];
         let backupApplicantsList = loadBackupApplicants();
         let unsubscribeApplicants = null;
         let unsubscribeAdminConfig = null;
+        let ntfyEventSource = null;
+        let relayPollTimer = null;
+        let localBroadcastChannel = null;
         let adminPassword = loadBackupPassword();
         let pendingDeleteDocId = null;
+        let pendingDeleteCode = null;
         let isInitialApplicantsLoaded = false;
+        let isInitialRelayLoaded = false;
         const knownApplicantIds = new Set();
+        const knownApplicantCodes = new Set(backupApplicantsList.map(x => x.code).filter(Boolean));
 
-        // ================= DEDICATED SERVER MODE & SCREEN WAKE LOCK =================
+        // 12 Major Companies & Job Openings at KCN Châu Sơn
+        const JOBS_DATA = [
+            {
+                id: 'honda-lock',
+                company: 'Công ty TNHH Honda Lock Việt Nam',
+                role: 'Công nhân Lắp ráp & Kiểm tra linh kiện khóa ô tô/xe máy',
+                industry: 'Cơ khí/Ô tô',
+                salaryText: '11.5 - 15.5 Triệu/tháng',
+                salaryTier: 'high14',
+                shift: 'Xoay ca',
+                shiftText: 'Xoay ca ngày/đêm (2 tuần/lần)',
+                age: '18 - 42 tuổi (Nam/Nữ)',
+                badge: 'Tuyển gấp 200 người',
+                badgeColor: 'bg-red-100 text-red-700',
+                highlights: ['Thưởng chuyên cần + nhà ở 1.200.000đ', 'Ăn ca miễn phí tại nhà ăn Nhật Bản', 'Tăng ca đều, thưởng Tết 2.5 - 3 tháng lương'],
+                workDesc: ['Lắp ráp ổ khóa, tay nắm cửa, gương chiếu hậu cho xe Honda, Yamaha, Toyota.', 'Kiểm tra ngoại quan sản phẩm trên dây chuyền hiện đại, sạch sẽ.', 'Không yêu cầu kinh nghiệm, được đào tạo bài bản từ đầu.'],
+                benefits: ['Lương cơ bản + phụ cấp ca đêm 30% + phụ cấp độc hại/kỹ năng.', 'Đóng đầy đủ BHXH, BHYT, BHTN và bảo hiểm tai nạn 24/24.', 'Có xe đưa đón công nhân các tuyến huyện Hà Nam & Nam Định.'],
+                requirements: ['Nam/Nữ từ 18 - 42 tuổi, sức khỏe tốt, có CCCD gốc.', 'Chấp nhận làm xoay ca theo kế hoạch sản xuất của nhà máy.']
+            },
+            {
+                id: 'sumi-vina',
+                company: 'Công ty TNHH Hệ Thống Dây Dẫn Sumi Việt Nam',
+                role: 'Công nhân Sản xuất bộ dây dẫn điện ô tô (Nhật Bản)',
+                industry: 'Điện tử',
+                salaryText: '10.5 - 14.5 Triệu/tháng',
+                salaryTier: 'high14',
+                shift: 'Xoay ca',
+                shiftText: 'Xoay ca ngày/đêm (8h - 12h)',
+                age: '18 - 45 tuổi (Ưu tiên Nữ & Nam)',
+                badge: 'Nhận đến 45 tuổi',
+                badgeColor: 'bg-amber-100 text-amber-800',
+                highlights: ['Môi trường điều hòa mát mẻ 100%', 'Phụ cấp nhà trọ + đi lại 950.000đ/tháng', 'Phỏng vấn đỗ đi làm ngay hôm sau'],
+                workDesc: ['Lắp ráp, quấn băng keo, kiểm tra thông mạch bộ dây dẫn điện ô tô xuất khẩu.', 'Công việc nhẹ nhàng, đứng hoặc ngồi tùy công đoạn, không bụi bặm.'],
+                benefits: ['Tổng thu nhập bình quân 10.5 - 14.5 triệu/tháng khi tăng ca.', 'Thưởng chuyên cần 500.000đ, thưởng thâm niên hàng năm.', 'Hỗ trợ tìm phòng trọ khép kín sát cổng KCN Châu Sơn.'],
+                requirements: ['Độ tuổi 18 - 45 tuổi, không phân biệt màu sắc.', 'Chỉ cần CCCD gốc đi phỏng vấn trực tiếp.']
+            },
+            {
+                id: 'seoul-semi',
+                company: 'Công ty TNHH Seoul Semiconductor Vina',
+                role: 'Công nhân Vận hành máy sản xuất đèn LED Hàn Quốc',
+                industry: 'Điện tử',
+                salaryText: '11.0 - 15.0 Triệu/tháng',
+                salaryTier: 'high14',
+                shift: 'Xoay ca',
+                shiftText: 'Xoay ca ngày/đêm',
+                age: '18 - 38 tuổi (Nam/Nữ)',
+                badge: 'Lương cao • Phòng sạch',
+                badgeColor: 'bg-sky-100 text-sky-700',
+                highlights: ['Phòng sạch tiêu chuẩn Hàn Quốc', 'Phụ cấp phòng sạch + chuyên cần 1.300.000đ', 'Ký túc xá / xe đưa đón miễn phí'],
+                workDesc: ['Vận hành máy tự động, kiểm tra chip LED và linh kiện bán dẫn.', 'Làm việc trong phòng sạch điều hòa nhiệt độ ổn định quanh năm.'],
+                benefits: ['Thu nhập 11 - 15 triệu/tháng, trả lương đúng ngày mùng 10 hàng tháng.', 'Có khu ký túc xá sạch đẹp cho lao động ở xa.', 'Thưởng lễ, Tết, sinh nhật, hiếu hỉ đầy đủ.'],
+                requirements: ['Nam/Nữ 18 - 38 tuổi, thị lực tốt.', 'Chưa có kinh nghiệm được đào tạo hưởng 100% lương cơ bản.']
+            },
+            {
+                id: 'kmw-vina',
+                company: 'Công ty TNHH KMW Việt Nam',
+                role: 'Công nhân Sản xuất thiết bị viễn thông 5G',
+                industry: 'Điện tử',
+                salaryText: '11.0 - 16.0 Triệu/tháng',
+                salaryTier: 'high14',
+                shift: 'Xoay ca',
+                shiftText: 'Xoay ca ngày/đêm',
+                age: '18 - 40 tuổi (Nam/Nữ)',
+                badge: 'Tăng ca nhiều',
+                badgeColor: 'bg-emerald-100 text-emerald-700',
+                highlights: ['Thu nhập lên tới 16 triệu/tháng', 'Phụ cấp xăng xe + nhà ở 1.000.000đ', 'Chế độ ăn ca 2 bữa miễn phí'],
+                workDesc: ['Lắp ráp, kiểm tra thiết bị thu phát sóng viễn thông 5G và đèn LED công nghiệp.', 'Thao tác trên dây chuyền hiện đại, an toàn.'],
+                benefits: ['Lương cơ bản cao + thưởng năng suất hàng tháng.', 'Đóng BHXH ngay sau tháng thử việc đầu tiên.'],
+                requirements: ['Nam/Nữ 18 - 40 tuổi, nhanh nhẹn, chịu khó.', 'Có CCCD gốc và hồ sơ bổ sung sau.']
+            },
+            {
+                id: 'friesland-campina',
+                company: 'Công ty TNHH FrieslandCampina Hà Nam (Cô Gái Hà Lan)',
+                role: 'Công nhân Đóng gói & Vận hành dây chuyền sữa',
+                industry: 'Thực phẩm/Đồ uống',
+                salaryText: '12.0 - 16.5 Triệu/tháng',
+                salaryTier: 'high14',
+                shift: 'Xoay ca',
+                shiftText: 'Xoay 3 ca (8 tiếng/ca)',
+                age: '20 - 40 tuổi (Nam/Nữ)',
+                badge: 'Tập đoàn Châu Âu',
+                badgeColor: 'bg-indigo-100 text-indigo-700',
+                highlights: ['Thưởng Tết & tháng 13 hấp dẫn', 'Phát sữa uống miễn phí hàng tháng', 'Bảo hiểm sức khỏe toàn diện'],
+                workDesc: ['Vận hành dây chuyền chiết rót, đóng thùng sữa hộp Cô Gái Hà Lan, Yomost.', 'Kiểm tra hạn sử dụng, quy cách đóng gói thành phẩm.'],
+                benefits: ['Thu nhập 12 - 16.5 triệu/tháng, chế độ phúc lợi chuẩn tập đoàn đa quốc gia.', 'Khám sức khỏe định kỳ miễn phí, du lịch hàng năm.'],
+                requirements: ['Nam/Nữ 20 - 40 tuổi, tốt nghiệp THCS trở lên.', 'Tuân thủ vệ sinh an toàn thực phẩm.']
+            },
+            {
+                id: 'number-one',
+                company: 'Công ty TNHH Number One Hà Nam (Tân Hiệp Phát)',
+                role: 'Công nhân Dây chuyền nước giải khát & Kho vận',
+                industry: 'Thực phẩm/Đồ uống',
+                salaryText: '11.5 - 15.5 Triệu/tháng',
+                salaryTier: 'high14',
+                shift: 'Xoay ca',
+                shiftText: 'Xoay ca ngày/đêm',
+                age: '18 - 43 tuổi (Nam/Nữ)',
+                badge: 'Đi làm ngay',
+                badgeColor: 'bg-orange-100 text-orange-700',
+                highlights: ['Dây chuyền tự động hóa hiện đại', 'Bao ăn ca + phụ cấp độc hại/ca đêm', 'Tuyển trực tiếp không qua trung gian'],
+                workDesc: ['Giám sát dây chuyền đóng chai Trà Xanh Không Độ, Number 1, Dr Thanh.', 'Sắp xếp thành phẩm bằng xe nâng hoặc băng chuyền tự động.'],
+                benefits: ['Thu nhập ổn định 11.5 - 15.5 triệu/tháng.', 'Thưởng lễ 30/4, 2/9, Tết Dương lịch, Tết Âm lịch.'],
+                requirements: ['Nam/Nữ 18 - 43 tuổi, sức khỏe tốt.', 'Có CCCD gốc nhận lịch phỏng vấn ngay.']
+            },
+            {
+                id: 'anam-electronics',
+                company: 'Công ty TNHH Anam Electronics Việt Nam',
+                role: 'Công nhân Lắp ráp thiết bị âm thanh điện tử',
+                industry: 'Điện tử',
+                salaryText: '9.8 - 13.5 Triệu/tháng',
+                salaryTier: 'under13',
+                shift: 'Hành chính',
+                shiftText: 'Ca hành chính + Tăng ca tối',
+                age: '18 - 40 tuổi (Nam/Nữ)',
+                badge: 'Chuyên ca ngày',
+                badgeColor: 'bg-emerald-100 text-emerald-700',
+                highlights: ['Làm chuyên ca ngày, không thức đêm', 'Phòng lắp ráp sạch sẽ, ngồi làm việc', 'Phụ cấp chuyên cần + nhà trọ 850.000đ'],
+                workDesc: ['Lắp ráp mạch điện tử, loa, amply, thiết bị âm thanh xuất khẩu.', 'Ngồi làm việc tại bàn lắp ráp trong phòng điều hòa.'],
+                benefits: ['Rất phù hợp cho công nhân có con nhỏ muốn làm chuyên ca ngày.', 'Đóng đầy đủ BHXH, BHYT, BHTN theo luật lao động.'],
+                requirements: ['Nam/Nữ 18 - 40 tuổi, khéo tay, mắt tốt.', 'Không yêu cầu kinh nghiệm.']
+            },
+            {
+                id: 'dream-plastic',
+                company: 'Công ty TNHH Dream Plastic (Hàn Quốc)',
+                role: 'Công nhân Sản xuất & Đóng gói đồ chơi xuất khẩu',
+                industry: 'May mặc/Nhựa',
+                salaryText: '9.5 - 13.2 Triệu/tháng',
+                salaryTier: 'under13',
+                shift: 'Hành chính',
+                shiftText: 'Chuyên ca ngày (07:30 - 16:30 + tăng ca)',
+                age: '18 - 45 tuổi (Nam/Nữ)',
+                badge: 'Nhận đến 45 tuổi',
+                badgeColor: 'bg-amber-100 text-amber-800',
+                highlights: ['Chuyên ca ngày 100%, không ca đêm', 'Công việc đơn giản, dễ làm', 'Nhận cả cặp vợ chồng & nhóm bạn'],
+                workDesc: ['Lắp ráp, sơn màu, đóng hộp đồ chơi nhựa xuất khẩu Châu Âu & Mỹ.', 'Môi trường thân thiện, không áp lực cao.'],
+                benefits: ['Thu nhập 9.5 - 13.2 triệu/tháng khi tăng ca đều.', 'Hỗ trợ tiền ăn trưa, ăn tăng ca và phụ cấp chuyên cần.'],
+                requirements: ['Nam/Nữ 18 - 45 tuổi, không yêu cầu bằng cấp.', 'Chỉ cần CCCD gốc đi làm ngay.']
+            },
+            {
+                id: 'yuwa-vina',
+                company: 'Công ty TNHH Yuwa Việt Nam (Nhật Bản)',
+                role: 'Công nhân Đúc ép & Kiểm tra linh kiện nhựa chính xác',
+                industry: 'May mặc/Nhựa',
+                salaryText: '10.2 - 14.2 Triệu/tháng',
+                salaryTier: 'high14',
+                shift: 'Xoay ca',
+                shiftText: 'Xoay ca ngày/đêm',
+                age: '18 - 40 tuổi (Nam/Nữ)',
+                badge: 'Công ty Nhật Bản',
+                badgeColor: 'bg-sky-100 text-sky-700',
+                highlights: ['Thưởng chuyên cần 600.000đ/tháng', 'Phụ cấp đi lại + nhà ở 800.000đ', 'Tăng lương định kỳ hàng năm'],
+                workDesc: ['Vận hành máy đúc nhựa tự động và cắt bavia, kiểm tra ngoại quan linh kiện.', 'Nhà xưởng sạch sẽ chuẩn Nhật Bản.'],
+                benefits: ['Thu nhập 10.2 - 14.2 triệu/tháng.', 'Chế độ nghỉ phép năm 12-14 ngày, thưởng Tết cao.'],
+                requirements: ['Nam/Nữ 18 - 40 tuổi, chăm chỉ, trung thực.']
+            },
+            {
+                id: 'jy-hanam',
+                company: 'Công ty TNHH JY Hà Nam',
+                role: 'Công nhân May công nghiệp & Kiểm hàng KCS',
+                industry: 'May mặc/Nhựa',
+                salaryText: '9.5 - 14.0 Triệu/tháng',
+                salaryTier: 'high14',
+                shift: 'Hành chính',
+                shiftText: 'Chuyên ca ngày (07:30 - 16:30)',
+                age: '18 - 45 tuổi (Nam/Nữ)',
+                badge: 'Chuyên ca ngày',
+                badgeColor: 'bg-rose-100 text-rose-700',
+                highlights: ['Chuyên ca ngày, nghỉ Chủ nhật', 'Nhận cả lao động chưa biết may (đào tạo có lương)', 'Thưởng năng suất vượt sản lượng'],
+                workDesc: ['May công đoạn quần áo xuất khẩu hoặc kiểm tra chất lượng, là ủi, đóng gói.', 'Có tổ đào tạo riêng cho người mới bắt đầu.'],
+                benefits: ['Thu nhập theo sản phẩm + phụ cấp chuyên cần + hỗ trợ xăng xe.', 'Phụ nữ mang thai & nuôi con nhỏ được về sớm 1 tiếng hưởng nguyên lương.'],
+                requirements: ['Nam/Nữ 18 - 45 tuổi, có tay nghề may hoặc muốn học nghề may.']
+            },
+            {
+                id: 'kho-van-ky-thuat',
+                company: 'Khối Kho Vận, Lái Xe Nâng & Kỹ Thuật Bảo Trì KCN',
+                role: 'Nhân viên Kho, Lái xe nâng, QC & Kỹ thuật điện/cơ khí',
+                industry: 'Thời vụ/Kho vận',
+                salaryText: '11.5 - 17.5 Triệu/tháng',
+                salaryTier: 'high14',
+                shift: 'Xoay ca',
+                shiftText: 'Hành chính hoặc Xoay ca',
+                age: '20 - 45 tuổi (Ưu tiên Nam)',
+                badge: 'Lương kỹ thuật cao',
+                badgeColor: 'bg-purple-100 text-purple-700',
+                highlights: ['Thu nhập 11.5 - 17.5 triệu/tháng', 'Phụ cấp tay nghề / chứng chỉ xe nâng', 'Ký hợp đồng chính thức lâu dài'],
+                workDesc: ['Xuất nhập kho linh kiện, lái xe nâng điện/dầu hoặc bảo trì máy móc dây chuyền.', 'Kiểm soát chất lượng đầu vào/đầu ra (IQC/OQC).'],
+                benefits: ['Mức lương thỏa thuận cao theo tay nghề thực tế.', 'Đầy đủ chế độ bảo hiểm và thưởng cuối năm.'],
+                requirements: ['Nam/Nữ 20 - 45 tuổi, có kinh nghiệm kho/QC hoặc chứng chỉ nghề tương ứng.']
+            },
+            {
+                id: 'thoi-vu-luong-tuan',
+                company: 'Việc Làm Thời Vụ KCN Châu Sơn (Nhận Lương Tuần/Tháng)',
+                role: 'Công nhân Thời vụ đi làm ngay (1 - 3 tháng hoặc lâu dài)',
+                industry: 'Thời vụ/Kho vận',
+                salaryText: '8.8 - 12.8 Triệu/tháng',
+                salaryTier: 'under13',
+                shift: 'Hành chính',
+                shiftText: 'Chọn ca ngày hoặc xoay ca',
+                age: '18 - 45 tuổi (Nam/Nữ/Sinh viên)',
+                badge: 'Chỉ cần CCCD gốc',
+                badgeColor: 'bg-emerald-100 text-emerald-700',
+                highlights: ['Chỉ cần CCCD gốc đi làm luôn', 'Hỗ trợ ứng lương hàng tuần', 'Có thể chuyển sang chính thức bất cứ lúc nào'],
+                workDesc: ['Hỗ trợ lắp ráp, dán tem, đóng gói hàng hóa tại các nhà máy điện tử & thực phẩm KCN Châu Sơn.', 'Phù hợp người cần việc gấp, sinh viên nghỉ hè hoặc chờ việc.'],
+                benefits: ['Tính lương theo giờ/ngày minh bạch, hỗ trợ ứng lương tuần khi khó khăn.', 'Bao ăn ca tại nhà máy, không thu bất kỳ khoản phí nào.'],
+                requirements: ['Nam/Nữ 18 - 45 tuổi, mang theo CCCD gốc đăng ký trực tiếp với chị Nguyễn Dung.']
+            }
+        ];
+
+        const LIVE_TICKER_MESSAGES = [
+            '🎉 Bạn Nguyễn Văn Hùng (24 tuổi) vừa đăng ký vào Honda Lock Việt Nam • 2 phút trước',
+            '⚡ Chị Trần Thị Mai (31 tuổi, Phủ Lý) vừa đăng ký vào Sumi Việt Nam • 5 phút trước',
+            '🔥 Bạn Phạm Minh Tuấn (27 tuổi, Duy Tiên) vừa đăng ký vào Seoul Semiconductor Vina • 8 phút trước',
+            '✅ Chị Lê Thu Hà (29 tuổi, Thanh Liêm) vừa được xếp lịch đi làm tại Anam Electronics • 12 phút trước',
+            '🏭 Bạn Đỗ Hoàng Nam (22 tuổi, Nam Định) vừa đăng ký vào KMW Việt Nam • 15 phút trước'
+        ];
+
+        const TYPEWRITER_PHRASES = [
+            'Thu nhập ổn định 9 - 16 Triệu/tháng',
+            'Phỏng vấn đỗ đi làm ngay hôm sau',
+            'Tuyển trực tiếp 100% miễn phí hồ sơ',
+            'Hỗ trợ tìm nhà trọ & xe đưa đón miễn phí'
+        ];
+
+        let selectedModalJob = null;
+        let lastSubmittedApplicant = null;
+        let soundAlertEnabled = true;
+        let sharedAudioCtx = null;
+        let activeRingTimers = [];
         let wakeLockSentinel = null;
         let wakeLockDesired = true;
+
+        function loadBackupApplicants() {
+            try {
+                const raw = localStorage.getItem(STORAGE_BACKUP_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function saveBackupApplicants(list) {
+            try {
+                localStorage.setItem(STORAGE_BACKUP_KEY, JSON.stringify(list));
+            } catch (_) {}
+        }
+
+        function loadBackupPassword() {
+            try {
+                const saved = localStorage.getItem(STORAGE_PASS_KEY);
+                return saved && saved.trim().length >= 4 ? saved.trim() : '0828223786';
+            } catch (_) {
+                return '0828223786';
+            }
+        }
+
+        function saveBackupPassword(pass) {
+            try {
+                localStorage.setItem(STORAGE_PASS_KEY, pass);
+            } catch (_) {}
+        }
 
         function isServerModeURL() {
             try {
                 const params = new URLSearchParams(window.location.search);
-                const hash = (window.location.hash || '').toLowerCase();
-                return params.get('server') === '1' || params.get('mode') === 'server' || hash === '#may-chu' || hash === '#server';
+                return params.get('server') === '1' || window.location.hash === '#may-chu';
             } catch (_) {
                 return false;
             }
-        }
-
-        function setServerModeURL(enableServer) {
-            try {
-                const url = new URL(window.location.href);
-                if (enableServer) {
-                    url.searchParams.set('server', '1');
-                    url.hash = 'may-chu';
-                } else {
-                    url.searchParams.delete('server');
-                    url.searchParams.delete('mode');
-                    if (url.hash === '#may-chu' || url.hash === '#server') {
-                        url.hash = '';
-                    }
-                }
-                window.history.replaceState({}, '', url.toString());
-            } catch (_) {}
         }
 
         function getCleanWorkerURL() {
             try {
                 const url = new URL(window.location.href);
                 url.searchParams.delete('server');
-                url.searchParams.delete('mode');
-                url.hash = '';
+                if (url.hash === '#may-chu') url.hash = '';
                 return url.toString();
             } catch (_) {
-                return window.location.origin + window.location.pathname;
+                return window.location.href.split('?')[0].split('#')[0];
             }
         }
 
@@ -1246,65 +1472,56 @@
                 url.hash = 'may-chu';
                 return url.toString();
             } catch (_) {
-                return window.location.origin + window.location.pathname + '?server=1#may-chu';
+                return `${window.location.href.split('?')[0].split('#')[0]}?server=1#may-chu`;
             }
         }
 
-        function copyTextSafe(text, buttonLabelEl, defaultText) {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.left = '-9999px';
-            document.body.appendChild(ta);
-            ta.select();
+        function copyTextSafe(text, feedbackBtnLabelEl, defaultText) {
             try {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = text;
+                tempInput.style.position = 'fixed';
+                tempInput.style.opacity = '0';
+                document.body.appendChild(tempInput);
+                tempInput.select();
                 document.execCommand('copy');
-                if (buttonLabelEl) {
-                    buttonLabelEl.textContent = '✓ Đã sao chép link!';
+                document.body.removeChild(tempInput);
+                if (feedbackBtnLabelEl) {
+                    feedbackBtnLabelEl.textContent = '✓ Đã sao chép đường link!';
                     setTimeout(() => {
-                        buttonLabelEl.textContent = defaultText;
+                        feedbackBtnLabelEl.textContent = defaultText;
                     }, 2200);
                 }
             } catch (err) {
-                console.error('Copy failed:', err);
+                console.warn('Copy failed:', err);
             }
-            document.body.removeChild(ta);
         }
 
-        function updateWakeLockUI(isActive) {
-            const statusText = document.getElementById('wakelock-status-text');
-            const btnLabel = document.getElementById('wakelock-btn-label');
-            const btn = document.getElementById('btn-toggle-wakelock');
-            if (!statusText || !btnLabel || !btn) return;
-            if (wakeLockDesired) {
-                statusText.textContent = isActive ? 'Giữ sáng màn hình: ĐANG HOẠT ĐỘNG' : 'Giữ sáng màn hình: Đã bật';
-                btnLabel.textContent = 'Chống tắt màn hình: BẬT';
-                btn.className = 'px-3.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-300 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 transition-colors';
-            } else {
-                statusText.textContent = 'Giữ sáng màn hình: TẮT';
-                btnLabel.textContent = 'Chống tắt màn hình: TẮT';
-                btn.className = 'px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-400 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 transition-colors';
+        function updateWakeLockUI(isActive, noteText) {
+            const statusTextEl = document.getElementById('wakelock-status-text');
+            const btnLabelEl = document.getElementById('wakelock-btn-label');
+            if (statusTextEl) {
+                statusTextEl.textContent = noteText || (isActive ? 'Đang giữ sáng màn hình 24/7' : 'Giữ sáng màn hình: Tắt');
+            }
+            if (btnLabelEl) {
+                btnLabelEl.textContent = wakeLockDesired ? 'Chống tắt màn hình: BẬT' : 'Chống tắt màn hình: TẮT';
             }
         }
 
         async function requestScreenWakeLock() {
-            if (!wakeLockDesired) {
-                updateWakeLockUI(false);
-                return;
-            }
+            if (!wakeLockDesired) return;
             try {
-                if ('wakeLock' in navigator && !wakeLockSentinel) {
+                if ('wakeLock' in navigator) {
                     wakeLockSentinel = await navigator.wakeLock.request('screen');
-                    updateWakeLockUI(true);
+                    updateWakeLockUI(true, 'Đang giữ sáng màn hình 24/7');
                     wakeLockSentinel.addEventListener('release', () => {
-                        wakeLockSentinel = null;
-                        updateWakeLockUI(false);
+                        updateWakeLockUI(false, 'Màn hình tạm nghỉ (tự bật lại khi mở)');
                     });
                 } else {
-                    updateWakeLockUI(Boolean(wakeLockSentinel));
+                    updateWakeLockUI(true, 'Trực tuyến nền (Tự đồng bộ)');
                 }
             } catch (_) {
-                updateWakeLockUI(false);
+                updateWakeLockUI(true, 'Trực tuyến nền (Tự đồng bộ)');
             }
         }
 
@@ -1315,52 +1532,31 @@
                     wakeLockSentinel = null;
                 }
             } catch (_) {}
-            updateWakeLockUI(false);
+            updateWakeLockUI(false, 'Giữ sáng màn hình: Tắt');
         }
 
         document.addEventListener('visibilitychange', () => {
-            const dash = document.getElementById('admin-dashboard-modal');
-            if (document.visibilityState === 'visible' && dash && !dash.classList.contains('hidden') && wakeLockDesired) {
-                requestScreenWakeLock();
+            if (document.visibilityState === 'visible' && wakeLockDesired) {
+                const dash = document.getElementById('admin-dashboard-modal');
+                if (dash && !dash.classList.contains('hidden')) {
+                    requestScreenWakeLock();
+                }
             }
         });
 
-        function loadBackupApplicants() {
-            try {
-                const raw = window.localStorage.getItem(STORAGE_BACKUP_KEY);
-                const parsed = raw ? JSON.parse(raw) : [];
-                return Array.isArray(parsed) ? parsed : [];
-            } catch (_) {
-                return [];
-            }
-        }
-
-        function saveBackupApplicants(list) {
-            try {
-                window.localStorage.setItem(STORAGE_BACKUP_KEY, JSON.stringify(list));
-            } catch (_) {}
-        }
-
-        function loadBackupPassword() {
-            try {
-                return window.localStorage.getItem(STORAGE_PASS_KEY) || window._cachedAdminPass || '0828223786';
-            } catch (_) {
-                return window._cachedAdminPass || '0828223786';
-            }
-        }
-
-        function saveBackupPassword(pass) {
-            try {
-                window.localStorage.setItem(STORAGE_PASS_KEY, pass);
-            } catch (_) {}
-        }
-
-        // Gộp danh sách từ đám mây (Firestore) và bản sao lưu dự phòng theo mã hồ sơ (CS-xxxx) để không bao giờ mất dữ liệu
+        // Merge applicants across Firestore, Internet Relay, and Local Backup
         function getMergedApplicantsList() {
             const byCodeMap = new Map();
             backupApplicantsList.forEach((item) => {
                 const key = item.code || item.id;
                 if (key) byCodeMap.set(key, { ...item });
+            });
+            remoteRelayApplicantsList.forEach((item) => {
+                const key = item.code || item.id;
+                if (key) {
+                    const prev = byCodeMap.get(key) || {};
+                    byCodeMap.set(key, { ...prev, ...item });
+                }
             });
             cloudApplicantsList.forEach((item) => {
                 const key = item.code || item.id;
@@ -1385,13 +1581,148 @@
             saveBackupApplicants(backupApplicantsList);
         }
 
-        // ================= WEB AUDIO API 5-SECOND PHONE RING BELL SYSTEM =================
-        let soundAlertEnabled = true;
-        let sharedAudioCtx = null;
-        let activeRingOscillators = [];
-        let activeRingStopTimer = null;
+        function upsertRemoteRelayApplicant(record) {
+            const key = record.code || record.id;
+            const idx = remoteRelayApplicantsList.findIndex((x) => (x.code || x.id) === key);
+            if (idx >= 0) {
+                remoteRelayApplicantsList[idx] = { ...remoteRelayApplicantsList[idx], ...record };
+            } else {
+                remoteRelayApplicantsList.unshift(record);
+            }
+            upsertBackupApplicant(record);
+        }
 
-        function ensureAudioContext() {
+        function updateCloudStatusBadge(text) {
+            const el = document.getElementById('cloud-conn-status-text');
+            if (el) el.textContent = text;
+        }
+
+        // Cross-device real-time pub/sub via ntfy.sh + BroadcastChannel
+        async function publishRecordToInternetRelay(actionType, payloadObj) {
+            const envelope = {
+                type: actionType,
+                channel: CLOUD_CHANNEL_ID,
+                ts: Date.now(),
+                data: payloadObj
+            };
+
+            try {
+                await fetch(NTFY_PUBSUB_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Title': `Ho so moi KCN Chau Son: ${payloadObj.code || ''}`,
+                        'Tags': 'briefcase,bell'
+                    },
+                    body: JSON.stringify(envelope)
+                });
+            } catch (err) {
+                console.warn('Ntfy push fallback:', err);
+            }
+
+            try {
+                if (localBroadcastChannel) {
+                    localBroadcastChannel.postMessage(envelope);
+                }
+            } catch (_) {}
+        }
+
+        function handleIncomingRelayEnvelope(envelope, triggerAlert = true) {
+            if (!envelope || envelope.channel !== CLOUD_CHANNEL_ID || !envelope.data) return;
+            const item = envelope.data;
+
+            if (envelope.type === 'NEW_APPLICANT') {
+                const code = item.code || item.id;
+                const isBrandNew = code && !knownApplicantCodes.has(code);
+                if (code) knownApplicantCodes.add(code);
+                upsertRemoteRelayApplicant(item);
+                renderAdminDashboard();
+
+                if (triggerAlert && isBrandNew) {
+                    playTingSound(false);
+                    showNewApplicantToast(item);
+                }
+            } else if (envelope.type === 'UPDATE_STATUS') {
+                const target = remoteRelayApplicantsList.find(a => a.code === item.code || a.id === item.id);
+                if (target) target.status = item.status;
+                const bTarget = backupApplicantsList.find(a => a.code === item.code || a.id === item.id);
+                if (bTarget) {
+                    bTarget.status = item.status;
+                    saveBackupApplicants(backupApplicantsList);
+                }
+                renderAdminDashboard();
+            } else if (envelope.type === 'DELETE_APPLICANT') {
+                remoteRelayApplicantsList = remoteRelayApplicantsList.filter(a => a.code !== item.code && a.id !== item.id);
+                backupApplicantsList = backupApplicantsList.filter(a => a.code !== item.code && a.id !== item.id);
+                saveBackupApplicants(backupApplicantsList);
+                renderAdminDashboard();
+            }
+        }
+
+        function startInternetRealtimeRelay() {
+            try {
+                if ('BroadcastChannel' in window) {
+                    localBroadcastChannel = new BroadcastChannel(CLOUD_CHANNEL_ID);
+                    localBroadcastChannel.onmessage = (ev) => {
+                        handleIncomingRelayEnvelope(ev.data, true);
+                    };
+                }
+            } catch (_) {}
+
+            const connectSSE = () => {
+                try {
+                    if (ntfyEventSource) {
+                        ntfyEventSource.close();
+                    }
+                    ntfyEventSource = new EventSource(NTFY_SSE_URL);
+                    ntfyEventSource.onopen = () => {
+                        updateCloudStatusBadge('ĐÃ KẾT NỐI ĐÁM MÂY TRỰC TUYẾN');
+                        setTimeout(() => {
+                            isInitialRelayLoaded = true;
+                        }, 1500);
+                    };
+                    ntfyEventSource.onmessage = (event) => {
+                        try {
+                            const packet = JSON.parse(event.data);
+                            if (packet && packet.event === 'message' && packet.message) {
+                                const envelope = JSON.parse(packet.message);
+                                handleIncomingRelayEnvelope(envelope, isInitialRelayLoaded);
+                            }
+                        } catch (_) {}
+                    };
+                    ntfyEventSource.onerror = () => {
+                        updateCloudStatusBadge('ĐANG TỰ KẾT NỐI LẠI ĐÁM MÂY...');
+                    };
+                } catch (err) {
+                    console.warn('SSE init error:', err);
+                }
+            };
+
+            connectSSE();
+
+            if (relayPollTimer) clearInterval(relayPollTimer);
+            relayPollTimer = setInterval(async () => {
+                try {
+                    const res = await fetch(`https://ntfy.sh/${CLOUD_CHANNEL_ID}/json?poll=1&since=12h`);
+                    if (!res.ok) return;
+                    updateCloudStatusBadge('ĐÃ KẾT NỐI ĐÁM MÂY TRỰC TUYẾN');
+                    const rawText = await res.text();
+                    const lines = rawText.split('\n').filter(Boolean);
+                    lines.forEach((line) => {
+                        try {
+                            const packet = JSON.parse(line);
+                            if (packet && packet.event === 'message' && packet.message) {
+                                const envelope = JSON.parse(packet.message);
+                                handleIncomingRelayEnvelope(envelope, isInitialRelayLoaded);
+                            }
+                        } catch (_) {}
+                    });
+                    isInitialRelayLoaded = true;
+                } catch (_) {}
+            }, 6000);
+        }
+
+        // Web Audio API 5-Second Continuous Ringtone Alert
+        function getAudioContext() {
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
             if (!AudioCtx) return null;
             if (!sharedAudioCtx) {
@@ -1404,90 +1735,91 @@
         }
 
         function stopRingingSound() {
-            if (activeRingStopTimer) {
-                clearTimeout(activeRingStopTimer);
-                activeRingStopTimer = null;
+            activeRingTimers.forEach((timerId) => clearTimeout(timerId));
+            activeRingTimers = [];
+            if (sharedAudioCtx && sharedAudioCtx.state === 'running') {
+                sharedAudioCtx.close().catch(() => {});
+                sharedAudioCtx = null;
             }
-            activeRingOscillators.forEach((osc) => {
-                try {
-                    osc.stop();
-                    osc.disconnect();
-                } catch (_) {}
+        }
+
+        function triggerSingleRingBurst(ctx, startOffsetSec = 0) {
+            const now = ctx.currentTime + startOffsetSec;
+            const ringCadence = [
+                { t: 0.00, f1: 1174.66, f2: 1567.98, d: 0.22 },
+                { t: 0.25, f1: 1318.51, f2: 1760.00, d: 0.22 },
+                { t: 0.50, f1: 1174.66, f2: 1567.98, d: 0.22 },
+                { t: 0.75, f1: 1318.51, f2: 1760.00, d: 0.35 }
+            ];
+
+            ringCadence.forEach(({ t, f1, f2, d }) => {
+                const osc1 = ctx.createOscillator();
+                const osc2 = ctx.createOscillator();
+                const gain = ctx.createGain();
+
+                osc1.type = 'triangle';
+                osc2.type = 'sine';
+                osc1.frequency.setValueAtTime(f1, now + t);
+                osc2.frequency.setValueAtTime(f2, now + t);
+
+                gain.gain.setValueAtTime(0.001, now + t);
+                gain.gain.exponentialRampToValueAtTime(0.45, now + t + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + t + d);
+
+                osc1.connect(gain);
+                osc2.connect(gain);
+                gain.connect(ctx.destination);
+
+                osc1.start(now + t);
+                osc2.start(now + t);
+                osc1.stop(now + t + d + 0.02);
+                osc2.stop(now + t + d + 0.02);
             });
-            activeRingOscillators = [];
         }
 
         function playTingSound(forceTest = false) {
             if (!soundAlertEnabled && !forceTest) return;
             try {
                 stopRingingSound();
-                const ctx = ensureAudioContext();
+                const ctx = getAudioContext();
                 if (!ctx) return;
 
-                const now = ctx.currentTime;
-                const totalDuration = 5.0; // Reo liên tục đúng 5 giây (5000ms)
+                // Continuous 5-second phone ring pattern (3 bursts across 5.0 seconds)
+                triggerSingleRingBurst(ctx, 0.02);
+                const t2 = setTimeout(() => {
+                    const c2 = getAudioContext();
+                    if (c2) triggerSingleRingBurst(c2, 0.01);
+                }, 1750);
+                const t3 = setTimeout(() => {
+                    const c3 = getAudioContext();
+                    if (c3) triggerSingleRingBurst(c3, 0.01);
+                }, 3500);
+                const tEnd = setTimeout(() => {
+                    activeRingTimers = [];
+                }, 5000);
 
-                // Tạo 2 bộ dao động tần số hài hòa tạo âm sắc chuông điện thoại ngân vang rõ nét
-                const osc1 = ctx.createOscillator();
-                const osc2 = ctx.createOscillator();
-                const masterGain = ctx.createGain();
-
-                osc1.type = 'triangle';
-                osc2.type = 'sine';
-                osc1.frequency.setValueAtTime(1046.50, now); // C6
-                osc2.frequency.setValueAtTime(1318.51, now); // E6
-
-                // Lập trình các hồi chuông reo liên tiếp trong trọn vẹn 5 giây (3 hồi reo: 0-1.35s, 1.75-3.10s, 3.50-5.00s)
-                masterGain.gain.setValueAtTime(0.0001, now);
-                const bursts = [
-                    { start: 0.0, end: 1.35 },
-                    { start: 1.75, end: 3.10 },
-                    { start: 3.50, end: 5.00 }
-                ];
-
-                bursts.forEach((b) => {
-                    const pulseStep = 0.065; // Nhịp rung chuông điện thoại
-                    for (let t = b.start; t < b.end; t += pulseStep) {
-                        const hitTime = now + t;
-                        const offTime = Math.min(now + t + pulseStep * 0.65, now + b.end);
-                        masterGain.gain.setValueAtTime(0.001, hitTime);
-                        masterGain.gain.exponentialRampToValueAtTime(0.36, hitTime + 0.01);
-                        masterGain.gain.exponentialRampToValueAtTime(0.02, offTime);
-                    }
-                    masterGain.gain.setValueAtTime(0.0001, now + b.end + 0.02);
-                });
-
-                osc1.connect(masterGain);
-                osc2.connect(masterGain);
-                masterGain.connect(ctx.destination);
-
-                osc1.start(now);
-                osc2.start(now);
-                osc1.stop(now + totalDuration + 0.05);
-                osc2.stop(now + totalDuration + 0.05);
-
-                activeRingOscillators = [osc1, osc2];
-                activeRingStopTimer = setTimeout(() => {
-                    stopRingingSound();
-                }, (totalDuration + 0.1) * 1000);
+                activeRingTimers.push(t2, t3, tEnd);
             } catch (err) {
-                console.warn('Audio playback skipped:', err);
+                console.warn('Web Audio API playback skipped until user interaction:', err);
             }
         }
 
         function showNewApplicantToast(applicant) {
             const toast = document.getElementById('new-applicant-toast');
             if (!toast) return;
-            const cleanPhone = String(applicant.phone || '').replace(/[^0-9]/g, '');
-            document.getElementById('toast-applicant-name').textContent = `${applicant.fullname || 'Ứng viên mới'} (${applicant.phone || ''})`;
-            document.getElementById('toast-applicant-detail').innerHTML = `Đăng ký vào: <strong class="text-amber-300">${escapeHtml(applicant.company || 'KCN Châu Sơn')}</strong> • Quê: ${escapeHtml(applicant.hometown || '')}`;
-            document.getElementById('toast-call-link').href = `tel:${cleanPhone}`;
+            const nameEl = document.getElementById('toast-applicant-name');
+            const detailEl = document.getElementById('toast-applicant-detail');
+            const callLinkEl = document.getElementById('toast-call-link');
+
+            if (nameEl) nameEl.textContent = `${applicant.fullname || 'Ứng viên mới'} (${applicant.code || 'CS-MỚI'})`;
+            if (detailEl) detailEl.textContent = `SĐT: ${applicant.phone || ''} • Đăng ký: ${applicant.company || 'KCN Châu Sơn'}`;
+            if (callLinkEl) callLinkEl.href = `tel:${applicant.phone || '0828223786'}`;
 
             toast.classList.remove('hidden');
             clearTimeout(window._toastHideTimer);
             window._toastHideTimer = setTimeout(() => {
                 toast.classList.add('hidden');
-            }, 14000);
+            }, 12000);
         }
 
         function updateSoundToggleUI() {
@@ -1500,21 +1832,18 @@
                 icon.className = 'fa-solid fa-bell';
                 label.textContent = 'Chuông báo: BẬT';
             } else {
-                btn.className = 'px-3.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-300 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow transition-colors';
+                btn.className = 'px-3.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-300 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition-colors';
                 icon.className = 'fa-solid fa-bell-slash';
                 label.textContent = 'Chuông báo: TẮT';
             }
         }
 
-        // Unlock AudioContext on first user interaction anywhere on the page
-        ['click', 'touchstart', 'keydown'].forEach((evt) => {
-            window.addEventListener(evt, () => ensureAudioContext(), { once: true, passive: true });
-        });
-
+        // Initialize Cloud Backend (Internet Relay + Firebase Firestore when available)
         async function initCloudBackend() {
+            startInternetRealtimeRelay();
+
             try {
                 if (typeof __firebase_config === 'undefined') {
-                    console.warn('Firebase config unavailable, running in local fallback mode.');
                     return;
                 }
                 const firebaseConfig = JSON.parse(__firebase_config);
@@ -1522,405 +1851,78 @@
                 auth = getAuth(app);
                 db = getFirestore(app);
 
-                // RULE 3: Authenticate FIRST before any Firestore operation
                 if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                     await signInWithCustomToken(auth, __initial_auth_token);
                 } else {
                     await signInAnonymously(auth);
                 }
 
-                currentUser = auth.currentUser;
                 onAuthStateChanged(auth, (user) => {
-                    currentUser = user;
                     if (user) {
-                        listenToAdminConfig();
-                        listenToRealtimeApplicants();
+                        currentUser = user;
+                        subscribeToCloudData();
                     }
                 });
-
-                if (currentUser) {
-                    listenToAdminConfig();
-                    listenToRealtimeApplicants();
-                }
             } catch (err) {
                 console.error('Firebase initialization error:', err);
             }
         }
 
-        // RULE 1 & RULE 2: Simple collection/doc path under /artifacts/{appId}/public/data/... without complex queries
-        function listenToAdminConfig() {
-            if (!db || !currentUser || unsubscribeAdminConfig) return;
-            const configDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'admin_auth');
-            unsubscribeAdminConfig = onSnapshot(
-                configDocRef,
-                (snap) => {
-                    if (snap.exists() && snap.data().password) {
-                        adminPassword = String(snap.data().password);
-                        window._cachedAdminPass = adminPassword;
-                        saveBackupPassword(adminPassword);
-                    }
-                },
-                (err) => {
-                    console.error('Admin config snapshot error:', err);
-                }
-            );
-        }
+        function subscribeToCloudData() {
+            if (!db || !currentUser) return;
 
-        function listenToRealtimeApplicants() {
-            if (!db || !currentUser || unsubscribeApplicants) return;
+            if (unsubscribeApplicants) unsubscribeApplicants();
             const applicantsCol = collection(db, 'artifacts', appId, 'public', 'data', 'applicants');
             unsubscribeApplicants = onSnapshot(
                 applicantsCol,
                 (snapshot) => {
                     const items = [];
                     let newestNewApplicant = null;
-
                     snapshot.forEach((docSnap) => {
                         const data = { id: docSnap.id, ...docSnap.data() };
                         items.push(data);
-                        if (!knownApplicantIds.has(docSnap.id)) {
-                            knownApplicantIds.add(docSnap.id);
-                            if (isInitialApplicantsLoaded) {
-                                newestNewApplicant = data;
-                            }
+                        const isNewId = !knownApplicantIds.has(docSnap.id);
+                        const isNewCode = data.code && !knownApplicantCodes.has(data.code);
+                        knownApplicantIds.add(docSnap.id);
+                        if (data.code) knownApplicantCodes.add(data.code);
+
+                        if (isNewId && isNewCode && isInitialApplicantsLoaded) {
+                            newestNewApplicant = data;
                         }
                     });
-                    // Sort newest first in memory (RULE 2) and sync dual storage
                     items.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
                     cloudApplicantsList = items;
-                    items.forEach((it) => upsertBackupApplicant(it));
+                    items.forEach((item) => upsertBackupApplicant(item));
                     renderAdminDashboard();
 
-                    if (isInitialApplicantsLoaded && newestNewApplicant) {
+                    if (newestNewApplicant) {
                         playTingSound(false);
                         showNewApplicantToast(newestNewApplicant);
                     }
                     isInitialApplicantsLoaded = true;
                 },
-                (err) => {
-                    console.error('Applicants snapshot error:', err);
+                (error) => {
+                    console.error('Firestore applicants listener error:', error);
+                }
+            );
+
+            if (unsubscribeAdminConfig) unsubscribeAdminConfig();
+            const configDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'admin_auth');
+            unsubscribeAdminConfig = onSnapshot(
+                configDocRef,
+                (docSnap) => {
+                    if (docSnap.exists() && docSnap.data().password) {
+                        adminPassword = docSnap.data().password;
+                        saveBackupPassword(adminPassword);
+                    }
+                },
+                (error) => {
+                    console.error('Firestore config listener error:', error);
                 }
             );
         }
 
-        // Complete Data of all 12 Companies & Roles at Chau Son Industrial Park
-        const CHAU_SON_JOBS = [
-            {
-                id: 'honda-lock',
-                company: 'Công ty TNHH Honda Lock Việt Nam',
-                role: 'Lắp ráp khóa ô tô / xe máy',
-                salaryText: '9.5 - 14.5 triệu',
-                salaryGroup: 'high14',
-                industry: 'Cơ khí/Ô tô',
-                shift: 'Xoay ca',
-                shiftLabel: 'Xoay ca ngày/đêm',
-                age: 'Nam/Nữ (18 - 42 tuổi)',
-                highlights: ['Thưởng 2 lần/năm', 'Xe đưa đón miễn phí', 'Chuyên cần + Nhà trọ 1.3tr', 'Ăn ca miễn phí'],
-                work: [
-                    'Lắp ráp bộ khóa điện, tay nắm cửa, gương chiếu hậu cho ô tô và xe máy Honda.',
-                    'Làm việc trong dây chuyền hiện đại, điều hòa mát mẻ, tiêu chuẩn Nhật Bản.'
-                ],
-                benefits: [
-                    'Thu nhập ổn định 9.5 - 14.5 triệu/tháng.',
-                    'Thưởng 2 lần/năm (thưởng Tết và thưởng giữa năm hấp dẫn).',
-                    'Có xe đưa đón nhiều tuyến tại Hà Nam, phụ cấp chuyên cần + nhà trọ đầy đủ.'
-                ],
-                reqs: [
-                    'Nam/Nữ từ 18 - 42 tuổi, sức khỏe tốt.',
-                    'Tốt nghiệp THCS trở lên, không yêu cầu kinh nghiệm.'
-                ]
-            },
-            {
-                id: 'sumi-vn',
-                company: 'Công ty TNHH Hệ thống Dây dẫn Sumi Việt Nam',
-                role: 'Sản xuất bộ dây điện ô tô',
-                salaryText: '9 - 13.5 triệu',
-                salaryGroup: 'under13',
-                industry: 'Điện tử',
-                shift: 'Xoay ca',
-                shiftLabel: 'Xoay ca ngày/đêm',
-                age: 'Nam/Nữ (18 - 45 tuổi)',
-                highlights: ['Chuyên cần 600k', 'Phụ cấp nhà trọ/đi lại', 'Công việc nhẹ nhàng', 'Thưởng tháng 13'],
-                work: [
-                    'Cắm giắc, quấn băng dính, lắp ráp hệ thống dây dẫn điện ô tô xuất khẩu.',
-                    'Công việc nhẹ nhàng, không độc hại, phỏng vấn đỗ đi làm ngay.'
-                ],
-                benefits: [
-                    'Thu nhập 9 - 13.5 triệu/tháng.',
-                    'Phụ cấp chuyên cần 600.000đ/tháng + phụ cấp nhà trọ, xăng xe, con nhỏ.',
-                    'Miễn phí ăn ca, đóng BHXH đầy đủ và thưởng tháng lương thứ 13.'
-                ],
-                reqs: [
-                    'Nam/Nữ độ tuổi 18 - 45 tuổi.',
-                    'Biết đọc biết viết, không mù màu, chăm chỉ chịu khó.'
-                ]
-            },
-            {
-                id: 'seoul-semi',
-                company: 'Công ty TNHH Seoul Semiconductor Vina',
-                role: 'Sản xuất đèn LED & linh kiện bán dẫn',
-                salaryText: '10 - 15.5 triệu',
-                salaryGroup: 'high14',
-                industry: 'Điện tử',
-                shift: 'Xoay ca',
-                shiftLabel: 'Xoay ca ngày/đêm',
-                age: 'Nam/Nữ (18 - 40 tuổi)',
-                highlights: ['Phòng sạch điều hòa 100%', 'Ăn ca miễn phí', 'Thu nhập top đầu KCN', 'Hỗ trợ KTX'],
-                work: [
-                    'Vận hành máy sản xuất chip LED, linh kiện điện tử bán dẫn trong phòng sạch điều hòa 100%.',
-                    'Kiểm tra ngoại quan sản phẩm và đóng gói.'
-                ],
-                benefits: [
-                    'Thu nhập cao 10 - 15.5 triệu/tháng.',
-                    'Phụ cấp phòng sạch, chuyên cần, nhà trọ và xăng xe đầy đủ.',
-                    'Ăn ca miễn phí tại công ty, hỗ trợ ký túc xá cho lao động ở xa.'
-                ],
-                reqs: [
-                    'Nam/Nữ từ 18 - 40 tuổi, tốt nghiệp THCS trở lên.',
-                    'Không yêu cầu kinh nghiệm, có thể xoay ca.'
-                ]
-            },
-            {
-                id: 'kmw-vn',
-                company: 'Công ty TNHH KMW Việt Nam',
-                role: 'Thiết bị viễn thông 5G & chiếu sáng LED',
-                salaryText: '9.5 - 15 triệu',
-                salaryGroup: 'high14',
-                industry: 'Điện tử',
-                shift: 'Xoay ca',
-                shiftLabel: 'Xoay ca ngày/đêm',
-                age: 'Nam/Nữ (18 - 42 tuổi)',
-                highlights: ['Tăng ca đều', 'Thưởng lễ tết cao', 'Ăn 2 bữa miễn phí', 'Phụ cấp 1.3 triệu'],
-                work: [
-                    'Lắp ráp thiết bị trạm thu phát sóng viễn thông 5G và đèn LED công nghiệp.',
-                    'Môi trường làm việc hiện đại, sạch sẽ, tăng ca ổn định quanh năm.'
-                ],
-                benefits: [
-                    'Thu nhập 9.5 - 15 triệu/tháng.',
-                    'Tăng ca đều, thưởng lễ tết cao và thưởng tháng lương 13.',
-                    'Phục vụ 2 bữa ăn ca miễn phí, đóng BHXH 100%.'
-                ],
-                reqs: [
-                    'Nam/Nữ từ 18 - 42 tuổi, sức khỏe tốt.',
-                    'Chấp nhận lao động phổ thông chưa có kinh nghiệm.'
-                ]
-            },
-            {
-                id: 'friesland',
-                company: 'Công ty TNHH FrieslandCampina Hà Nam',
-                role: 'Sữa Cô Gái Hà Lan - Vận hành & Đóng gói',
-                salaryText: '10 - 14 triệu',
-                salaryGroup: 'high14',
-                industry: 'Thực phẩm/Đồ uống',
-                shift: 'Xoay ca',
-                shiftLabel: 'Xoay ca ngày/đêm',
-                age: 'Nam/Nữ (18 - 42 tuổi)',
-                highlights: ['Tặng sữa hàng tháng', 'Bảo hiểm 24/24', 'Thưởng sản lượng', 'Tập đoàn Hà Lan'],
-                work: [
-                    'Vận hành dây chuyền chiết rót, đóng gói sữa Cô Gái Hà Lan tự động hóa cao.',
-                    'Kiểm tra chất lượng sản phẩm và hỗ trợ kho thành phẩm.'
-                ],
-                benefits: [
-                    'Thu nhập 10 - 14 triệu/tháng.',
-                    'Được tặng sữa Cô Gái Hà Lan hàng tháng, mua bảo hiểm tai nạn 24/24.',
-                    'Thưởng KPI hàng tháng và thưởng Tết lớn.'
-                ],
-                reqs: [
-                    'Nam/Nữ từ 18 - 42 tuổi, tốt nghiệp THPT hoặc Trung cấp/Cao đẳng.',
-                    'Nhanh nhẹn, trung thực, chịu được áp lực công việc.'
-                ]
-            },
-            {
-                id: 'number-one',
-                company: 'Công ty TNHH Number One Hà Nam',
-                role: 'Tập đoàn Tân Hiệp Phát - Sản xuất & Đóng gói',
-                salaryText: '9.5 - 14 triệu',
-                salaryGroup: 'high14',
-                industry: 'Thực phẩm/Đồ uống',
-                shift: 'Xoay ca',
-                shiftLabel: 'Xoay ca ngày/đêm',
-                age: 'Nam/Nữ (18 - 45 tuổi)',
-                highlights: ['Bao ăn 2 bữa', 'Thưởng sản lượng', 'Nhận đến 45 tuổi', 'Thưởng lễ Tết'],
-                work: [
-                    'Vận hành dây chuyền sản xuất & đóng gói nước giải khát đóng chai vô trùng.',
-                    'Sắp xếp hàng hóa thành phẩm và hỗ trợ bộ phận kho vận.'
-                ],
-                benefits: [
-                    'Thu nhập 9.5 - 14 triệu/tháng.',
-                    'Bao ăn 2 bữa miễn phí tại nhà ăn công ty, thưởng sản lượng hàng tháng.',
-                    'Đầy đủ chế độ BHXH, BHYT, BHTN và thưởng tháng 13.'
-                ],
-                reqs: [
-                    'Nam/Nữ từ 18 - 45 tuổi, sức khỏe tốt.',
-                    'Tốt nghiệp THCS trở lên, nhiệt tình trong công việc.'
-                ]
-            },
-            {
-                id: 'anam-elec',
-                company: 'Công ty TNHH Anam Electronics Việt Nam',
-                role: 'Lắp ráp thiết bị âm thanh cao cấp',
-                salaryText: '9 - 13.5 triệu',
-                salaryGroup: 'under13',
-                industry: 'Điện tử',
-                shift: 'Hành chính',
-                shiftLabel: 'Hành chính / Tăng ca',
-                age: 'Nam/Nữ (18 - 42 tuổi)',
-                highlights: ['Ngồi làm việc 100%', 'Môi trường sạch đẹp', 'Chuyên cần 500k', 'Ăn ca miễn phí'],
-                work: [
-                    'Lắp ráp thiết bị âm thanh cao cấp, loa, amply xuất khẩu.',
-                    'Ngồi làm việc 100% trong xưởng điều hòa sạch đẹp.'
-                ],
-                benefits: [
-                    'Thu nhập 9 - 13.5 triệu/tháng.',
-                    'Phụ cấp chuyên cần 500.000đ/tháng, xăng xe, nhà trọ và ăn ca miễn phí.',
-                    'Thưởng tháng 13, nghỉ Chủ Nhật.'
-                ],
-                reqs: [
-                    'Nam/Nữ từ 18 - 42 tuổi, khéo léo, mắt tốt.',
-                    'Không yêu cầu kinh nghiệm.'
-                ]
-            },
-            {
-                id: 'dream-plastic',
-                company: 'Công ty TNHH Dream Plastic',
-                role: 'Sản xuất đồ chơi xuất khẩu',
-                salaryText: '8.5 - 12.5 triệu',
-                salaryGroup: 'under13',
-                industry: 'May mặc/Nhựa',
-                shift: 'Hành chính',
-                shiftLabel: 'Hành chính / Tăng ca',
-                age: 'Nam/Nữ (18 - 45 tuổi)',
-                highlights: ['Không cần kinh nghiệm', 'Nhận từ 18-45 tuổi', 'Đào tạo hưởng lương', 'Nghỉ Chủ Nhật'],
-                work: [
-                    'May thú nhồi bông và lắp ráp chi tiết nhựa đồ chơi xuất khẩu.',
-                    'Công việc đơn giản, dễ học, phù hợp nhiều độ tuổi.'
-                ],
-                benefits: [
-                    'Thu nhập 8.5 - 12.5 triệu/tháng.',
-                    'Không yêu cầu kinh nghiệm, nhận từ 18 - 45 tuổi, đào tạo hưởng nguyên lương.',
-                    'Ăn ca miễn phí, chuyên cần 500.000đ/tháng, thưởng năng suất.'
-                ],
-                reqs: [
-                    'Nam/Nữ từ 18 - 45 tuổi, chăm chỉ, nhiệt tình.',
-                    'Không yêu cầu bằng cấp cao.'
-                ]
-            },
-            {
-                id: 'yuwa-vn',
-                company: 'Công ty TNHH Yuwa Việt Nam',
-                role: 'Ép nhựa kỹ thuật cao & khuôn mẫu',
-                salaryText: '9 - 13.5 triệu',
-                salaryGroup: 'under13',
-                industry: 'May mặc/Nhựa',
-                shift: 'Xoay ca',
-                shiftLabel: 'Xoay ca ngày/đêm',
-                age: 'Nam/Nữ (18 - 40 tuổi)',
-                highlights: ['Phụ cấp chuyên cần', 'Phụ cấp độc hại/phòng sạch', 'Thưởng Tết 2 tháng', 'Ăn ca miễn phí'],
-                work: [
-                    'Vận hành máy ép nhựa kỹ thuật cao và khuôn mẫu linh kiện máy ảnh, máy in Nhật Bản.',
-                    'Kiểm tra ngoại quan và đóng gói thành phẩm.'
-                ],
-                benefits: [
-                    'Thu nhập 9 - 13.5 triệu/tháng.',
-                    'Phụ cấp độc hại/phòng sạch và chuyên cần đầy đủ.',
-                    'Thưởng Tết trung bình 2 tháng lương, đóng BHXH 100%.'
-                ],
-                reqs: [
-                    'Nam/Nữ từ 18 - 40 tuổi, tốt nghiệp THCS trở lên.',
-                    'Không yêu cầu kinh nghiệm.'
-                ]
-            },
-            {
-                id: 'jy-hanam',
-                company: 'Công ty TNHH JY Hà Nam',
-                role: 'May mặc & phụ kiện xuất khẩu',
-                salaryText: '8.5 - 13 triệu',
-                salaryGroup: 'under13',
-                industry: 'May mặc/Nhựa',
-                shift: 'Hành chính',
-                shiftLabel: 'Hành chính / Tăng ca nhẹ',
-                age: 'Nam/Nữ (18 - 45 tuổi)',
-                highlights: ['Làm hành chính', 'Tăng ca nhẹ', 'Nghỉ Chủ Nhật', 'Thưởng sản lượng cao'],
-                work: [
-                    'May trang phục thời trang & phụ kiện xuất khẩu trên dây chuyền hiện đại.',
-                    'Làm giờ hành chính / tăng ca nhẹ, nghỉ Chủ Nhật hàng tuần.'
-                ],
-                benefits: [
-                    'Thu nhập 8.5 - 13 triệu/tháng.',
-                    'Thưởng sản lượng theo tay nghề, phụ cấp chuyên cần & xăng xe.',
-                    'Ăn trưa miễn phí, thưởng tháng 13 đầy đủ.'
-                ],
-                reqs: [
-                    'Nam/Nữ từ 18 - 45 tuổi. Nhận cả thợ may và lao động phổ thông học việc.'
-                ]
-            },
-            {
-                id: 'thoi-vu-kcn',
-                company: 'Tuyển Thời Vụ & Bán Thời Gian KCN Châu Sơn',
-                role: 'Nhận lương tuần / tháng - Đi làm ngay',
-                salaryText: '8.5 - 12 triệu',
-                salaryGroup: 'under13',
-                industry: 'Thời vụ/Kho vận',
-                shift: 'Hành chính',
-                shiftLabel: 'Linh hoạt / Theo ca',
-                age: 'Nam/Nữ (18 - 48 tuổi)',
-                highlights: ['Nhận lương tuần/tháng', 'Không cần hồ sơ gốc', 'Hỗ trợ ứng lương', 'Đi làm ngay'],
-                work: [
-                    'Đóng gói linh kiện điện tử, dán tem, phân loại hàng hóa nhẹ nhàng tại các nhà máy KCN Châu Sơn.',
-                    'Phù hợp người cần việc gấp, sinh viên hoặc người chờ việc.'
-                ],
-                benefits: [
-                    'Thu nhập 8.5 - 12 triệu/tháng (nhận lương theo tuần hoặc theo tháng linh hoạt).',
-                    'Đi làm ngay không cần hồ sơ gốc (chỉ cần CCCD), hỗ trợ ứng lương hàng tuần.'
-                ],
-                reqs: [
-                    'Nam/Nữ từ 18 - 48 tuổi, có CCCD gốc là đi làm ngay.'
-                ]
-            },
-            {
-                id: 'ky-thuat-kho-van',
-                company: 'Khối Kỹ Thuật Viên, Tổ Trưởng, KCS & Lái Xe Nâng/Kho Vận',
-                role: 'Phỏng vấn trực tiếp với quản lý nhà máy',
-                salaryText: '11 - 18 triệu',
-                salaryGroup: 'high14',
-                industry: 'Thời vụ/Kho vận',
-                shift: 'Hành chính',
-                shiftLabel: 'Hành chính / Theo ca',
-                age: 'Nam/Nữ (20 - 45 tuổi)',
-                highlights: ['Thu nhập 11 - 18 triệu', 'Phỏng vấn trực tiếp QL', 'Cơ hội thăng tiến', 'Đãi ngộ cấp quản lý'],
-                work: [
-                    'Bảo trì thiết bị, vận hành máy CNC/khuôn mẫu, quản lý chuyền sản xuất (Tổ trưởng), kiểm soát chất lượng (KCS), lái xe nâng & xuất nhập kho.',
-                    'Phỏng vấn trực tiếp với quản lý bộ phận của nhà máy.'
-                ],
-                benefits: [
-                    'Thu nhập hấp dẫn 11 - 18 triệu/tháng tùy vị trí và kinh nghiệm.',
-                    'Phụ cấp trách nhiệm, phụ cấp bằng cấp, thưởng KPI quý/năm.'
-                ],
-                reqs: [
-                    'Có kinh nghiệm tương đương hoặc có bằng Trung cấp/Cao đẳng/Đại học hoặc chứng chỉ lái xe nâng.'
-                ]
-            }
-        ];
-
-        const TYPEWRITER_PHRASES = [
-            'Thu nhập ổn định 9 - 16 Triệu/tháng',
-            'Đi làm ngay - Không qua trung gian',
-            'Hỗ trợ nhà trọ & Xe đưa đón miễn phí',
-            'Phỏng vấn hàng ngày - Đỗ nhận việc luôn'
-        ];
-
-        const LIVE_APPLICANTS = [
-            '🎉 Bạn Nguyễn Văn Hùng (24 tuổi) vừa đăng ký vào Honda Lock Việt Nam • 2 phút trước',
-            '🔥 Chị Trần Thị Mai (29 tuổi) vừa đăng ký vào Sumi Việt Nam • 4 phút trước',
-            '⚡ Anh Phạm Minh Tuấn (26 tuổi) vừa đăng ký vào Seoul Semiconductor Vina • 6 phút trước',
-            '🎉 Bạn Lê Thu Thảo (22 tuổi) vừa đăng ký vào KMW Việt Nam • 9 phút trước',
-            '🔥 Anh Vũ Văn Đức (31 tuổi) vừa đăng ký vào Number One Hà Nam • 12 phút trước',
-            '⚡ Chị Đặng Thị Lan (35 tuổi) vừa đăng ký vào Dream Plastic • 15 phút trước'
-        ];
-
-        let selectedModalJob = null;
-        let lastSubmittedCandidate = null;
-
+        // Typewriter Effect
         function startTypewriter() {
             const el = document.getElementById('typewriter-text');
             if (!el) return;
@@ -1928,224 +1930,190 @@
             let charIdx = TYPEWRITER_PHRASES[0].length;
             let isDeleting = true;
 
-            setTimeout(function tick() {
-                const targetEl = document.getElementById('typewriter-text');
-                if (!targetEl) return;
+            function tick() {
                 const currentPhrase = TYPEWRITER_PHRASES[phraseIdx];
                 if (isDeleting) {
                     charIdx--;
-                    targetEl.textContent = currentPhrase.substring(0, charIdx);
+                    el.textContent = currentPhrase.substring(0, charIdx);
                     if (charIdx === 0) {
                         isDeleting = false;
                         phraseIdx = (phraseIdx + 1) % TYPEWRITER_PHRASES.length;
-                        setTimeout(tick, 350);
+                        setTimeout(tick, 400);
                         return;
                     }
-                    setTimeout(tick, 32);
+                    setTimeout(tick, 35);
                 } else {
                     charIdx++;
-                    targetEl.textContent = currentPhrase.substring(0, charIdx);
+                    el.textContent = currentPhrase.substring(0, charIdx);
                     if (charIdx === currentPhrase.length) {
                         isDeleting = true;
-                        setTimeout(tick, 2200);
+                        setTimeout(tick, 2400);
                         return;
                     }
                     setTimeout(tick, 55);
                 }
-            }, 2200);
+            }
+            setTimeout(tick, 2200);
         }
 
+        // Live Candidate Ticker
         function startLiveApplicantTicker() {
-            const el = document.getElementById('live-applicant-ticker');
-            if (!el) return;
+            const tickerEl = document.getElementById('live-applicant-ticker');
+            if (!tickerEl) return;
             let idx = 0;
             setInterval(() => {
-                const targetEl = document.getElementById('live-applicant-ticker');
-                if (!targetEl) return;
-                idx = (idx + 1) % LIVE_APPLICANTS.length;
-                targetEl.style.opacity = '0';
-                targetEl.style.transform = 'translateY(6px)';
+                idx = (idx + 1) % LIVE_TICKER_MESSAGES.length;
+                tickerEl.style.opacity = '0';
                 setTimeout(() => {
-                    const innerEl = document.getElementById('live-applicant-ticker');
-                    if (!innerEl) return;
-                    innerEl.textContent = LIVE_APPLICANTS[idx];
-                    innerEl.style.opacity = '1';
-                    innerEl.style.transform = 'translateY(0)';
-                }, 280);
-            }, 3800);
+                    tickerEl.textContent = LIVE_TICKER_MESSAGES[idx];
+                    tickerEl.style.opacity = '1';
+                }, 250);
+            }, 4200);
         }
 
+        // Animated Counters
         function startCounters() {
-            const counters = document.querySelectorAll('.counter-num');
-            counters.forEach(counter => {
-                const target = parseInt(counter.getAttribute('data-target'), 10);
-                const duration = 1600;
-                const stepTime = 25;
-                const steps = duration / stepTime;
-                const increment = target / steps;
+            document.querySelectorAll('.counter-num').forEach(el => {
+                const target = parseInt(el.dataset.target, 10);
                 let current = 0;
-
+                const step = Math.max(1, Math.ceil(target / 45));
                 const timer = setInterval(() => {
-                    current += increment;
+                    current += step;
                     if (current >= target) {
-                        counter.textContent = target.toLocaleString('vi-VN');
+                        el.textContent = target.toLocaleString('vi-VN');
                         clearInterval(timer);
                     } else {
-                        counter.textContent = Math.floor(current).toLocaleString('vi-VN');
+                        el.textContent = current.toLocaleString('vi-VN');
                     }
-                }, stepTime);
+                }, 28);
             });
         }
 
-        function populateCompanySelect() {
-            const selectEl = document.getElementById('inp-company');
-            const adminCompanyFilter = document.getElementById('admin-filter-company');
-            CHAU_SON_JOBS.forEach(job => {
-                const opt = document.createElement('option');
-                const label = `${job.company} — ${job.role} (${job.salaryText})`;
-                opt.value = label;
-                opt.textContent = label;
-                selectEl.appendChild(opt);
-
-                if (adminCompanyFilter) {
-                    const fOpt = document.createElement('option');
-                    fOpt.value = job.company;
-                    fOpt.textContent = job.company;
-                    adminCompanyFilter.appendChild(fOpt);
-                }
-            });
-        }
-
+        // Render Job Cards
         function renderJobCards() {
-            const q = document.getElementById('search-job-input').value.trim().toLowerCase();
-            const ind = document.getElementById('filter-industry').value;
-            const sal = document.getElementById('filter-salary').value;
-            const shf = document.getElementById('filter-shift').value;
+            const container = document.getElementById('jobs-grid-container');
+            const emptyState = document.getElementById('empty-jobs-state');
+            const countLabel = document.getElementById('job-count-label');
+            if (!container) return;
 
-            const filtered = CHAU_SON_JOBS.filter(j => {
-                const matchText = !q ||
-                    j.company.toLowerCase().includes(q) ||
-                    j.role.toLowerCase().includes(q) ||
-                    j.industry.toLowerCase().includes(q);
-                const matchInd = ind === 'all' || j.industry === ind;
-                const matchSal = sal === 'all' || j.salaryGroup === sal;
-                const matchShf = shf === 'all' || j.shift === shf;
-                return matchText && matchInd && matchSal && matchShf;
+            const searchVal = (document.getElementById('search-job-input')?.value || '').trim().toLowerCase();
+            const industryVal = document.getElementById('filter-industry')?.value || 'all';
+            const salaryVal = document.getElementById('filter-salary')?.value || 'all';
+            const shiftVal = document.getElementById('filter-shift')?.value || 'all';
+
+            const filtered = JOBS_DATA.filter(job => {
+                const matchSearch = !searchVal ||
+                    job.company.toLowerCase().includes(searchVal) ||
+                    job.role.toLowerCase().includes(searchVal) ||
+                    job.highlights.some(h => h.toLowerCase().includes(searchVal));
+                const matchIndustry = industryVal === 'all' || job.industry === industryVal;
+                const matchSalary = salaryVal === 'all' || job.salaryTier === salaryVal;
+                const matchShift = shiftVal === 'all' || job.shift === shiftVal;
+                return matchSearch && matchIndustry && matchSalary && matchShift;
             });
 
-            document.getElementById('job-count-label').textContent = filtered.length;
-            const container = document.getElementById('jobs-grid-container');
-            const emptyBox = document.getElementById('empty-jobs-state');
+            if (countLabel) countLabel.textContent = filtered.length;
 
             if (filtered.length === 0) {
-                container.classList.add('hidden');
-                emptyBox.classList.remove('hidden');
+                container.innerHTML = '';
+                if (emptyState) emptyState.classList.remove('hidden');
                 return;
             }
+            if (emptyState) emptyState.classList.add('hidden');
 
-            emptyBox.classList.add('hidden');
-            container.classList.remove('hidden');
-
-            container.innerHTML = filtered.map((job, index) => `
-                <article class="tilt-card bg-white rounded-3xl border-2 border-slate-200/80 p-5 sm:p-6 flex flex-col justify-between shadow-sm">
+            container.innerHTML = filtered.map(job => `
+                <article class="tilt-card bg-white rounded-3xl border border-slate-200 p-6 flex flex-col justify-between shadow-sm">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="px-2.5 py-1 rounded-lg bg-deep-900 text-amber-300 text-[11px] font-extrabold">
-                                #${index + 1} • ${job.industry}
+                            <span class="px-3 py-1 rounded-full text-[11px] font-extrabold ${job.badgeColor}">${job.badge}</span>
+                            <span class="text-[11px] font-bold text-slate-400">${job.industry}</span>
+                        </div>
+
+                        <h3 class="text-lg font-black text-deep-900 leading-snug">${job.company}</h3>
+                        <p class="text-xs font-bold text-slate-500 mt-1">${job.role}</p>
+
+                        <div class="mt-4 bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200/80 rounded-2xl px-4 py-3 flex items-center justify-between">
+                            <div>
+                                <span class="block text-[10px] font-bold text-slate-500 uppercase">Thu nhập bình quân</span>
+                                <span class="block text-base sm:text-lg font-black text-orange-600">${job.salaryText}</span>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-xl bg-white border border-orange-200 text-[11px] font-extrabold text-deep-900">
+                                ${job.shift}
                             </span>
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-50 text-red-600 border border-red-200 text-[11px] font-black animate-pulse">
-                                <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span> TUYỂN GẤP
-                            </span>
                         </div>
 
-                        <h3 class="text-base sm:text-lg font-black text-deep-900 leading-snug">
-                            ${job.company}
-                        </h3>
-                        <p class="text-xs sm:text-sm font-bold text-slate-600 mt-1 mb-4">
-                            <i class="fa-solid fa-briefcase text-orange-500 mr-1"></i> ${job.role}
-                        </p>
-
-                        <div class="bg-gradient-to-r from-orange-500/10 via-amber-500/10 to-red-500/10 border border-orange-300/70 rounded-2xl px-4 py-2.5 mb-4 flex items-center justify-between">
-                            <span class="text-xs font-extrabold text-slate-600">Thu nhập:</span>
-                            <span class="text-base sm:text-lg font-black text-orange-600">${job.salaryText}</span>
-                        </div>
-
-                        <div class="space-y-1.5 text-xs text-slate-600 mb-4">
-                            <div><i class="fa-regular fa-clock text-sky-600 w-4"></i> Ca làm: <strong class="text-deep-900">${job.shiftLabel}</strong></div>
-                            <div><i class="fa-solid fa-users text-emerald-600 w-4"></i> Độ tuổi: <strong class="text-deep-900">${job.age}</strong></div>
-                        </div>
-
-                        <div class="flex flex-wrap gap-1.5 mb-5">
-                            ${job.highlights.map(h => `
-                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold">
-                                    ✓ ${h}
-                                </span>
+                        <ul class="mt-4 space-y-2 text-xs sm:text-sm text-slate-700">
+                            ${job.highlights.map(item => `
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5 shrink-0"></i>
+                                    <span>${item}</span>
+                                </li>
                             `).join('')}
-                        </div>
+                        </ul>
                     </div>
 
-                    <div class="pt-3.5 border-t border-slate-100 flex items-center gap-2.5">
-                        <button type="button" onclick="applyForJob('${job.id}')" class="btn-shimmer flex-1 py-3 px-3.5 rounded-xl bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 text-white font-black text-xs sm:text-sm shadow flex items-center justify-center gap-1.5">
-                            <i class="fa-solid fa-bolt"></i>
-                            <span>Ứng tuyển ngay</span>
+                    <div class="mt-6 pt-4 border-t border-slate-100 grid grid-cols-2 gap-2.5">
+                        <button type="button" onclick="openJobDetail('${job.id}')" class="py-3 px-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-deep-900 font-extrabold text-xs transition-colors">
+                            Chi tiết chế độ
                         </button>
-                        <button type="button" onclick="openJobDetail('${job.id}')" class="py-3 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-deep-900 font-extrabold text-xs sm:text-sm transition-colors">
-                            Chi tiết
+                        <button type="button" onclick="applyForJob('${job.id}')" class="btn-shimmer py-3 px-3 rounded-2xl bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 text-white font-black text-xs shadow transition-transform active:scale-95">
+                            Ứng tuyển ngay
                         </button>
                     </div>
                 </article>
             `).join('');
 
-            attach3DTiltEffect();
+            if (window.innerWidth >= 1024) {
+                document.querySelectorAll('.tilt-card').forEach(card => {
+                    card.addEventListener('mousemove', e => {
+                        const rect = card.getBoundingClientRect();
+                        const x = e.clientX - rect.left;
+                        const y = e.clientY - rect.top;
+                        const rotateX = ((y - rect.height / 2) / rect.height) * -5;
+                        const rotateY = ((x - rect.width / 2) / rect.width) * 5;
+                        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+                    });
+                    card.addEventListener('mouseleave', () => {
+                        card.style.transform = '';
+                    });
+                });
+            }
         }
 
-        function attach3DTiltEffect() {
-            const cards = document.querySelectorAll('.tilt-card');
-            cards.forEach(card => {
-                card.addEventListener('mousemove', (e) => {
-                    const rect = card.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
-                    const centerX = rect.width / 2;
-                    const centerY = rect.height / 2;
-                    const rotateX = ((y - centerY) / centerY) * -4;
-                    const rotateY = ((x - centerX) / centerX) * 4;
-                    card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-                });
-                card.addEventListener('mouseleave', () => {
-                    card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-                });
+        function populateCompanySelect() {
+            const selectEl = document.getElementById('inp-company');
+            const adminFilterEl = document.getElementById('admin-filter-company');
+            JOBS_DATA.forEach(job => {
+                if (selectEl) {
+                    const opt = document.createElement('option');
+                    opt.value = `${job.company} (${job.salaryText})`;
+                    opt.textContent = `${job.company} — ${job.salaryText}`;
+                    selectEl.appendChild(opt);
+                }
+                if (adminFilterEl) {
+                    const fOpt = document.createElement('option');
+                    fOpt.value = job.company;
+                    fOpt.textContent = job.company;
+                    adminFilterEl.appendChild(fOpt);
+                }
             });
         }
 
-        window.applyForJob = function(jobId) {
-            const job = CHAU_SON_JOBS.find(j => j.id === jobId);
-            if (!job) return;
-            const selectEl = document.getElementById('inp-company');
-            selectEl.value = `${job.company} — ${job.role} (${job.salaryText})`;
-            closeDetailModal();
-
-            document.getElementById('form-dang-ky').scrollIntoView({ behavior: 'smooth' });
-            setTimeout(() => {
-                document.getElementById('inp-fullname').focus();
-            }, 600);
-        };
-
         window.openJobDetail = function(jobId) {
-            const job = CHAU_SON_JOBS.find(j => j.id === jobId);
+            const job = JOBS_DATA.find(j => j.id === jobId);
             if (!job) return;
             selectedModalJob = job;
 
-            document.getElementById('modal-industry-badge').textContent = job.industry;
+            document.getElementById('modal-industry-badge').textContent = `${job.industry} • ${job.badge}`;
             document.getElementById('modal-company-title').textContent = job.company;
             document.getElementById('modal-role-subtitle').textContent = job.role;
             document.getElementById('modal-salary-val').textContent = job.salaryText;
-            document.getElementById('modal-shift-val').textContent = job.shiftLabel;
+            document.getElementById('modal-shift-val').textContent = job.shiftText;
             document.getElementById('modal-age-val').textContent = job.age;
 
-            document.getElementById('modal-work-list').innerHTML = job.work.map(w => `<li>${w}</li>`).join('');
-            document.getElementById('modal-benefit-list').innerHTML = job.benefits.map(b => `<li>${b}</li>`).join('');
-            document.getElementById('modal-req-list').innerHTML = job.reqs.map(r => `<li>${r}</li>`).join('');
+            document.getElementById('modal-work-list').innerHTML = job.workDesc.map(li => `<li>${li}</li>`).join('');
+            document.getElementById('modal-benefit-list').innerHTML = job.benefits.map(li => `<li>${li}</li>`).join('');
+            document.getElementById('modal-req-list').innerHTML = job.requirements.map(li => `<li>${li}</li>`).join('');
 
             const modal = document.getElementById('detail-modal');
             modal.classList.remove('hidden');
@@ -2155,36 +2123,55 @@
 
         function closeDetailModal() {
             const modal = document.getElementById('detail-modal');
+            if (!modal) return;
             modal.classList.add('hidden');
             modal.classList.remove('flex');
             document.body.style.overflow = '';
         }
 
-        function launchConfetti() {
+        window.applyForJob = function(jobId) {
+            closeDetailModal();
+            const job = JOBS_DATA.find(j => j.id === jobId);
+            const selectEl = document.getElementById('inp-company');
+            if (job && selectEl) {
+                selectEl.value = `${job.company} (${job.salaryText})`;
+            }
+            const formSection = document.getElementById('form-dang-ky');
+            if (formSection) {
+                formSection.scrollIntoView({ behavior: 'smooth' });
+            }
+            setTimeout(() => {
+                const nameInp = document.getElementById('inp-fullname');
+                if (nameInp) nameInp.focus();
+            }, 500);
+        };
+
+        function triggerConfetti() {
             const canvas = document.getElementById('confetti-canvas');
+            if (!canvas) return;
             const ctx = canvas.getContext('2d');
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
 
             const colors = ['#FACC15', '#F97316', '#EF4444', '#10B981', '#38BDF8', '#EC4899'];
-            const pieces = Array.from({ length: 110 }, () => ({
+            const pieces = Array.from({ length: 85 }, () => ({
                 x: Math.random() * canvas.width,
-                y: -20 - Math.random() * 120,
-                w: 8 + Math.random() * 8,
-                h: 6 + Math.random() * 6,
+                y: Math.random() * canvas.height - canvas.height,
+                w: Math.random() * 10 + 6,
+                h: Math.random() * 6 + 4,
                 color: colors[Math.floor(Math.random() * colors.length)],
-                vx: (Math.random() - 0.5) * 5,
-                vy: 3 + Math.random() * 5,
+                vy: Math.random() * 4 + 2.5,
+                vx: (Math.random() - 0.5) * 3,
                 rot: Math.random() * 360,
                 vRot: (Math.random() - 0.5) * 10
             }));
 
-            let frame = 0;
-            function animateConfetti() {
+            let frames = 0;
+            function draw() {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
                 pieces.forEach(p => {
-                    p.x += p.vx;
                     p.y += p.vy;
+                    p.x += p.vx;
                     p.rot += p.vRot;
                     ctx.save();
                     ctx.translate(p.x, p.y);
@@ -2193,67 +2180,51 @@
                     ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
                     ctx.restore();
                 });
-                frame++;
-                if (frame < 130) {
-                    requestAnimationFrame(animateConfetti);
+                frames++;
+                if (frames < 110) {
+                    requestAnimationFrame(draw);
                 } else {
                     ctx.clearRect(0, 0, canvas.width, canvas.height);
                 }
             }
-            animateConfetti();
+            draw();
         }
 
-        // Save Applicant to Firebase Firestore Cloud
         async function handleFormSubmit(e) {
             e.preventDefault();
 
             const fullname = document.getElementById('inp-fullname').value.trim();
-            const phone = document.getElementById('inp-phone').value.trim().replace(/\s+/g, '');
-            const birthyear = document.getElementById('inp-birthyear').value.trim();
-            const gender = document.querySelector('input[name="inp-gender"]:checked').value;
+            const phone = document.getElementById('inp-phone').value.replace(/\s+/g, '').trim();
+            const birthyear = parseInt(document.getElementById('inp-birthyear').value, 10);
+            const gender = document.querySelector('input[name="inp-gender"]:checked')?.value || 'Nam';
             const hometown = document.getElementById('inp-hometown').value.trim();
             const starttime = document.getElementById('inp-starttime').value;
             const company = document.getElementById('inp-company').value;
             const note = document.getElementById('inp-note').value.trim();
 
-            let isValid = true;
-            if (fullname.length < 2) {
-                document.getElementById('msg-err-name').classList.remove('hidden');
-                isValid = false;
-            } else {
-                document.getElementById('msg-err-name').classList.add('hidden');
-            }
+            let valid = true;
+            document.getElementById('msg-err-name').classList.toggle('hidden', fullname.length >= 2);
+            if (fullname.length < 2) valid = false;
 
-            if (!/^(0|\+84)[0-9]{9}$/.test(phone)) {
-                document.getElementById('msg-err-phone').classList.remove('hidden');
-                isValid = false;
-            } else {
-                document.getElementById('msg-err-phone').classList.add('hidden');
-            }
+            const phoneValid = /^0\d{9}$/.test(phone);
+            document.getElementById('msg-err-phone').classList.toggle('hidden', phoneValid);
+            if (!phoneValid) valid = false;
 
-            const yVal = parseInt(birthyear, 10);
-            if (!yVal || yVal < 1975 || yVal > 2008) {
-                document.getElementById('msg-err-year').classList.remove('hidden');
-                isValid = false;
-            } else {
-                document.getElementById('msg-err-year').classList.add('hidden');
-            }
+            const yearValid = !isNaN(birthyear) && birthyear >= 1975 && birthyear <= 2008;
+            document.getElementById('msg-err-year').classList.toggle('hidden', yearValid);
+            if (!yearValid) valid = false;
 
-            if (hometown.length < 2) {
-                document.getElementById('msg-err-hometown').classList.remove('hidden');
-                isValid = false;
-            } else {
-                document.getElementById('msg-err-hometown').classList.add('hidden');
-            }
+            document.getElementById('msg-err-hometown').classList.toggle('hidden', hometown.length >= 2);
+            if (hometown.length < 2) valid = false;
 
-            if (!isValid) return;
+            if (!valid) return;
 
             const submitBtn = document.getElementById('btn-submit-application');
             submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>ĐANG LƯU HỒ SƠ LÊN HỆ THỐNG...</span>';
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>ĐANG GỬI HỒ SƠ...</span>';
 
             const code = 'CS-' + Math.floor(1000 + Math.random() * 9000);
-            const submittedAtStr = new Date().toLocaleString('vi-VN');
+            const nowStr = new Date().toLocaleTimeString('vi-VN') + ' ' + new Date().toLocaleDateString('vi-VN');
             const record = {
                 code,
                 fullname,
@@ -2265,12 +2236,51 @@
                 company,
                 note: note || 'Không có',
                 status: 'Mới đăng ký',
-                submittedAt: submittedAtStr,
+                submittedAt: nowStr,
                 createdAtMs: Date.now()
             };
 
+            lastSubmittedApplicant = record;
+
+            const localId = 'local-' + Date.now();
+            upsertBackupApplicant({ id: localId, ...record });
+
+            document.getElementById('receipt-code-badge').textContent = `MÃ HỒ SƠ: ${record.code}`;
+            document.getElementById('receipt-summary-card').innerHTML = `
+                <div><span class="text-slate-500">Họ và tên:</span> <strong class="text-deep-900">${record.fullname} (${record.gender} - ${record.birthyear})</strong></div>
+                <div><span class="text-slate-500">Số điện thoại:</span> <strong class="text-orange-600">${record.phone}</strong></div>
+                <div><span class="text-slate-500">Quê quán:</span> <strong class="text-deep-900">${record.hometown}</strong></div>
+                <div><span class="text-slate-500">Công ty đăng ký:</span> <strong class="text-deep-900">${record.company}</strong></div>
+                <div><span class="text-slate-500">Thời gian đi làm:</span> <strong class="text-emerald-700">${record.starttime}</strong></div>
+            `;
+            document.getElementById('zalo-copied-alert').classList.add('hidden');
+
+            const successModal = document.getElementById('success-apply-modal');
+            successModal.classList.remove('hidden');
+            successModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            triggerConfetti();
+
+            const historyBox = document.getElementById('submitted-history-box');
+            const historyList = document.getElementById('submitted-history-list');
+            historyBox.classList.remove('hidden');
+            const itemCard = document.createElement('div');
+            itemCard.className = 'bg-white border border-slate-200 rounded-2xl p-3.5 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-sm';
+            itemCard.innerHTML = `
+                <div>
+                    <span class="inline-block px-2 py-0.5 rounded bg-deep-900 text-amber-300 font-black mr-1.5">${record.code}</span>
+                    <strong class="text-deep-900">${record.fullname}</strong> (${record.phone}) — <span class="text-orange-600 font-bold">${record.company}</span>
+                </div>
+                <span class="text-slate-400 shrink-0">${record.submittedAt}</span>
+            `;
+            historyList.prepend(itemCard);
+            document.getElementById('worker-apply-form').reset();
+
             try {
-                // Ensure auth is ready before writing to Firestore
+                knownApplicantCodes.add(code);
+                upsertRemoteRelayApplicant(record);
+                publishRecordToInternetRelay('NEW_APPLICANT', record);
+
                 if (db && auth && !currentUser) {
                     if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                         await signInWithCustomToken(auth, __initial_auth_token);
@@ -2289,241 +2299,203 @@
                     });
                     upsertBackupApplicant({ id: docRef.id, ...record });
                 } else {
-                    // Fallback storage if Firestore unavailable
-                    const memId = 'local-' + Date.now();
-                    const memRec = { id: memId, ...record };
-                    knownApplicantIds.add(memId);
-                    upsertBackupApplicant(memRec);
                     renderAdminDashboard();
-                    playTingSound(false);
-                    showNewApplicantToast(memRec);
                 }
             } catch (err) {
-                console.error('Error saving applicant to Firestore:', err);
-                const memId = 'local-' + Date.now();
-                const memRec = { id: memId, ...record };
-                knownApplicantIds.add(memId);
-                upsertBackupApplicant(memRec);
+                console.error('Error saving applicant:', err);
                 renderAdminDashboard();
-                playTingSound(false);
-                showNewApplicantToast(memRec);
             } finally {
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span>GỬI HỒ SƠ ĐĂNG KÝ ĐI LÀM</span>';
             }
-
-            lastSubmittedCandidate = record;
-            addSessionHistoryItem(record);
-            launchConfetti();
-
-            document.getElementById('receipt-code-badge').textContent = `MÃ HỒ SƠ: ${code}`;
-            document.getElementById('receipt-summary-card').innerHTML = `
-                <div class="flex justify-between"><span class="text-slate-500">Họ và tên:</span> <strong class="text-deep-900">${fullname} (${birthyear} - ${gender})</strong></div>
-                <div class="flex justify-between"><span class="text-slate-500">Số điện thoại:</span> <strong class="text-orange-600">${phone}</strong></div>
-                <div class="flex justify-between"><span class="text-slate-500">Quê quán:</span> <strong class="text-deep-900 text-right max-w-[65%]">${hometown}</strong></div>
-                <div class="pt-1.5 border-t border-slate-200">
-                    <span class="block text-slate-500 text-xs">Đăng ký vào:</span>
-                    <strong class="text-emerald-700">${company}</strong>
-                </div>
-                <div class="flex justify-between text-xs pt-1"><span class="text-slate-500">Thời gian / Ca làm:</span> <strong class="text-deep-900">${starttime}</strong></div>
-                <div class="flex justify-between text-xs"><span class="text-slate-500">Ghi chú:</span> <strong class="text-slate-700 text-right max-w-[65%]">${record.note}</strong></div>
-            `;
-
-            document.getElementById('zalo-copied-alert').classList.add('hidden');
-            const sModal = document.getElementById('success-apply-modal');
-            sModal.classList.remove('hidden');
-            sModal.classList.add('flex');
-            document.body.style.overflow = 'hidden';
-
-            document.getElementById('worker-apply-form').reset();
-            document.getElementById('inp-company').value = company;
         }
 
         function handleZaloQuickSend() {
-            if (!lastSubmittedCandidate) return;
-            const c = lastSubmittedCandidate;
-            const text = `Chào chị Nguyễn Dung, em vừa đăng ký đi làm tại KCN Châu Sơn (${c.code}):\n- Họ tên: ${c.fullname} (${c.birthyear} - ${c.gender})\n- SĐT: ${c.phone}\n- Quê quán: ${c.hometown}\n- Công ty đăng ký: ${c.company}\n- Thời gian / Ca làm: ${c.starttime}\n- Ghi chú: ${c.note}`;
+            if (!lastSubmittedApplicant) return;
+            const r = lastSubmittedApplicant;
+            const msg = `Chào chị Nguyễn Dung, em đăng ký đi làm KCN Châu Sơn:\n- Mã HS: ${r.code}\n- Họ tên: ${r.fullname} (${r.gender}, SN ${r.birthyear})\n- SĐT: ${r.phone}\n- Quê quán: ${r.hometown}\n- Công ty: ${r.company}\n- Thời gian: ${r.starttime}\n- Ghi chú: ${r.note}`;
 
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.left = '-9999px';
-            document.body.appendChild(ta);
-            ta.select();
             try {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = msg;
+                tempInput.style.position = 'fixed';
+                tempInput.style.opacity = '0';
+                document.body.appendChild(tempInput);
+                tempInput.select();
                 document.execCommand('copy');
+                document.body.removeChild(tempInput);
                 document.getElementById('zalo-copied-alert').classList.remove('hidden');
             } catch (err) {
-                console.error(err);
+                console.warn('Copy fallback:', err);
             }
-            document.body.removeChild(ta);
 
             setTimeout(() => {
                 window.open('https://zalo.me/0828223786', '_blank', 'noopener,noreferrer');
-            }, 650);
+            }, 400);
         }
 
-        const sessionSubmittedApps = [];
-        function addSessionHistoryItem(rec) {
-            sessionSubmittedApps.unshift(rec);
-            const box = document.getElementById('submitted-history-box');
-            const list = document.getElementById('submitted-history-list');
-            box.classList.remove('hidden');
-            list.innerHTML = sessionSubmittedApps.map(item => `
-                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                    <div>
-                        <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-black mr-1.5">${item.code}</span>
-                        <strong class="text-deep-900">${item.fullname} (${item.phone})</strong>
-                        <div class="text-emerald-700 font-bold mt-1">${item.company}</div>
-                    </div>
-                    <div class="text-emerald-600 font-extrabold shrink-0">✓ Đã lưu hệ thống • ${item.submittedAt}</div>
-                </div>
-            `).join('');
-        }
-
-        // ================= ADMIN DASHBOARD FUNCTIONS =================
+        // ================= DEDICATED SERVER STATION MANAGEMENT =================
         function openAdminLoginModal() {
-            setServerModeURL(true);
             const modal = document.getElementById('admin-login-modal');
-            document.getElementById('admin-login-error').classList.add('hidden');
-            document.getElementById('admin-password-input').value = '';
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            document.body.style.overflow = 'hidden';
-            setTimeout(() => document.getElementById('admin-password-input').focus(), 100);
+            const errEl = document.getElementById('admin-login-error');
+            const inp = document.getElementById('admin-password-input');
+            if (errEl) errEl.classList.add('hidden');
+            if (inp) inp.value = '';
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+                setTimeout(() => inp && inp.focus(), 100);
+            }
         }
 
-        function closeAdminLoginModal(switchBackToWorker = false) {
+        function closeAdminLoginModal(switchToWorkerURL = false) {
             const modal = document.getElementById('admin-login-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
             document.body.style.overflow = '';
-            if (switchBackToWorker) {
-                setServerModeURL(false);
+            if (switchToWorkerURL && isServerModeURL()) {
+                try {
+                    window.history.replaceState({}, '', getCleanWorkerURL());
+                } catch (_) {}
             }
         }
 
         function openAdminDashboard() {
             closeAdminLoginModal(false);
-            setServerModeURL(true);
             const dash = document.getElementById('admin-dashboard-modal');
-            dash.classList.remove('hidden');
-            dash.classList.add('flex');
+            if (dash) {
+                dash.classList.remove('hidden');
+                dash.classList.add('flex');
+            }
             document.body.style.overflow = 'hidden';
-            ensureAudioContext();
+            getAudioContext();
+            updateSoundToggleUI();
             requestScreenWakeLock();
             renderAdminDashboard();
+            try {
+                window.history.replaceState({}, '', getDedicatedServerURL());
+            } catch (_) {}
         }
 
         function closeAdminDashboard() {
             const dash = document.getElementById('admin-dashboard-modal');
-            dash.classList.add('hidden');
-            dash.classList.remove('flex');
+            if (dash) {
+                dash.classList.add('hidden');
+                dash.classList.remove('flex');
+            }
             document.body.style.overflow = '';
             releaseScreenWakeLock();
-            setServerModeURL(false);
+            try {
+                window.history.replaceState({}, '', getCleanWorkerURL());
+            } catch (_) {}
         }
 
-        function getStatusBadgeClass(status) {
+        function getStatusBadgeStyle(status) {
             switch (status) {
-                case 'Mới đăng ký': return 'bg-amber-100 text-amber-800 border-amber-300';
-                case 'Đã gọi điện': return 'bg-sky-100 text-sky-800 border-sky-300';
-                case 'Hẹn phỏng vấn': return 'bg-purple-100 text-purple-800 border-purple-300';
-                case 'Đã nhận việc': return 'bg-emerald-100 text-emerald-800 border-emerald-300';
-                case 'Không liên lạc được': return 'bg-red-100 text-red-800 border-red-300';
-                default: return 'bg-slate-100 text-slate-800 border-slate-300';
+                case 'Đã gọi điện':
+                    return 'bg-sky-100 text-sky-800 border-sky-200';
+                case 'Hẹn phỏng vấn':
+                    return 'bg-purple-100 text-purple-800 border-purple-200';
+                case 'Đã nhận việc':
+                    return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+                case 'Không liên lạc được':
+                    return 'bg-red-100 text-red-800 border-red-200';
+                default:
+                    return 'bg-amber-100 text-amber-800 border-amber-200';
             }
-        }
-
-        function escapeHtml(str) {
-            return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
         }
 
         function renderAdminDashboard() {
+            const tbody = document.getElementById('admin-applicants-tbody');
+            const emptyState = document.getElementById('admin-empty-state');
+            if (!tbody) return;
+
             const allApplicants = getMergedApplicantsList();
             const total = allApplicants.length;
-            const pending = allApplicants.filter(a => (a.status || 'Mới đăng ký') === 'Mới đăng ký').length;
+            const pending = allApplicants.filter(a => !a.status || a.status === 'Mới đăng ký').length;
             const contacted = allApplicants.filter(a => a.status === 'Đã gọi điện' || a.status === 'Hẹn phỏng vấn').length;
             const hired = allApplicants.filter(a => a.status === 'Đã nhận việc').length;
 
-            document.getElementById('stat-total').textContent = total;
-            document.getElementById('stat-pending').textContent = pending;
-            document.getElementById('stat-contacted').textContent = contacted;
-            document.getElementById('stat-hired').textContent = hired;
+            const statTotalEl = document.getElementById('stat-total');
+            const statPendingEl = document.getElementById('stat-pending');
+            const statContactedEl = document.getElementById('stat-contacted');
+            const statHiredEl = document.getElementById('stat-hired');
+            if (statTotalEl) statTotalEl.textContent = total;
+            if (statPendingEl) statPendingEl.textContent = pending;
+            if (statContactedEl) statContactedEl.textContent = contacted;
+            if (statHiredEl) statHiredEl.textContent = hired;
 
-            const q = document.getElementById('admin-search-input').value.trim().toLowerCase();
-            const compFilter = document.getElementById('admin-filter-company').value;
-            const statusFilter = document.getElementById('admin-filter-status').value;
+            const searchVal = (document.getElementById('admin-search-input')?.value || '').trim().toLowerCase();
+            const companyFilter = document.getElementById('admin-filter-company')?.value || 'all';
+            const statusFilter = document.getElementById('admin-filter-status')?.value || 'all';
 
-            const filtered = allApplicants.filter(item => {
-                const matchText = !q ||
-                    (item.fullname || '').toLowerCase().includes(q) ||
-                    (item.phone || '').toLowerCase().includes(q) ||
-                    (item.code || '').toLowerCase().includes(q) ||
-                    (item.hometown || '').toLowerCase().includes(q);
-                const matchComp = compFilter === 'all' || (item.company || '').includes(compFilter);
-                const curStatus = item.status || 'Mới đăng ký';
-                const matchStat = statusFilter === 'all' || curStatus === statusFilter;
-                return matchText && matchComp && matchStat;
+            const filtered = allApplicants.filter(a => {
+                const matchSearch = !searchVal ||
+                    (a.fullname || '').toLowerCase().includes(searchVal) ||
+                    (a.phone || '').toLowerCase().includes(searchVal) ||
+                    (a.code || '').toLowerCase().includes(searchVal) ||
+                    (a.hometown || '').toLowerCase().includes(searchVal);
+                const matchCompany = companyFilter === 'all' || (a.company || '').includes(companyFilter);
+                const currentStatus = a.status || 'Mới đăng ký';
+                const matchStatus = statusFilter === 'all' || currentStatus === statusFilter;
+                return matchSearch && matchCompany && matchStatus;
             });
-
-            const tbody = document.getElementById('admin-applicants-tbody');
-            const emptyState = document.getElementById('admin-empty-state');
 
             if (filtered.length === 0) {
                 tbody.innerHTML = '';
-                emptyState.classList.remove('hidden');
+                if (emptyState) emptyState.classList.remove('hidden');
                 return;
             }
+            if (emptyState) emptyState.classList.add('hidden');
 
-            emptyState.classList.add('hidden');
-            tbody.innerHTML = filtered.map(app => {
-                const curStatus = app.status || 'Mới đăng ký';
-                const cleanPhone = (app.phone || '').replace(/[^0-9]/g, '');
+            const statusOptions = ['Mới đăng ký', 'Đã gọi điện', 'Hẹn phỏng vấn', 'Đã nhận việc', 'Không liên lạc được'];
+
+            tbody.innerHTML = filtered.map(a => {
+                const currentStatus = a.status || 'Mới đăng ký';
+                const badgeStyle = getStatusBadgeStyle(currentStatus);
+                const safeId = (a.id || '').replace(/'/g, "\\'");
+                const safeCode = (a.code || '').replace(/'/g, "\\'");
+                const safeLabel = `${a.code || ''} - ${a.fullname || ''}`.replace(/'/g, "\\'");
+
                 return `
                     <tr class="hover:bg-slate-50/90 transition-colors">
                         <td class="py-3.5 px-4 align-top whitespace-nowrap">
-                            <span class="inline-block px-2 py-0.5 rounded bg-deep-900 text-amber-300 text-xs font-black">${escapeHtml(app.code)}</span>
-                            <div class="text-[11px] text-slate-500 mt-1">${escapeHtml(app.submittedAt)}</div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-lg bg-deep-900 text-amber-300 text-xs font-black">${a.code || 'CS-MỚI'}</span>
+                            <div class="text-[11px] text-slate-400 mt-1">${a.submittedAt || ''}</div>
                         </td>
                         <td class="py-3.5 px-4 align-top">
-                            <div class="font-black text-deep-900 text-sm">${escapeHtml(app.fullname)}</div>
-                            <div class="text-xs text-slate-600 mt-0.5">Năm sinh: <strong>${escapeHtml(app.birthyear)}</strong> • <strong>${escapeHtml(app.gender)}</strong></div>
+                            <div class="font-black text-deep-900">${a.fullname || ''}</div>
+                            <div class="text-xs text-slate-500 mt-0.5">Năm sinh: <strong>${a.birthyear || ''}</strong> • ${a.gender || ''}</div>
                         </td>
                         <td class="py-3.5 px-4 align-top whitespace-nowrap">
-                            <div class="font-black text-orange-600 text-sm mb-1.5">${escapeHtml(app.phone)}</div>
-                            <div class="flex items-center gap-1.5">
-                                <a href="tel:${cleanPhone}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold inline-flex items-center gap-1">
+                            <div class="font-black text-orange-600 text-sm">${a.phone || ''}</div>
+                            <div class="flex items-center gap-1.5 mt-1.5">
+                                <a href="tel:${a.phone || ''}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold inline-flex items-center gap-1">
                                     <i class="fa-solid fa-phone"></i> Gọi
                                 </a>
-                                <a href="https://zalo.me/${cleanPhone}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-sky-500 hover:bg-sky-600 text-white text-[11px] font-extrabold inline-flex items-center gap-1">
+                                <a href="https://zalo.me/${a.phone || ''}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-sky-500 hover:bg-sky-600 text-white text-[11px] font-extrabold inline-flex items-center gap-1">
                                     Zalo
                                 </a>
                             </div>
                         </td>
-                        <td class="py-3.5 px-4 align-top text-xs font-bold text-slate-700 max-w-[160px]">
-                            ${escapeHtml(app.hometown)}
+                        <td class="py-3.5 px-4 align-top text-xs font-semibold text-slate-700">
+                            ${a.hometown || ''}
                         </td>
-                        <td class="py-3.5 px-4 align-top max-w-[260px]">
-                            <div class="text-xs font-extrabold text-deep-900">${escapeHtml(app.company)}</div>
-                            <div class="text-[11px] text-sky-700 font-bold mt-0.5">${escapeHtml(app.starttime)}</div>
-                            <div class="text-[11px] text-slate-500 mt-0.5">Ghi chú: ${escapeHtml(app.note)}</div>
+                        <td class="py-3.5 px-4 align-top max-w-xs">
+                            <div class="text-xs font-extrabold text-deep-900">${a.company || ''}</div>
+                            <div class="text-[11px] font-bold text-sky-700 mt-0.5">${a.starttime || ''}</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Ghi chú: ${a.note || 'Không có'}</div>
                         </td>
                         <td class="py-3.5 px-4 align-top whitespace-nowrap">
-                            <select onchange="updateApplicantStatus('${app.id}', '${escapeHtml(app.code)}', this.value)" class="px-2.5 py-1.5 rounded-xl border text-xs font-extrabold outline-none cursor-pointer ${getStatusBadgeClass(curStatus)}">
-                                <option value="Mới đăng ký" ${curStatus === 'Mới đăng ký' ? 'selected' : ''}>🟡 Mới đăng ký</option>
-                                <option value="Đã gọi điện" ${curStatus === 'Đã gọi điện' ? 'selected' : ''}>🔵 Đã gọi điện</option>
-                                <option value="Hẹn phỏng vấn" ${curStatus === 'Hẹn phỏng vấn' ? 'selected' : ''}>🟣 Hẹn phỏng vấn</option>
-                                <option value="Đã nhận việc" ${curStatus === 'Đã nhận việc' ? 'selected' : ''}>🟢 Đã nhận việc</option>
-                                <option value="Không liên lạc được" ${curStatus === 'Không liên lạc được' ? 'selected' : ''}>🔴 Không liên lạc được</option>
+                            <select onchange="updateApplicantStatus('${safeId}', '${safeCode}', this.value)" class="px-3 py-1.5 rounded-xl border text-xs font-extrabold outline-none cursor-pointer ${badgeStyle}">
+                                ${statusOptions.map(opt => `<option value="${opt}" ${opt === currentStatus ? 'selected' : ''}>${opt}</option>`).join('')}
                             </select>
                         </td>
                         <td class="py-3.5 px-4 align-top text-center">
-                            <button type="button" onclick="promptDeleteApplicant('${app.id}', '${escapeHtml(app.code)}', '${escapeHtml(app.fullname)} (${escapeHtml(app.code)})')" class="w-8 h-8 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 inline-flex items-center justify-center transition-colors" title="Xóa hồ sơ">
+                            <button type="button" onclick="promptDeleteApplicant('${safeId}', '${safeCode}', '${safeLabel}')" class="w-8 h-8 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 inline-flex items-center justify-center transition-colors" title="Xóa hồ sơ">
                                 <i class="fa-solid fa-trash-can text-xs"></i>
                             </button>
                         </td>
@@ -2532,8 +2504,6 @@
             }).join('');
         }
 
-        let pendingDeleteCode = null;
-
         window.updateApplicantStatus = async function(docId, code, newStatus) {
             try {
                 const backupTarget = backupApplicantsList.find(a => a.code === code || a.id === docId);
@@ -2541,9 +2511,13 @@
                     backupTarget.status = newStatus;
                     saveBackupApplicants(backupApplicantsList);
                 }
+                const relayTarget = remoteRelayApplicantsList.find(a => a.code === code || a.id === docId);
+                if (relayTarget) relayTarget.status = newStatus;
                 const cloudTarget = cloudApplicantsList.find(a => a.code === code || a.id === docId);
                 if (cloudTarget) cloudTarget.status = newStatus;
                 renderAdminDashboard();
+
+                publishRecordToInternetRelay('UPDATE_STATUS', { id: docId, code, status: newStatus });
 
                 if (db && currentUser && docId && !docId.startsWith('local-') && !docId.startsWith('mem-')) {
                     const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'applicants', docId);
@@ -2571,8 +2545,11 @@
 
             backupApplicantsList = backupApplicantsList.filter(a => a.code !== targetCode && a.id !== targetId);
             saveBackupApplicants(backupApplicantsList);
+            remoteRelayApplicantsList = remoteRelayApplicantsList.filter(a => a.code !== targetCode && a.id !== targetId);
             cloudApplicantsList = cloudApplicantsList.filter(a => a.code !== targetCode && a.id !== targetId);
             renderAdminDashboard();
+
+            publishRecordToInternetRelay('DELETE_APPLICANT', { id: targetId, code: targetCode });
 
             try {
                 if (db && currentUser && targetId && !targetId.startsWith('local-') && !targetId.startsWith('mem-')) {
@@ -2645,7 +2622,7 @@
             renderJobCards();
             setupFaqAccordion();
 
-            // Job Filter Listeners (null-safe)
+            // Job Filter Listeners
             bindEvent('search-job-input', 'input', renderJobCards);
             bindEvent('filter-industry', 'change', renderJobCards);
             bindEvent('filter-salary', 'change', renderJobCards);
@@ -2725,7 +2702,7 @@
             bindEvent('admin-filter-status', 'change', renderAdminDashboard);
             bindEvent('btn-export-csv', 'click', exportApplicantsToCSV);
 
-            // Wake Lock & Dual Link Copy Controls in Server Station
+            // Wake Lock & Dual Link Copy Controls
             bindEvent('btn-toggle-wakelock', 'click', () => {
                 wakeLockDesired = !wakeLockDesired;
                 if (wakeLockDesired) {
@@ -2795,7 +2772,6 @@
                 const newPass = newPassInput ? newPassInput.value.trim() : '';
                 if (newPass.length < 4) return;
                 adminPassword = newPass;
-                window._cachedAdminPass = newPass;
                 saveBackupPassword(newPass);
                 if (db && currentUser) {
                     try {
