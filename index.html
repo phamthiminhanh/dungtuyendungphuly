@@ -1,903 +1,1791 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dung Tuyển Dụng - Việc Làm Công Nhân KCN Châu Sơn, Hà Nam</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          },
-          colors: {
-            navy: {
-              800: '#0f294a',
-              900: '#091b33',
-              950: '#051020',
-            },
-            tealbrand: {
-              500: '#0d9488',
-              600: '#0f766e',
-              700: '#115e59',
-            },
-            ambergold: {
-              400: '#fbbf24',
-              500: '#f59e0b',
-              600: '#d97706',
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuyển Dụng KCN Châu Sơn Hà Nam - Nguyễn Dung 0828.223.786</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        deep: {
+                            900: '#070E26',
+                            950: '#040817'
+                        }
+                    }
+                }
             }
-          }
         }
-      }
-    };
-  </script>
-  <style>
-    html {
-      scroll-behavior: smooth;
-    }
-    body {
-      font-family: 'Inter', sans-serif;
-    }
-    .company-card {
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-    .company-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 28px -10px rgba(9, 27, 51, 0.16);
-      border-color: #0d9488;
-    }
-  </style>
+    </script>
+    <style>
+        /* Custom Animated Effects, Marquee, Gradient Text & Shimmer */
+        body {
+            background-color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* 1. Continuous Marquee Ticker */
+        @keyframes marqueeLeft {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        @keyframes marqueeRight {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0%); }
+        }
+        .animate-marquee-left {
+            display: flex;
+            width: max-content;
+            animation: marqueeLeft 28s linear infinite;
+        }
+        .animate-marquee-right {
+            display: flex;
+            width: max-content;
+            animation: marqueeRight 32s linear infinite;
+        }
+        .marquee-wrapper:hover .animate-marquee-left,
+        .marquee-wrapper:hover .animate-marquee-right {
+            animation-play-state: paused;
+        }
+
+        /* 2. Animated Multi-Color Gradient Text */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .animated-gradient-text {
+            background: linear-gradient(90deg, #FACC15, #FB923C, #F43F5E, #38BDF8, #34D399, #FACC15);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 5s ease infinite;
+        }
+
+        /* 3. Typewriter Cursor Blink */
+        @keyframes blinkCursor {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+        .typewriter-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.05em;
+            background-color: #FACC15;
+            margin-left: 4px;
+            vertical-align: middle;
+            animation: blinkCursor 0.8s infinite;
+        }
+
+        /* 4. Animated Glowing Conic Border for Recruiter Card & Registration Form */
+        @keyframes spinGlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .glow-border-box {
+            position: relative;
+            border-radius: 28px;
+            padding: 3px;
+            overflow: hidden;
+        }
+        .glow-border-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, #F97316, #FACC15, #10B981, #38BDF8, #EC4899, #F97316);
+            animation: spinGlow 6s linear infinite;
+            z-index: 0;
+        }
+        .glow-border-inner {
+            position: relative;
+            z-index: 1;
+            border-radius: 25px;
+        }
+
+        /* 5. Light Sweep Shimmer Effect on Buttons & Poster */
+        @keyframes shimmerSweep {
+            0% { transform: translateX(-140%) skewX(-22deg); }
+            60%, 100% { transform: translateX(240%) skewX(-22deg); }
+        }
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+            animation: shimmerSweep 3.2s infinite;
+            pointer-events: none;
+        }
+
+        /* 6. Subtle Floating & Phone Ring Animations */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        @keyframes phoneWiggle {
+            0%, 100% { transform: rotate(0deg); }
+            15% { transform: rotate(-14deg); }
+            30% { transform: rotate(12deg); }
+            45% { transform: rotate(-10deg); }
+            60% { transform: rotate(8deg); }
+            75% { transform: rotate(-4deg); }
+        }
+        .animate-wiggle {
+            animation: phoneWiggle 1.8s infinite;
+        }
+
+        /* 7. Hero Dynamic Background Mesh */
+        .hero-vibrant-bg {
+            background-color: #070E26;
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(249, 115, 22, 0.25), transparent 42%),
+                radial-gradient(circle at 88% 22%, rgba(14, 165, 233, 0.28), transparent 45%),
+                radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.22), transparent 50%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        }
+
+        /* 8. Interactive 3D Tilt Card */
+        .tilt-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            transform-style: preserve-3d;
+        }
+        .tilt-card:hover {
+            box-shadow: 0 20px 35px -10px rgba(249, 115, 22, 0.18), 0 8px 18px -6px rgba(14, 165, 233, 0.15);
+            border-color: #FB923C;
+        }
+
+        /* Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+        }
+    </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased pb-20 md:pb-0">
+<body class="font-sans text-slate-800 antialiased pb-20 md:pb-0">
 
-  <!-- (1) THANH ĐIỀU HƯỚNG -->
-  <header class="sticky top-0 z-40 bg-navy-950/95 backdrop-blur-md text-white border-b border-white/10 shadow-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-3">
-      <!-- Logo D - DUNG TUYỂN DỤNG + Nhãn KCN Châu Sơn - Hà Nam -->
-      <a href="#" onclick="resetFilters()" class="flex items-center gap-3 shrink-0 group">
-        <div class="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-gradient-to-br from-ambergold-400 via-ambergold-500 to-orange-600 text-navy-950 font-black text-xl md:text-2xl flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
-          D
-        </div>
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="font-extrabold tracking-tight text-base sm:text-lg md:text-xl text-white">
-              DUNG <span class="text-ambergold-400">TUYỂN DỤNG</span>
-            </span>
-            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-tealbrand-600/40 text-teal-200 border border-tealbrand-500/40">
-              KCN Châu Sơn - Hà Nam
-            </span>
-          </div>
-          <p class="text-[11px] text-slate-300 hidden sm:block">dungtuyendung.vn • TP. Phủ Lý, tỉnh Hà Nam</p>
-        </div>
-      </a>
+    <!-- Confetti Celebration Canvas -->
+    <canvas id="confetti-canvas"></canvas>
 
-      <!-- Liên kết điều hướng nhanh -->
-      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-200">
-        <a href="#bo-loc" class="hover:text-ambergold-400 transition-colors">Bộ lọc KCN</a>
-        <a href="#danh-sach-cong-ty" class="hover:text-ambergold-400 transition-colors">8 Công ty tuyển gấp</a>
-        <a href="#quy-trinh-phong-van" class="hover:text-ambergold-400 transition-colors">Lịch phỏng vấn</a>
-        <a href="#lien-he-footer" class="hover:text-ambergold-400 transition-colors">Liên hệ chị Dung</a>
-      </nav>
-
-      <!-- Nút Gọi 0828.223.786 & Nút Zalo -->
-      <div class="flex items-center gap-2 shrink-0">
-        <a href="tel:0828223786" class="inline-flex items-center gap-1.5 px-3 py-2 md:px-4 md:py-2.5 rounded-xl bg-ambergold-500 hover:bg-ambergold-400 text-navy-950 font-extrabold text-xs sm:text-sm shadow-md transition-colors">
-          <i class="fa-solid fa-phone-volume"></i>
-          <span>Gọi 0828.223.786</span>
-        </a>
-        <a href="https://zalo.me/0828223786" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 md:px-4 md:py-2.5 rounded-xl bg-tealbrand-600 hover:bg-tealbrand-500 text-white font-bold text-xs sm:text-sm shadow-md transition-colors">
-          <i class="fa-solid fa-comment-dots"></i>
-          <span>Zalo</span>
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <!-- (2) BANNER CHÍNH & TÌM KIẾM NHANH -->
-  <section class="relative bg-gradient-to-br from-navy-950 via-navy-800 to-tealbrand-700 text-white overflow-hidden">
-    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-tealbrand-500/20 blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-ambergold-500/15 blur-3xl pointer-events-none"></div>
-
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
-      <div class="max-w-3xl mx-auto text-center">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs sm:text-sm font-semibold text-ambergold-400 mb-4">
-          <i class="fa-solid fa-bolt"></i>
-          <span>Tuyển trực tiếp KCN Châu Sơn • Đi làm ngay • Không thu phí</span>
+    <!-- 1. TOP BREAKING MARQUEE TICKER (Chữ chạy ngang liên tục) -->
+    <div class="bg-gradient-to-r from-red-600 via-orange-600 to-amber-500 text-white py-2 border-b border-yellow-300/40 marquee-wrapper overflow-hidden relative z-50 shadow-md">
+        <div class="animate-marquee-left items-center gap-8 text-xs sm:text-sm font-black tracking-wide uppercase">
+            <span>🔥 TUYỂN GẤP ĐI LÀM NGAY TẠI KCN CHÂU SƠN • THU NHẬP 9 - 16 TRIỆU/THÁNG • KHÔNG THU PHÍ • PHỎNG VẤN ĐỖ ĐI LÀM LUÔN • LIÊN HỆ CHỊ NGUYỄN DUNG: 0828.223.786 🔥</span>
+            <span>⚡ HỖ TRỢ NHÀ TRỌ GẦN CỔNG KCN • XE ĐƯA ĐÓN MIỄN PHÍ • CHỈ CẦN CCCD ĐĂNG KÝ ĐI LÀM NGAY • GỌI/ZALO CHỊ NGUYỄN DUNG: 0828.223.786 ⚡</span>
+            <span>🔥 TUYỂN GẤP ĐI LÀM NGAY TẠI KCN CHÂU SƠN • THU NHẬP 9 - 16 TRIỆU/THÁNG • KHÔNG THU PHÍ • PHỎNG VẤN ĐỖ ĐI LÀM LUÔN • LIÊN HỆ CHỊ NGUYỄN DUNG: 0828.223.786 🔥</span>
+            <span>⚡ HỖ TRỢ NHÀ TRỌ GẦN CỔNG KCN • XE ĐƯA ĐÓN MIỄN PHÍ • CHỈ CẦN CCCD ĐĂNG KÝ ĐI LÀM NGAY • GỌI/ZALO CHỊ NGUYỄN DUNG: 0828.223.786 ⚡</span>
         </div>
-        <h1 class="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight">
-          Việc Làm Công Nhân <span class="text-ambergold-400">KCN Châu Sơn</span>
-          <span class="block text-lg sm:text-2xl md:text-3xl font-bold text-teal-200 mt-1.5">
-            TP. Phủ Lý, Hà Nam • Có Xe Đưa Đón &amp; Hỗ Trợ Ăn Ở
-          </span>
-        </h1>
-        <p class="mt-3.5 text-sm sm:text-base text-slate-200 max-w-2xl mx-auto leading-relaxed">
-          Chị <strong>Dung Tuyển Dụng (0828.223.786)</strong> hỗ trợ đăng ký phỏng vấn trực tiếp tại các nhà máy lớn ở KCN Châu Sơn: nhận lao động phổ thông từ 18–45 tuổi, chỉ cần CCCD đi phỏng vấn ngay trong ngày.
-        </p>
-
-        <!-- Ô tìm kiếm nhanh -->
-        <div class="mt-6 bg-white p-2 rounded-2xl shadow-2xl max-w-2xl mx-auto flex flex-col sm:flex-row gap-2 text-slate-800">
-          <div class="relative flex-1">
-            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-            <input
-              type="text"
-              id="quick-search-input"
-              oninput="applyFilters()"
-              placeholder="Tìm tên công ty (Seoul, Wistron, Sumi, JY, Casla...) hoặc vị trí..."
-              class="w-full pl-10 pr-3.5 py-2.5 rounded-xl text-sm font-medium bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand-500"
-            />
-          </div>
-          <a href="#danh-sach-cong-ty" class="px-5 py-2.5 rounded-xl bg-ambergold-500 hover:bg-ambergold-400 text-navy-950 font-extrabold text-sm flex items-center justify-center gap-2 transition-colors shrink-0">
-            <span>Xem Việc Ngay</span>
-            <i class="fa-solid fa-arrow-down"></i>
-          </a>
-        </div>
-      </div>
-
-      <!-- Thẻ thống kê nổi bật -->
-      <div class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-5xl mx-auto">
-        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 text-center">
-          <div class="text-xl sm:text-2xl font-black text-ambergold-400">8.0 - 13.5 Tr</div>
-          <div class="text-xs sm:text-sm text-slate-200 mt-0.5">Thu nhập tổng/tháng</div>
-        </div>
-        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 text-center">
-          <div class="text-xl sm:text-2xl font-black text-teal-300">Xe Đưa Đón</div>
-          <div class="text-xs sm:text-sm text-slate-200 mt-0.5">Hà Nam &amp; lân cận</div>
-        </div>
-        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 text-center">
-          <div class="text-xl sm:text-2xl font-black text-ambergold-400">Hỗ Trợ Ăn Ở</div>
-          <div class="text-xs sm:text-sm text-slate-200 mt-0.5">Suất ăn ca &amp; nhà trọ</div>
-        </div>
-        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 text-center">
-          <div class="text-xl sm:text-2xl font-black text-teal-300">Đi Làm Ngay</div>
-          <div class="text-xs sm:text-sm text-slate-200 mt-0.5">Nhận việc nhanh trong ngày</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- (3) THANH BỘ LỌC THÔNG MINH -->
-  <section id="bo-loc" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-10">
-    <div class="bg-white rounded-2xl shadow-lg border border-slate-200/90 p-4 sm:p-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-        <div class="flex items-center gap-2">
-          <span class="w-8 h-8 rounded-lg bg-navy-900 text-ambergold-400 flex items-center justify-center text-sm">
-            <i class="fa-solid fa-sliders"></i>
-          </span>
-          <h2 class="text-base sm:text-lg font-extrabold text-navy-950">Bộ Lọc Việc Làm KCN Châu Sơn</h2>
-        </div>
-        <button type="button" onclick="resetFilters()" class="text-xs font-bold text-tealbrand-700 hover:text-tealbrand-600 inline-flex items-center gap-1.5 self-start sm:self-auto">
-          <i class="fa-solid fa-rotate-left"></i> Đặt lại bộ lọc
-        </button>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <!-- Tuyến đường / khu vực trong KCN Châu Sơn -->
-        <div>
-          <label for="filter-area" class="block text-xs font-bold text-slate-600 mb-1.5">Tuyến đường / Khu vực KCN</label>
-          <select id="filter-area" onchange="applyFilters()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand-500">
-            <option value="all">Tất cả tuyến đường KCN Châu Sơn</option>
-            <option value="Trục chính KCN Châu Sơn">Trục chính KCN Châu Sơn</option>
-            <option value="Tuyến N1 - Khu Bắc KCN">Tuyến N1 - Khu Bắc KCN</option>
-            <option value="Tuyến D2 - Khu Trung Tâm">Tuyến D2 - Khu Trung Tâm</option>
-            <option value="Tuyến N3 - Khu Nam KCN">Tuyến N3 - Khu Nam KCN</option>
-          </select>
-        </div>
-
-        <!-- Ngành nghề -->
-        <div>
-          <label for="filter-industry" class="block text-xs font-bold text-slate-600 mb-1.5">Ngành nghề sản xuất</label>
-          <select id="filter-industry" onchange="applyFilters()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand-500">
-            <option value="all">Tất cả ngành nghề</option>
-            <option value="Điện tử - LED - Linh kiện">Điện tử - LED - Linh kiện</option>
-            <option value="Dây điện ô tô">Dây điện ô tô</option>
-            <option value="Thực phẩm - Sữa">Thực phẩm - Sữa</option>
-            <option value="Thú nhồi bông - May mặc">Thú nhồi bông - May mặc</option>
-            <option value="Vật liệu xây dựng - Đá">Vật liệu xây dựng - Đá</option>
-          </select>
-        </div>
-
-        <!-- Khoảng thu nhập -->
-        <div>
-          <label for="filter-salary" class="block text-xs font-bold text-slate-600 mb-1.5">Khoảng thu nhập</label>
-          <select id="filter-salary" onchange="applyFilters()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand-500">
-            <option value="all">Mọi mức thu nhập</option>
-            <option value="8-10">8.0 - 10.5 triệu/tháng</option>
-            <option value="10-12">10.5 - 12.5 triệu/tháng</option>
-            <option value="12+">Trên 12.5 triệu/tháng</option>
-          </select>
-        </div>
-
-        <!-- Chế độ làm việc -->
-        <div>
-          <label for="filter-mode" class="block text-xs font-bold text-slate-600 mb-1.5">Chế độ làm việc</label>
-          <select id="filter-mode" onchange="applyFilters()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand-500">
-            <option value="all">Tất cả chế độ</option>
-            <option value="Xe đưa đón">Có xe đưa đón</option>
-            <option value="Hỗ trợ ăn ở">Hỗ trợ ăn ở / KTX / Trọ</option>
-            <option value="Không cần kinh nghiệm">Không cần kinh nghiệm</option>
-            <option value="Đi làm ngay">Phỏng vấn đi làm ngay</option>
-          </select>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- (4) DANH SÁCH CHI TIẾT 8 CÔNG TY THỰC TẾ TẠI KCN CHÂU SƠN -->
-  <section id="danh-sach-cong-ty" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
-      <div>
-        <span class="text-xs font-extrabold uppercase tracking-wider text-tealbrand-700">Cập nhật liên tục • KCN Châu Sơn, Phủ Lý, Hà Nam</span>
-        <h2 class="text-xl sm:text-3xl font-black text-navy-950 mt-1">
-          8 Công Ty Đang Tuyển Dụng Công Nhân
-        </h2>
-      </div>
-      <div id="result-count-label" class="text-sm font-bold text-slate-600 bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-2xs">
-        Hiển thị 8 / 8 công ty
-      </div>
     </div>
 
-    <div id="companies-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <!-- Render bằng JavaScript -->
-    </div>
-
-    <div id="no-results-box" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center mt-6">
-      <div class="w-14 h-14 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3 text-xl">
-        <i class="fa-solid fa-filter-circle-xmark"></i>
-      </div>
-      <h3 class="text-base font-extrabold text-navy-950">Chưa có công ty khớp với bộ lọc hiện tại</h3>
-      <p class="text-sm text-slate-500 mt-1 mb-4">Thử đặt lại bộ lọc hoặc liên hệ trực tiếp Chị Dung (0828.223.786) để được tư vấn thêm.</p>
-      <button type="button" onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-navy-900 text-white font-bold text-sm hover:bg-navy-800 transition-colors">
-        Xem tất cả 8 công ty
-      </button>
-    </div>
-  </section>
-
-  <!-- LỊCH PHỎNG VẤN & HƯỚNG DẪN TẬP TRUNG -->
-  <section id="quy-trinh-phong-van" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
-    <div class="bg-gradient-to-r from-navy-900 to-tealbrand-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <div class="lg:col-span-8 space-y-2">
-          <span class="inline-block px-3 py-1 rounded-full bg-ambergold-400 text-navy-950 font-black text-xs uppercase">
-            Lịch Phỏng Vấn Hàng Ngày
-          </span>
-          <h2 class="text-xl sm:text-2xl font-black">
-            Tập Trung Tại Cổng KCN Châu Sơn — Có Chị Dung Đón &amp; Hướng Dẫn
-          </h2>
-          <p class="text-sm text-slate-100 leading-relaxed">
-            <strong>Khung giờ phỏng vấn:</strong> Ca sáng <strong>07:30 – 10:30</strong> | Ca chiều <strong>13:30 – 16:00</strong> (Thứ 2 – Thứ 7). Người lao động chỉ cần mang theo <strong>CCCD gốc</strong>, đăng ký trước trên web để nhận <strong>Phiếu Hẹn Phỏng Vấn</strong> và báo Zalo cho Chị Dung (<strong>0828.223.786</strong>).
-          </p>
-        </div>
-        <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-2.5">
-          <button type="button" onclick="openApplyModal(companiesData[0].id)" class="w-full py-3 px-4 rounded-xl bg-ambergold-500 hover:bg-ambergold-400 text-navy-950 font-extrabold text-sm shadow-md transition-colors flex items-center justify-center gap-2">
-            <i class="fa-solid fa-file-signature"></i>
-            <span>Lấy Phiếu Hẹn Phỏng Vấn</span>
-          </button>
-          <a href="https://zalo.me/0828223786" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm border border-white/25 transition-colors flex items-center justify-center gap-2">
-            <i class="fa-solid fa-comment-dots"></i>
-            <span>Nhắn Zalo 0828.223.786</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- (6) FOOTER -->
-  <footer id="lien-he-footer" class="bg-navy-950 text-slate-300 border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
-      <div>
-        <div class="flex items-center gap-2.5 mb-3">
-          <div class="w-9 h-9 rounded-xl bg-ambergold-500 text-navy-950 font-black text-lg flex items-center justify-center">D</div>
-          <span class="font-extrabold text-white text-lg">DUNG <span class="text-ambergold-400">TUYỂN DỤNG</span></span>
-        </div>
-        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-          Kênh tuyển dụng công nhân trực tiếp tại Khu Công Nghiệp Châu Sơn, TP. Phủ Lý, tỉnh Hà Nam. Hỗ trợ tận tình từ lúc đăng ký đến khi nhận việc ổn định.
-        </p>
-      </div>
-
-      <div>
-        <h3 class="text-white font-extrabold text-sm uppercase tracking-wider mb-3">Thông Tin Liên Hệ Chị Dung</h3>
-        <ul class="space-y-2 text-xs sm:text-sm">
-          <li>
-            <i class="fa-solid fa-phone text-ambergold-400 w-5"></i>
-            <a href="tel:0828223786" class="font-bold text-white hover:text-ambergold-400">0828.223.786</a>
-          </li>
-          <li>
-            <i class="fa-solid fa-comment-dots text-teal-400 w-5"></i>
-            <a href="https://zalo.me/0828223786" target="_blank" rel="noopener noreferrer" class="font-bold text-teal-300 hover:underline">zalo.me/0828223786</a>
-          </li>
-          <li class="flex items-start gap-2">
-            <i class="fa-solid fa-location-dot text-ambergold-400 w-5 mt-0.5 shrink-0"></i>
-            <span>Khu Công Nghiệp Châu Sơn, TP. Phủ Lý, tỉnh Hà Nam</span>
-          </li>
-        </ul>
-      </div>
-
-      <div>
-        <h3 class="text-white font-extrabold text-sm uppercase tracking-wider mb-3">Cam Kết Hỗ Trợ</h3>
-        <ul class="space-y-2 text-xs sm:text-sm text-slate-400">
-          <li><i class="fa-solid fa-check text-teal-400 mr-2"></i>Không thu phí tuyển dụng của người lao động</li>
-          <li><i class="fa-solid fa-check text-teal-400 mr-2"></i>Cấp Phiếu Hẹn Phỏng Vấn rõ ràng trước khi đi</li>
-          <li><i class="fa-solid fa-check text-teal-400 mr-2"></i>Tư vấn tuyến xe đưa đón &amp; chỗ ở gần KCN</li>
-        </ul>
-      </div>
-    </div>
-    <div class="border-t border-white/10 py-4 text-center text-xs text-slate-500">
-      © 2026 Dung Tuyển Dụng • KCN Châu Sơn, TP. Phủ Lý, Hà Nam • Hotline/Zalo: 0828.223.786
-    </div>
-  </footer>
-
-  <!-- (5A) MODAL XEM CHI TIẾT MÔ TẢ CÔNG VIỆC & CHẾ ĐỘ -->
-  <div id="detail-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true">
-    <div class="fixed inset-0 bg-navy-950/75 backdrop-blur-xs" onclick="closeDetailModal()"></div>
-    <div class="flex min-h-full items-center justify-center p-3 sm:p-5">
-      <div class="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
-        <div class="bg-navy-950 text-white px-5 py-4 flex items-center justify-between gap-3">
-          <div class="min-w-0">
-            <span id="detail-lot-area" class="text-[11px] font-bold uppercase tracking-wider text-ambergold-400 block"></span>
-            <h3 id="detail-company-name" class="text-base sm:text-xl font-black truncate"></h3>
-          </div>
-          <button type="button" onclick="closeDetailModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center shrink-0" aria-label="Đóng">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
-
-        <div id="detail-modal-body" class="p-5 sm:p-6 space-y-5 max-h-[75vh] overflow-y-auto text-sm text-slate-700">
-          <!-- Render bằng JavaScript -->
-        </div>
-
-        <div class="bg-slate-50 border-t border-slate-200 px-5 py-4 flex flex-col sm:flex-row justify-end gap-2.5">
-          <button type="button" onclick="closeDetailModal()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-100">
-            Đóng lại
-          </button>
-          <button type="button" id="detail-apply-btn" class="px-5 py-2.5 rounded-xl bg-ambergold-500 hover:bg-ambergold-400 text-navy-950 font-extrabold text-sm shadow transition-colors flex items-center justify-center gap-2">
-            <i class="fa-solid fa-paper-plane"></i>
-            <span>Ứng Tuyển Công Ty Này</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- (5B) MODAL ĐĂNG KÝ ỨNG TUYỂN NHANH & PHIẾU HẸN PHỎNG VẤN -->
-  <div id="apply-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true">
-    <div class="fixed inset-0 bg-navy-950/75 backdrop-blur-xs" onclick="closeApplyModal()"></div>
-    <div class="flex min-h-full items-center justify-center p-3 sm:p-5">
-      <div class="relative w-full max-w-xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
-        <div class="bg-gradient-to-r from-navy-950 to-tealbrand-700 text-white px-5 py-4 flex items-center justify-between gap-3">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-ambergold-400 block">Dung Tuyển Dụng • KCN Châu Sơn</span>
-            <h3 class="text-base sm:text-lg font-black">Đăng Ký Phỏng Vấn Nhanh</h3>
-          </div>
-          <button type="button" onclick="closeApplyModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center shrink-0" aria-label="Đóng">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
-
-        <div class="p-5 sm:p-6 max-h-[80vh] overflow-y-auto">
-          <form id="apply-form" onsubmit="submitApplication(event)" class="space-y-3.5">
-            <div>
-              <label for="form-company" class="block text-xs font-bold text-slate-700 mb-1">Công ty muốn ứng tuyển tại KCN Châu Sơn *</label>
-              <select id="form-company" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-navy-950 focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand-500">
-                <!-- Render bằng JS -->
-              </select>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="form-fullname" class="block text-xs font-bold text-slate-700 mb-1">Họ và tên *</label>
-                <input type="text" id="form-fullname" required placeholder="VD: Nguyễn Văn Nam" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand-500" />
-              </div>
-              <div>
-                <label for="form-phone" class="block text-xs font-bold text-slate-700 mb-1">Số điện thoại *</label>
-                <input type="tel" id="form-phone" required pattern="[0-9]{9,12}" placeholder="VD: 0912345678" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand-500" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="form-birthyear" class="block text-xs font-bold text-slate-700 mb-1">Năm sinh *</label>
-                <input type="number" id="form-birthyear" required min="1975" max="2008" placeholder="VD: 1998" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand-500" />
-              </div>
-              <div>
-                <label for="form-hometown" class="block text-xs font-bold text-slate-700 mb-1">Quê quán / Khu vực ở *</label>
-                <input type="text" id="form-hometown" required placeholder="VD: Phủ Lý, Hà Nam" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand-500" />
-              </div>
-            </div>
-
-            <div>
-              <label for="form-note" class="block text-xs font-bold text-slate-700 mb-1">Mong muốn (xe đưa đón, ca làm, đi cùng bạn...)</label>
-              <input type="text" id="form-note" placeholder="VD: Cần xe đưa đón, phỏng vấn ca sáng..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand-500" />
-            </div>
-
-            <button type="submit" class="w-full py-3.5 rounded-xl bg-ambergold-500 hover:bg-ambergold-400 text-navy-950 font-black text-sm shadow-lg transition-colors flex items-center justify-center gap-2">
-              <i class="fa-solid fa-ticket"></i>
-              <span>Tạo Phiếu Hẹn Phỏng Vấn</span>
-            </button>
-          </form>
-
-          <!-- Phiếu hẹn phỏng vấn tự động tạo sau khi gửi -->
-          <div id="ticket-result" class="hidden space-y-4">
-            <div class="rounded-2xl bg-teal-50/80 border-2 border-tealbrand-600 p-4 space-y-2 text-xs sm:text-sm text-slate-800">
-              <div class="flex items-center justify-between border-b border-tealbrand-600/20 pb-2">
-                <span class="font-black text-tealbrand-700 uppercase flex items-center gap-1.5">
-                  <i class="fa-solid fa-circle-check"></i> Phiếu Hẹn Phỏng Vấn
-                </span>
-                <span id="ticket-code" class="font-mono font-black px-2.5 py-0.5 rounded bg-white border border-tealbrand-600/30 text-navy-950"></span>
-              </div>
-              <div id="ticket-summary" class="space-y-1"></div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Nội dung gửi Zalo cho Chị Dung (0828.223.786):</label>
-              <textarea id="ticket-zalo-text" rows="7" readonly class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono text-slate-700 focus:outline-none"></textarea>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <button type="button" onclick="copyZaloMessage()" class="py-3 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors">
-                <i class="fa-solid fa-copy"></i>
-                <span id="copy-btn-label">Sao chép gửi Zalo</span>
-              </button>
-              <a href="https://zalo.me/0828223786" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-tealbrand-600 hover:bg-tealbrand-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors">
-                <i class="fa-solid fa-comment-dots"></i>
-                <span>Mở Zalo 0828.223.786</span>
-              </a>
-            </div>
-
-            <button type="button" onclick="resetTicketView()" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-colors">
-              Đăng ký thêm hồ sơ khác
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- (6) THANH HÀNH ĐỘNG CỐ ĐỊNH Ở ĐÁY MÀN HÌNH TRÊN DI ĐỘNG -->
-  <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-navy-950/95 backdrop-blur-md border-t border-white/10 px-3 py-2 flex items-center gap-2 shadow-[0_-6px_20px_rgba(0,0,0,0.2)]">
-    <a href="tel:0828223786" class="flex-1 py-2.5 rounded-xl bg-ambergold-500 text-navy-950 font-extrabold text-xs flex items-center justify-center gap-1.5">
-      <i class="fa-solid fa-phone"></i>
-      <span>Gọi 0828.223.786</span>
-    </a>
-    <a href="https://zalo.me/0828223786" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-xl bg-tealbrand-600 text-white font-bold text-xs flex items-center justify-center gap-1.5">
-      <i class="fa-solid fa-comment-dots"></i>
-      <span>Zalo</span>
-    </a>
-    <button type="button" onclick="openApplyModal(companiesData[0].id)" class="flex-1 py-2.5 rounded-xl bg-white text-navy-950 font-extrabold text-xs flex items-center justify-center gap-1.5">
-      <i class="fa-solid fa-paper-plane"></i>
-      <span>Ứng tuyển</span>
-    </button>
-  </div>
-
-  <script>
-    // Danh sách 8 công ty thực tế tại KCN Châu Sơn, TP. Phủ Lý, Hà Nam
-    const companiesData = [
-      {
-        id: 'seoul-semiconductor',
-        name: 'Seoul Semiconductor Vina',
-        shortCode: 'SS',
-        lot: 'Lô CN12',
-        area: 'Tuyến N1 - Khu Bắc KCN',
-        industry: 'Điện tử - LED - Linh kiện',
-        position: 'Công nhân lắp ráp & kiểm tra chất lượng LED',
-        salaryText: '9.0 - 12.5 triệu/tháng',
-        salaryBucket: '10-12',
-        quota: 'Tuyển 200 công nhân',
-        modes: ['Xe đưa đón', 'Hỗ trợ ăn ở', 'Không cần kinh nghiệm', 'Đi làm ngay'],
-        interviewSlot: 'Sáng 08:00 & Chiều 13:30 (Thứ 2 - Thứ 7)',
-        meetingPoint: 'Cổng KCN Châu Sơn (điểm đón Chị Dung - Lô CN12)',
-        jobDescription: 'Lắp ráp linh kiện đèn LED, thao tác trên dây chuyền hiện đại trong nhà xưởng sạch sẽ, kiểm tra ngoại quan sản phẩm trước khi đóng khay.',
-        requirements: 'Nam/Nữ 18–40 tuổi, có CCCD gốc, thị lực tốt, chăm chỉ, không yêu cầu kinh nghiệm.',
-        benefits: 'Bao ăn ca, có xe đưa đón theo tuyến Hà Nam, hỗ trợ nhà trọ/đi lại, đóng đầy đủ BHXH và thưởng chuyên cần.'
-      },
-      {
-        id: 'wistron-infocomm',
-        name: 'Wistron Infocomm Hà Nam',
-        shortCode: 'WI',
-        lot: 'Lô CN08',
-        area: 'Tuyến D2 - Khu Trung Tâm',
-        industry: 'Điện tử - LED - Linh kiện',
-        position: 'Công nhân sản xuất & lắp ráp linh kiện điện tử',
-        salaryText: '9.5 - 13.5 triệu/tháng',
-        salaryBucket: '12+',
-        quota: 'Tuyển 300 công nhân',
-        modes: ['Xe đưa đón', 'Hỗ trợ ăn ở', 'Không cần kinh nghiệm', 'Đi làm ngay'],
-        interviewSlot: 'Sáng 08:00 & Chiều 14:00 (Thứ 2 - Thứ 7)',
-        meetingPoint: 'Cổng KCN Châu Sơn (hướng Lô CN08 - Tuyến D2)',
-        jobDescription: 'Lắp ráp, đấu nối, kiểm tra chức năng linh kiện điện tử trên chuyền, đóng gói sản phẩm theo tiêu chuẩn dây chuyền.',
-        requirements: 'Nam/Nữ 18–42 tuổi, mang CCCD gốc, sức khỏe tốt, sẵn sàng làm ca theo phân công.',
-        benefits: 'Phụ cấp ca kíp, chuyên cần, suất ăn ca miễn phí, xe đưa đón và chế độ bảo hiểm đầy đủ.'
-      },
-      {
-        id: 'sumi-vietnam',
-        name: 'Sumi Vietnam Wiring Systems',
-        shortCode: 'SM',
-        lot: 'Lô CN04',
-        area: 'Trục chính KCN Châu Sơn',
-        industry: 'Dây điện ô tô',
-        position: 'Công nhân lắp ráp bộ dây dẫn điện ô tô',
-        salaryText: '8.5 - 11.5 triệu/tháng',
-        salaryBucket: '10-12',
-        quota: 'Tuyển 250 công nhân',
-        modes: ['Xe đưa đón', 'Hỗ trợ ăn ở', 'Không cần kinh nghiệm', 'Đi làm ngay'],
-        interviewSlot: 'Sáng 07:30 & Chiều 13:30 (Thứ 2 - Thứ 7)',
-        meetingPoint: 'Trục chính KCN Châu Sơn - Điểm đón Lô CN04',
-        jobDescription: 'Quấn dây, luồn ống gen, lắp giắc cắm và kiểm tra thông mạch các bộ dây dẫn điện ô tô trên bảng lắp ráp.',
-        requirements: 'Nam/Nữ 18–42 tuổi, khéo tay, kiên trì, có CCCD gốc, được đào tạo từ đầu.',
-        benefits: 'Môi trường làm việc ổn định, có xe đưa đón, hỗ trợ cơm ca và phụ cấp nhà ở/đi lại.'
-      },
-      {
-        id: 'frieslandcampina',
-        name: 'FrieslandCampina Hà Nam',
-        shortCode: 'FC',
-        lot: 'Lô CN01',
-        area: 'Trục chính KCN Châu Sơn',
-        industry: 'Thực phẩm - Sữa',
-        position: 'Công nhân vận hành chuyền & đóng gói sản phẩm sữa',
-        salaryText: '9.5 - 12.5 triệu/tháng',
-        salaryBucket: '10-12',
-        quota: 'Tuyển 80 công nhân',
-        modes: ['Hỗ trợ ăn ở', 'Không cần kinh nghiệm'],
-        interviewSlot: 'Sáng 08:30 (Thứ 2 - Thứ 6)',
-        meetingPoint: 'Cổng chính KCN Châu Sơn - Lô CN01',
-        jobDescription: 'Vận hành thiết bị đóng gói, kiểm tra bao bì, xếp thùng sữa thành phẩm theo quy trình vệ sinh an toàn thực phẩm.',
-        requirements: 'Nam/Nữ 18–38 tuổi, sạch sẽ, cẩn thận, tuân thủ nội quy an toàn thực phẩm.',
-        benefits: 'Chế độ phúc lợi tốt, suất ăn ca, hỗ trợ chi phí sinh hoạt, BHXH đầy đủ và thưởng định kỳ.'
-      },
-      {
-        id: 'jy-ha-nam',
-        name: 'JY Hà Nam',
-        shortCode: 'JY',
-        lot: 'Lô CN06',
-        area: 'Tuyến N3 - Khu Nam KCN',
-        industry: 'Thú nhồi bông - May mặc',
-        position: 'Công nhân may, nhồi bông & hoàn thiện thú nhồi bông',
-        salaryText: '8.0 - 10.5 triệu/tháng',
-        salaryBucket: '8-10',
-        quota: 'Tuyển 220 công nhân',
-        modes: ['Xe đưa đón', 'Hỗ trợ ăn ở', 'Không cần kinh nghiệm', 'Đi làm ngay'],
-        interviewSlot: 'Sáng 08:00 & Chiều 13:30 (Thứ 2 - Thứ 7)',
-        meetingPoint: 'Tuyến N3 KCN Châu Sơn - Điểm hẹn Lô CN06',
-        jobDescription: 'May ráp, nhồi bông, chải lông, gắn phụ kiện và đóng gói thú nhồi bông xuất khẩu; công việc nhẹ nhàng, dễ làm.',
-        requirements: 'Nam/Nữ 18–45 tuổi, có CCCD gốc, nhận cả lao động chưa có kinh nghiệm.',
-        benefits: 'Phỏng vấn nhận việc nhanh, hỗ trợ ăn ca, xe đưa đón và trợ cấp chuyên cần hàng tháng.'
-      },
-      {
-        id: 'casla-group',
-        name: 'Tập đoàn Casla',
-        shortCode: 'CS',
-        lot: 'Lô CN02',
-        area: 'Trục chính KCN Châu Sơn',
-        industry: 'Vật liệu xây dựng - Đá',
-        position: 'Công nhân sản xuất, mài & kiểm tra tấm đá thạch anh',
-        salaryText: '9.5 - 13.5 triệu/tháng',
-        salaryBucket: '12+',
-        quota: 'Tuyển 120 công nhân',
-        modes: ['Hỗ trợ ăn ở', 'Không cần kinh nghiệm', 'Đi làm ngay'],
-        interviewSlot: 'Sáng 08:00 & Chiều 14:00 (Thứ 2 - Thứ 7)',
-        meetingPoint: 'Trục chính KCN Châu Sơn - Lô CN02',
-        jobDescription: 'Hỗ trợ vận hành dây chuyền ép, mài bóng, kiểm tra bề mặt và đóng kiện tấm đá thạch anh nhân tạo.',
-        requirements: 'Nam/Nữ 18–43 tuổi, sức khỏe tốt, có CCCD gốc, tinh thần trách nhiệm cao.',
-        benefits: 'Thu nhập hấp dẫn theo sản lượng/tăng ca, hỗ trợ ăn ca và chỗ ở/nhà trọ, đầy đủ BHXH.'
-      },
-      {
-        id: 'mc-electronics',
-        name: 'M&C Electronics Vina',
-        shortCode: 'MC',
-        lot: 'Lô CN15',
-        area: 'Tuyến D2 - Khu Trung Tâm',
-        industry: 'Điện tử - LED - Linh kiện',
-        position: 'Công nhân lắp ráp linh kiện âm thanh & kiểm tra ngoại quan',
-        salaryText: '8.5 - 11.5 triệu/tháng',
-        salaryBucket: '10-12',
-        quota: 'Tuyển 150 công nhân',
-        modes: ['Xe đưa đón', 'Hỗ trợ ăn ở', 'Không cần kinh nghiệm', 'Đi làm ngay'],
-        interviewSlot: 'Sáng 08:00 & Chiều 13:30 (Thứ 2 - Thứ 7)',
-        meetingPoint: 'Tuyến D2 KCN Châu Sơn - Điểm đón Lô CN15',
-        jobDescription: 'Lắp ráp cụm linh kiện nhỏ, kiểm tra chất lượng dưới đèn soi và đóng khay linh kiện điện tử.',
-        requirements: 'Nam/Nữ 18–40 tuổi, có CCCD gốc, tập trung tốt, không yêu cầu kinh nghiệm.',
-        benefits: 'Có xe đưa đón, phụ cấp chuyên cần & nhà trọ, suất ăn ca và chế độ bảo hiểm theo quy định.'
-      },
-      {
-        id: 'anam-electronics',
-        name: 'Anam Electronics Việt Nam',
-        shortCode: 'AE',
-        lot: 'Lô CN03',
-        area: 'Tuyến N1 - Khu Bắc KCN',
-        industry: 'Điện tử - LED - Linh kiện',
-        position: 'Công nhân lắp ráp & kiểm định thiết bị âm thanh điện tử',
-        salaryText: '8.5 - 12.0 triệu/tháng',
-        salaryBucket: '10-12',
-        quota: 'Tuyển 140 công nhân',
-        modes: ['Xe đưa đón', 'Hỗ trợ ăn ở', 'Không cần kinh nghiệm'],
-        interviewSlot: 'Sáng 08:00 & Chiều 13:30 (Thứ 2 - Thứ 7)',
-        meetingPoint: 'Tuyến N1 KCN Châu Sơn - Điểm hẹn Lô CN03',
-        jobDescription: 'Lắp ráp bo mạch, đấu nối linh kiện, kiểm tra tín hiệu âm thanh và đóng gói thiết bị điện tử.',
-        requirements: 'Nam/Nữ 18–42 tuổi, có CCCD gốc, chịu khó học hỏi, được đào tạo trực tiếp tại xưởng.',
-        benefits: 'Hỗ trợ ăn ca, xe đưa đón tuyến Hà Nam, phụ cấp chuyên cần và thưởng theo hiệu quả làm việc.'
-      }
-    ];
-
-    // Khởi tạo danh sách công ty trong form đăng ký
-    function populateCompanySelect() {
-      const select = document.getElementById('form-company');
-      select.innerHTML = companiesData.map(c =>
-        `<option value="${c.id}">${c.name} (${c.lot} - ${c.salaryText})</option>`
-      ).join('');
-    }
-
-    // Lọc và hiển thị danh sách công ty
-    function applyFilters() {
-      const keyword = (document.getElementById('quick-search-input')?.value || '').trim().toLowerCase();
-      const area = document.getElementById('filter-area').value;
-      const industry = document.getElementById('filter-industry').value;
-      const salary = document.getElementById('filter-salary').value;
-      const mode = document.getElementById('filter-mode').value;
-
-      const filtered = companiesData.filter(c => {
-        if (area !== 'all' && c.area !== area) return false;
-        if (industry !== 'all' && c.industry !== industry) return false;
-        if (salary !== 'all' && c.salaryBucket !== salary) return false;
-        if (mode !== 'all' && !c.modes.includes(mode)) return false;
-        if (keyword) {
-          const hay = `${c.name} ${c.lot} ${c.area} ${c.industry} ${c.position} ${c.jobDescription}`.toLowerCase();
-          if (!hay.includes(keyword)) return false;
-        }
-        return true;
-      });
-
-      renderCompanies(filtered);
-    }
-
-    function resetFilters() {
-      const searchEl = document.getElementById('quick-search-input');
-      if (searchEl) searchEl.value = '';
-      document.getElementById('filter-area').value = 'all';
-      document.getElementById('filter-industry').value = 'all';
-      document.getElementById('filter-salary').value = 'all';
-      document.getElementById('filter-mode').value = 'all';
-      applyFilters();
-    }
-
-    function renderCompanies(list) {
-      const grid = document.getElementById('companies-grid');
-      const countLabel = document.getElementById('result-count-label');
-      const noResults = document.getElementById('no-results-box');
-
-      countLabel.textContent = `Hiển thị ${list.length} / ${companiesData.length} công ty`;
-
-      if (list.length === 0) {
-        grid.innerHTML = '';
-        noResults.classList.remove('hidden');
-        return;
-      }
-
-      noResults.classList.add('hidden');
-
-      grid.innerHTML = list.map(c => {
-        const modeTags = c.modes.map(m =>
-          `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-teal-50 text-tealbrand-700 border border-tealbrand-500/20">${m}</span>`
-        ).join('');
-
-        return `
-          <article class="company-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-5">
-            <div class="space-y-3.5">
-              <div class="flex items-start justify-between gap-3">
-                <div class="flex items-start gap-3 min-w-0">
-                  <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-navy-900 to-tealbrand-600 text-white font-black text-base flex items-center justify-center shrink-0 shadow">
-                    ${c.shortCode}
-                  </div>
-                  <div class="min-w-0">
-                    <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold text-slate-500">
-                      <span class="px-2 py-0.5 rounded bg-navy-900 text-ambergold-400">${c.lot}</span>
-                      <span>• ${c.area}</span>
-                    </div>
-                    <h3 class="text-lg sm:text-xl font-black text-navy-950 mt-1 leading-snug">${c.name}</h3>
-                    <p class="text-xs font-bold text-tealbrand-700">${c.industry}</p>
-                  </div>
+    <!-- STICKY NAVIGATION HEADER -->
+    <header class="sticky top-0 z-40 bg-deep-950/90 backdrop-blur-xl border-b border-white/10 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-orange-500 via-red-500 to-amber-400 flex items-center justify-center text-white shadow-lg shadow-orange-500/30 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-bullhorn text-lg animate-wiggle"></i>
                 </div>
-                <span class="px-2.5 py-1 rounded-lg bg-ambergold-400/20 text-ambergold-600 border border-ambergold-500/30 text-xs font-extrabold whitespace-nowrap shrink-0">
-                  ${c.quota}
-                </span>
-              </div>
-
-              <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <div class="text-[11px] font-bold uppercase text-slate-400">Vị trí tuyển dụng</div>
-                  <div class="text-sm font-extrabold text-slate-900">${c.position}</div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-black text-base sm:text-xl tracking-tight text-white uppercase">DUNG TUYỂN DỤNG</span>
+                        <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-extrabold">KCN CHÂU SƠN</span>
+                    </div>
+                    <p class="text-[11px] text-amber-300 font-bold">Phụ trách: Chị Nguyễn Dung • 0828.223.786</p>
                 </div>
-                <div class="text-left sm:text-right">
-                  <div class="text-[11px] font-bold uppercase text-slate-400">Thu nhập</div>
-                  <div class="text-sm sm:text-base font-black text-tealbrand-700">${c.salaryText}</div>
-                </div>
-              </div>
+            </a>
 
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-2">
-                <strong class="text-slate-800">Mô tả công việc:</strong> ${c.jobDescription}
-              </p>
+            <!-- Desktop Menu -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-bold text-slate-200">
+                <a href="#viec-lam-kcn" class="hover:text-amber-300 transition-colors">12 Công Ty Đang Tuyển</a>
+                <a href="#form-dang-ky" class="hover:text-amber-300 transition-colors">Điền Hồ Sơ Đi Làm</a>
+                <a href="#hoi-dap" class="hover:text-amber-300 transition-colors">Hỏi Đáp Nhanh</a>
+            </nav>
 
-              <p class="text-xs text-slate-600 leading-relaxed line-clamp-2">
-                <strong class="text-slate-800">Yêu cầu &amp; Phúc lợi:</strong> ${c.requirements} ${c.benefits}
-              </p>
+            <!-- CTA Buttons -->
+            <div class="flex items-center gap-2.5">
+                <a href="https://zalo.me/0828223786" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-300 font-extrabold text-xs sm:text-sm transition-all">
+                    <span class="px-1.5 py-0.5 rounded bg-sky-500 text-white text-[10px] font-black">Zalo</span>
+                    <span>0828.223.786</span>
+                </a>
+                <a href="#form-dang-ky" class="btn-shimmer inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 via-orange-500 to-red-500 text-deep-950 font-black text-xs sm:text-sm shadow-lg shadow-orange-500/30 hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>ĐĂNG KÝ NGAY</span>
+                </a>
+            </div>
+        </div>
+    </header>
 
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                ${modeTags}
-              </div>
+    <!-- 2. HERO SECTION WITH TYPEWRITER EFFECT, LIVE TICKER & GLOWING RECRUITER POSTER -->
+    <section class="hero-vibrant-bg text-white pt-8 pb-14 sm:pt-12 sm:pb-16 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <!-- Live Candidate Ticker Bar (Bảng tin ứng viên vừa đăng ký trực tiếp) -->
+            <div class="mb-7 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-2.5 flex items-center gap-3 overflow-hidden shadow-inner">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500 text-deep-950 text-[11px] font-black uppercase shrink-0">
+                    <span class="w-2 h-2 rounded-full bg-deep-950 animate-ping"></span> TRỰC TIẾP
+                </span>
+                <p id="live-applicant-ticker" class="text-xs sm:text-sm font-bold text-amber-200 truncate transition-all duration-300">
+                    🎉 Bạn Nguyễn Văn Hùng (24 tuổi) vừa đăng ký vào Honda Lock Việt Nam • 2 phút trước
+                </p>
             </div>
 
-            <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row gap-2.5">
-              <button type="button" onclick="openDetailModal('${c.id}')" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-950 font-extrabold text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5">
-                <i class="fa-solid fa-file-lines text-tealbrand-700"></i>
-                <span>Xem mô tả chi tiết</span>
-              </button>
-              <button type="button" onclick="openApplyModal('${c.id}')" class="flex-1 py-2.5 px-4 rounded-xl bg-ambergold-500 hover:bg-ambergold-400 text-navy-950 font-black text-xs sm:text-sm shadow-sm transition-colors flex items-center justify-center gap-1.5">
-                <i class="fa-solid fa-paper-plane"></i>
-                <span>Ứng tuyển ngay</span>
-              </button>
+            <!-- 2-Column Hero Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <!-- Left Column: Typewriter Heading, Key Highlights, Counters & CTAs -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-extrabold">
+                        <i class="fa-solid fa-location-dot text-orange-400"></i>
+                        <span>Khu Công Nghiệp Châu Sơn — TP. Phủ Lý, Hà Nam</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-black leading-[1.15] tracking-tight">
+                        Tuyển Dụng Lao Động <br class="hidden sm:inline">
+                        <span class="animated-gradient-text">KCN Châu Sơn</span>
+                        <span class="block text-xl sm:text-3xl text-white mt-2.5 min-h-[2.4em] sm:min-h-[1.5em]">
+                            <span id="typewriter-text">Thu nhập ổn định 9 - 16 Triệu/tháng</span><span class="typewriter-cursor"></span>
+                        </span>
+                    </h1>
+
+                    <p class="text-slate-200 text-sm sm:text-lg max-w-2xl leading-relaxed">
+                        Kết nối trực tiếp với hơn <strong>12 nhà máy & tập đoàn lớn</strong> tại KCN Châu Sơn. Tuyển dụng 100% miễn phí, phỏng vấn đỗ đi làm ngay, hỗ trợ tìm nhà trọ gần cổng KCN và xe đưa đón miễn phí.
+                    </p>
+
+                    <!-- Animated Counters -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-xl">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 sm:p-4 text-center">
+                            <div class="text-2xl sm:text-3xl font-black text-amber-300"><span class="counter-num" data-target="12">12</span>+</div>
+                            <div class="text-[11px] sm:text-xs font-bold text-slate-300 mt-1">Nhà máy tuyển gấp</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 sm:p-4 text-center">
+                            <div class="text-2xl sm:text-3xl font-black text-emerald-300"><span class="counter-num" data-target="1500">1,500</span>+</div>
+                            <div class="text-[11px] sm:text-xs font-bold text-slate-300 mt-1">Chỉ tiêu đi làm ngay</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 sm:p-4 text-center">
+                            <div class="text-2xl sm:text-3xl font-black text-sky-300"><span class="counter-num" data-target="100">100</span>%</div>
+                            <div class="text-[11px] sm:text-xs font-bold text-slate-300 mt-1">Miễn phí hồ sơ</div>
+                        </div>
+                    </div>
+
+                    <!-- Primary Hero CTAs -->
+                    <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
+                        <a href="#form-dang-ky" class="btn-shimmer px-6 py-4 rounded-2xl bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 text-white font-black text-sm sm:text-base shadow-xl shadow-orange-500/30 flex items-center justify-center gap-2.5 hover:scale-[1.02] transition-transform">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            <span>ĐIỀN THÔNG TIN XIN VIỆC NGAY</span>
+                        </a>
+                        <a href="#viec-lam-kcn" class="px-6 py-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 transition-colors">
+                            <i class="fa-solid fa-industry text-amber-300"></i>
+                            <span>Xem Tất Cả 12 Công Ty</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Glowing Glassmorphism Frame with Official Recruiter Poster -->
+                <div class="lg:col-span-5">
+                    <div class="glow-border-box shadow-2xl animate-float max-w-lg mx-auto">
+                        <div class="glow-border-inner bg-deep-900/95 backdrop-blur-xl p-3 sm:p-4">
+                            <!-- Top Verified Header inside Frame -->
+                            <div class="flex items-center justify-between gap-2 mb-3 px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/10">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                                    <span class="text-xs font-extrabold text-emerald-300 uppercase tracking-wider">Đại diện tuyển dụng trực tiếp</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <label for="upload-poster-input" title="Tải ảnh banner của bạn từ máy" class="cursor-pointer px-2 py-0.5 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-deep-950 text-[11px] font-bold text-slate-200 transition-colors flex items-center gap-1">
+                                        <i class="fa-solid fa-camera"></i>
+                                        <span>Đổi ảnh</span>
+                                    </label>
+                                    <input type="file" id="upload-poster-input" accept="image/*" class="hidden">
+                                    <span class="text-xs font-black text-amber-400">0828.223.786</span>
+                                </div>
+                            </div>
+
+                            <!-- Official Poster Image Container with Rich Built-in Poster Fallback -->
+                            <div class="btn-shimmer rounded-2xl overflow-hidden border border-white/20 shadow-lg bg-gradient-to-b from-sky-400 via-sky-200 to-emerald-100 relative">
+                                <img 
+                                    id="recruiter-poster-img"
+                                    src="3333_3.jpg" 
+                                    alt="Tuyển Dụng Việc Làm Tại KCN Châu Sơn - Chị Nguyễn Dung 0828223786" 
+                                    class="w-full h-auto object-cover block"
+                                    onerror="handlePosterFallback(this)"
+                                >
+                                <!-- Rich Interactive Poster View (Automatically displayed if local 3333_3.jpg file is not hosted alongside HTML) -->
+                                <div id="rich-poster-fallback" class="hidden p-4 sm:p-5 text-slate-900 relative overflow-hidden select-none">
+                                    <!-- Sky & Industrial Gate Backdrop -->
+                                    <div class="flex items-center justify-between gap-2 mb-2">
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-600 text-white text-[11px] font-black shadow">
+                                            <i class="fa-solid fa-bullhorn animate-wiggle"></i> THÔNG BÁO TUYỂN GẤP
+                                        </span>
+                                        <span class="px-2.5 py-1 rounded-lg bg-blue-900 text-amber-300 text-[11px] font-black tracking-wide shadow">
+                                            CỔNG KCN CHÂU SƠN
+                                        </span>
+                                    </div>
+
+                                    <div class="text-center my-2">
+                                        <div class="text-2xl sm:text-3xl font-black text-blue-900 tracking-tight drop-shadow-sm leading-none">
+                                            TUYỂN DỤNG
+                                        </div>
+                                        <div class="inline-block mt-1.5 px-6 py-1.5 rounded-full bg-gradient-to-r from-red-600 to-red-500 text-white text-xl sm:text-2xl font-black shadow-md border-2 border-white">
+                                            VIỆC LÀM
+                                        </div>
+                                        <div class="mt-1.5 inline-block px-4 py-1 rounded-xl bg-amber-300 text-blue-950 font-black text-base sm:text-lg italic shadow-sm">
+                                            Tại KCN Châu Sơn
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-12 gap-3 items-center mt-3 bg-white/85 backdrop-blur-sm rounded-2xl p-3 border border-white shadow">
+                                        <!-- Recruiter Avatar Badge -->
+                                        <div class="col-span-4 flex flex-col items-center text-center">
+                                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-amber-300 via-orange-400 to-red-500 p-1 shadow-md">
+                                                <div class="w-full h-full rounded-full bg-amber-50 flex flex-col items-center justify-center text-blue-950">
+                                                    <i class="fa-solid fa-user-tie text-2xl sm:text-3xl text-orange-600"></i>
+                                                    <span class="text-[9px] font-black uppercase mt-0.5">HR KCN</span>
+                                                </div>
+                                            </div>
+                                            <span class="mt-1.5 px-2 py-0.5 rounded-full bg-blue-900 text-white text-[10px] font-black">Nguyễn Dung</span>
+                                        </div>
+
+                                        <!-- 4 Key Highlights from Poster -->
+                                        <div class="col-span-8 space-y-1.5 text-xs font-extrabold text-blue-950">
+                                            <div class="flex items-center gap-2 bg-sky-50 px-2.5 py-1.5 rounded-xl border border-sky-200">
+                                                <i class="fa-solid fa-circle-check text-blue-700"></i>
+                                                <span>Nhiều vị trí hấp dẫn</span>
+                                            </div>
+                                            <div class="flex items-center gap-2 bg-sky-50 px-2.5 py-1.5 rounded-xl border border-sky-200">
+                                                <i class="fa-solid fa-circle-check text-blue-700"></i>
+                                                <span>Thu nhập ổn định</span>
+                                            </div>
+                                            <div class="flex items-center gap-2 bg-sky-50 px-2.5 py-1.5 rounded-xl border border-sky-200">
+                                                <i class="fa-solid fa-circle-check text-blue-700"></i>
+                                                <span>Môi trường chuyên nghiệp</span>
+                                            </div>
+                                            <div class="flex items-center gap-2 bg-sky-50 px-2.5 py-1.5 rounded-xl border border-sky-200">
+                                                <i class="fa-solid fa-circle-check text-blue-700"></i>
+                                                <span>Cơ hội phát triển lâu dài</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Bottom Contact Strip matching Poster -->
+                                    <div class="mt-3 grid grid-cols-12 gap-2 items-center">
+                                        <div class="col-span-6 bg-blue-900 text-white rounded-2xl p-2.5 text-center shadow">
+                                            <div class="text-xs font-black text-amber-300">Gia nhập ngay hôm nay!</div>
+                                            <div class="text-[10px] text-sky-100 mt-0.5">Cùng xây dựng tương lai tại KCN Châu Sơn!</div>
+                                        </div>
+                                        <a href="tel:0828223786" class="col-span-6 bg-white border-2 border-red-600 rounded-2xl p-2 text-center shadow hover:scale-[1.02] transition-transform">
+                                            <span class="inline-block px-2 py-0.5 rounded-full bg-red-600 text-white text-[9px] font-black">
+                                                <i class="fa-solid fa-phone mr-0.5"></i> Số Điện Thoại Liên Hệ:
+                                            </span>
+                                            <div class="text-base sm:text-lg font-black text-red-600 leading-tight mt-0.5">0828223786</div>
+                                            <div class="text-[11px] font-black text-blue-950">— Nguyễn Dung —</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Quick Action Strip Below Poster -->
+                            <div class="mt-3 flex items-center justify-between gap-2 bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-400/30 rounded-2xl px-4 py-2.5">
+                                <div>
+                                    <span class="block text-[11px] text-amber-200 font-semibold">Phụ trách hồ sơ & phỏng vấn:</span>
+                                    <span class="block text-sm sm:text-base font-black text-white">Chị Nguyễn Dung — 0828.223.786</span>
+                                </div>
+                                <a href="#form-dang-ky" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-deep-950 font-black text-xs shrink-0 transition-colors">
+                                    Điền hồ sơ ↓
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    // Modal xem chi tiết mô tả công việc & chế độ
-    function openDetailModal(companyId) {
-      const c = companiesData.find(item => item.id === companyId);
-      if (!c) return;
-
-      document.getElementById('detail-lot-area').textContent = `${c.lot} • ${c.area} • ${c.industry}`;
-      document.getElementById('detail-company-name').textContent = c.name;
-      document.getElementById('detail-modal-body').innerHTML = `
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-          <div>
-            <div class="text-[11px] font-bold text-slate-400 uppercase">Thu nhập</div>
-            <div class="text-sm font-black text-tealbrand-700">${c.salaryText}</div>
-          </div>
-          <div>
-            <div class="text-[11px] font-bold text-slate-400 uppercase">Số lượng tuyển</div>
-            <div class="text-sm font-extrabold text-navy-950">${c.quota}</div>
-          </div>
-          <div>
-            <div class="text-[11px] font-bold text-slate-400 uppercase">Vị trí</div>
-            <div class="text-xs sm:text-sm font-bold text-slate-800">${c.position}</div>
-          </div>
         </div>
+    </section>
 
-        <div>
-          <h4 class="font-extrabold text-navy-950 mb-1 flex items-center gap-2">
-            <i class="fa-solid fa-briefcase text-tealbrand-600"></i> Mô tả công việc
-          </h4>
-          <p class="leading-relaxed">${c.jobDescription}</p>
+    <!-- 3. DUAL-DIRECTION COMPANY MARQUEE RIBBON (Hai dải chữ chạy ngược chiều tên các tập đoàn lớn) -->
+    <section class="bg-deep-950 border-y border-white/10 py-5 overflow-hidden select-none">
+        <div class="marquee-wrapper space-y-3">
+            <!-- Row 1: Moving Left -->
+            <div class="animate-marquee-left items-center gap-4">
+                <span class="px-4 py-2 rounded-full bg-white/5 border border-amber-400/30 text-amber-300 font-extrabold text-xs sm:text-sm">🏭 HONDA LOCK VIỆT NAM</span>
+                <span class="px-4 py-2 rounded-full bg-white/5 border border-sky-400/30 text-sky-300 font-extrabold text-xs sm:text-sm">⚡ SUMI VIỆT NAM</span>
+                <span class="px-4 py-2 rounded-full bg-white/5 border border-emerald-400/30 text-emerald-300 font-extrabold text-xs sm:text-sm">💡 SEOUL SEMICONDUCTOR VINA</span>
+                <span class="px-4 py-2 rounded-full bg-white/5 border border-orange-400/30 text-orange-300 font-extrabold text-xs sm:text-sm">📡 KMW VIỆT NAM</span>
+                <span class="px-4 py-2 rounded-full bg-white/5 border border-rose-400/30 text-rose-300 font-extrabold text-xs sm:text-sm">🥛 FRIESLANDCAMPINA (CÔ GÁI HÀ LAN)</span>
+                <!-- Duplicate for seamless loop -->
+                <span class="px-4 py-2 rounded-full bg-white/5 border border-amber-400/30 text-amber-300 font-extrabold text-xs sm:text-sm">🏭 HONDA LOCK VIỆT NAM</span>
+                <span class="px-4 py-2 rounded-full bg-white/5 border border-sky-400/30 text-sky-300 font-extrabold text-xs sm:text-sm">⚡ SUMI VIỆT NAM</span>
+                <span class="px-4 py-2 rounded-full bg-white/5 border border-emerald-400/30 text-emerald-300 font-extrabold text-xs sm:text-sm">💡 SEOUL SEMICONDUCTOR VINA</span>
+                <span class="px-4 py-2 rounded-full bg-white/5 border border-orange-400/30 text-orange-300 font-extrabold text-xs sm:text-sm">📡 KMW VIỆT NAM</span>
+                <span class="px-4 py-2 rounded-full bg-white/5 border border-rose-400/30 text-rose-300 font-extrabold text-xs sm:text-sm">🥛 FRIESLANDCAMPINA (CÔ GÁI HÀ LAN)</span>
+            </div>
+
+            <!-- Row 2: Moving Right -->
+            <div class="animate-marquee-right items-center gap-4">
+                <span class="px-4 py-2 rounded-full bg-white/5 border border-emerald-400/30 text-emerald-300 font-extrabold text-xs sm:text-sm">🥤 NUMBER ONE HÀ NAM (TÂN HIỆP PHÁT)</span>
+                <span class="px-4 py-2 rounded-full bg-white/5 border border-amber-400/30 text-amber-300 font-extrabold text-xs sm:text-sm">🔊 ANAM ELECTRONICS VIỆT NAM</span>
+                <span class="px-4 py-2 rounded-full bg-white/5 border border-sky-400/30 text-sky-300 font-extrabold text-xs sm:text-sm">🧸 DREAM PLASTIC</span>
+                <span class="px-4 py-2 rounded-full bg-white/5 border border-purple-400/30 text-purple-300 font-extrabold text-xs sm:text-sm">⚙️ YUWA VIỆT NAM</span>
+                <span class="px-4 py-2 rounded-full bg-white/5 border border-orange-400/30 text-orange-300 font-extrabold text-xs sm:text-sm">👕 JY HÀ NAM</span>
+                <!-- Duplicate for seamless loop -->
+                <span class="px-4 py-2 rounded-full bg-white/5 border border-emerald-400/30 text-emerald-300 font-extrabold text-xs sm:text-sm">🥤 NUMBER ONE HÀ NAM (TÂN HIỆP PHÁT)</span>
+                <span class="px-4 py-2 rounded-full bg-white/5 border border-amber-400/30 text-amber-300 font-extrabold text-xs sm:text-sm">🔊 ANAM ELECTRONICS VIỆT NAM</span>
+                <span class="px-4 py-2 rounded-full bg-white/5 border border-sky-400/30 text-sky-300 font-extrabold text-xs sm:text-sm">🧸 DREAM PLASTIC</span>
+                <span class="px-4 py-2 rounded-full bg-white/5 border border-purple-400/30 text-purple-300 font-extrabold text-xs sm:text-sm">⚙️ YUWA VIỆT NAM</span>
+                <span class="px-4 py-2 rounded-full bg-white/5 border border-orange-400/30 text-orange-300 font-extrabold text-xs sm:text-sm">👕 JY HÀ NAM</span>
+            </div>
         </div>
+    </section>
 
-        <div>
-          <h4 class="font-extrabold text-navy-950 mb-1 flex items-center gap-2">
-            <i class="fa-solid fa-id-card text-ambergold-500"></i> Yêu cầu ứng viên
-          </h4>
-          <p class="leading-relaxed">${c.requirements}</p>
+    <!-- 4. ALL COMPANIES & JOBS IN CHAU SON INDUSTRIAL PARK -->
+    <section id="viec-lam-kcn" class="py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Heading -->
+            <div class="text-center max-w-3xl mx-auto mb-8">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-black uppercase tracking-wider mb-2">
+                    <i class="fa-solid fa-fire"></i> Danh sách việc làm mới nhất
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-black text-deep-900">
+                    Tất Cả Công Việc Các Công Ty Tại KCN Châu Sơn
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-2">
+                    Chọn công ty bạn muốn làm việc để xem chi tiết chế độ lương thưởng hoặc bấm <strong>"Ứng tuyển ngay"</strong> để chị Nguyễn Dung xếp lịch đi làm!
+                </p>
+            </div>
+
+            <!-- Filter & Search Controls -->
+            <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-lg border border-slate-200/80 mb-8">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5">
+                    <!-- Instant Search -->
+                    <div class="lg:col-span-4">
+                        <label for="search-job-input" class="block text-[11px] font-extrabold text-slate-500 uppercase mb-1">Tìm tên công ty / vị trí</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                            <input type="text" id="search-job-input" placeholder="VD: Honda Lock, Sumi, Seoul, Thời vụ..." class="w-full pl-10 pr-4 py-3 rounded-2xl border border-slate-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 outline-none text-sm font-medium">
+                        </div>
+                    </div>
+
+                    <!-- Industry Filter -->
+                    <div class="lg:col-span-3">
+                        <label for="filter-industry" class="block text-[11px] font-extrabold text-slate-500 uppercase mb-1">Ngành nghề</label>
+                        <select id="filter-industry" class="w-full px-3.5 py-3 rounded-2xl border border-slate-300 focus:border-orange-500 outline-none text-sm font-bold bg-white">
+                            <option value="all">Tất cả ngành nghề (12 nhóm)</option>
+                            <option value="Điện tử">Điện tử</option>
+                            <option value="Cơ khí/Ô tô">Cơ khí / Ô tô</option>
+                            <option value="Thực phẩm/Đồ uống">Thực phẩm / Đồ uống</option>
+                            <option value="May mặc/Nhựa">May mặc / Nhựa</option>
+                            <option value="Thời vụ/Kho vận">Thời vụ / Kỹ thuật / Kho vận</option>
+                        </select>
+                    </div>
+
+                    <!-- Salary Filter -->
+                    <div class="lg:col-span-3">
+                        <label for="filter-salary" class="block text-[11px] font-extrabold text-slate-500 uppercase mb-1">Mức thu nhập</label>
+                        <select id="filter-salary" class="w-full px-3.5 py-3 rounded-2xl border border-slate-300 focus:border-orange-500 outline-none text-sm font-bold bg-white">
+                            <option value="all">Tất cả mức lương</option>
+                            <option value="under13">Từ 8.5 - 13.5 Triệu/tháng</option>
+                            <option value="high14">Từ 14 - 18 Triệu/tháng</option>
+                        </select>
+                    </div>
+
+                    <!-- Shift Filter -->
+                    <div class="lg:col-span-2">
+                        <label for="filter-shift" class="block text-[11px] font-extrabold text-slate-500 uppercase mb-1">Ca làm việc</label>
+                        <select id="filter-shift" class="w-full px-3.5 py-3 rounded-2xl border border-slate-300 focus:border-orange-500 outline-none text-sm font-bold bg-white">
+                            <option value="all">Tất cả ca</option>
+                            <option value="Xoay ca">Xoay ca ngày/đêm</option>
+                            <option value="Hành chính">Hành chính / Linh hoạt</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mt-3.5 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span class="font-bold text-slate-600">Hiển thị <strong id="job-count-label" class="text-orange-600 text-sm">12</strong> cơ hội việc làm tại KCN Châu Sơn</span>
+                    <button type="button" id="reset-filter-btn" class="text-sky-600 hover:text-sky-800 font-extrabold flex items-center gap-1">
+                        <i class="fa-solid fa-rotate-left"></i> Xóa bộ lọc
+                    </button>
+                </div>
+            </div>
+
+            <!-- Jobs Grid -->
+            <div id="jobs-grid-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated dynamically with 3D tilt cards -->
+            </div>
+
+            <!-- Empty Filter Fallback -->
+            <div id="empty-jobs-state" class="hidden bg-white rounded-3xl p-10 text-center border border-slate-200 shadow-sm">
+                <p class="text-lg font-black text-deep-900">Không tìm thấy công ty nào khớp từ khóa!</p>
+                <p class="text-sm text-slate-500 mt-1">Hãy bấm xem lại toàn bộ danh sách hoặc gọi trực tiếp chị Nguyễn Dung (0828.223.786) để được tư vấn.</p>
+                <button type="button" id="empty-reset-btn" class="mt-4 px-5 py-2.5 rounded-xl bg-orange-600 text-white font-bold text-sm">Xem tất cả 12 công việc</button>
+            </div>
         </div>
+    </section>
 
-        <div>
-          <h4 class="font-extrabold text-navy-950 mb-1 flex items-center gap-2">
-            <i class="fa-solid fa-gift text-tealbrand-600"></i> Chế độ phúc lợi
-          </h4>
-          <p class="leading-relaxed">${c.benefits}</p>
+    <!-- 5. WORKER APPLICATION FORM SECTION (Glowing Border & Mobile Friendly) -->
+    <section id="form-dang-ky" class="py-12 sm:py-20 bg-gradient-to-b from-slate-100 to-slate-200/70">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="glow-border-box shadow-2xl">
+                <div class="glow-border-inner bg-white overflow-hidden">
+                    
+                    <!-- Form Top Banner -->
+                    <div class="hero-vibrant-bg p-6 sm:p-9 text-white">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-deep-950 text-xs font-black uppercase mb-2">
+                                    <i class="fa-solid fa-pen-to-square"></i> Phiếu Đăng Ký Đi Làm Nhanh
+                                </span>
+                                <h2 class="text-2xl sm:text-3xl font-black">Điền Thông Tin Ứng Tuyển Ngay</h2>
+                                <p class="text-slate-200 text-sm sm:text-base mt-1">
+                                    Không cần hồ sơ phức tạp — Điền thông tin bên dưới, chị <strong>Nguyễn Dung</strong> sẽ gọi xác nhận lịch đi làm ngay!
+                                </p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-3 text-center shrink-0">
+                                <span class="block text-[11px] text-amber-300 font-bold uppercase">Hotline / Zalo</span>
+                                <a href="tel:0828223786" class="block text-xl font-black text-white hover:text-amber-300">0828.223.786</a>
+                                <span class="block text-xs font-bold text-emerald-300">Chị Nguyễn Dung</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Fields -->
+                    <form id="worker-apply-form" class="p-6 sm:p-9 space-y-5" novalidate>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="inp-fullname" class="block text-sm font-extrabold text-deep-900 mb-1.5">
+                                    Họ và tên công nhân <span class="text-red-600">*</span>
+                                </label>
+                                <input type="text" id="inp-fullname" required placeholder="Nhập họ tên đầy đủ (VD: Lê Văn Nam)" class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 outline-none text-base font-medium">
+                                <p id="msg-err-name" class="hidden text-xs font-bold text-red-600 mt-1">Vui lòng nhập họ và tên của bạn.</p>
+                            </div>
+
+                            <div>
+                                <label for="inp-phone" class="block text-sm font-extrabold text-deep-900 mb-1.5">
+                                    Số điện thoại / Zalo liên hệ <span class="text-red-600">*</span>
+                                </label>
+                                <input type="tel" id="inp-phone" required placeholder="Nhập SĐT 10 số (VD: 0987654321)" class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 outline-none text-base font-medium">
+                                <p id="msg-err-phone" class="hidden text-xs font-bold text-red-600 mt-1">Vui lòng nhập số điện thoại hợp lệ (10 số).</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="inp-birthyear" class="block text-sm font-extrabold text-deep-900 mb-1.5">
+                                    Năm sinh <span class="text-red-600">*</span>
+                                </label>
+                                <input type="number" id="inp-birthyear" min="1975" max="2008" required placeholder="VD: 1998" class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 outline-none text-base font-medium">
+                                <p id="msg-err-year" class="hidden text-xs font-bold text-red-600 mt-1">Vui lòng nhập năm sinh (từ 1975 đến 2008).</p>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-extrabold text-deep-900 mb-1.5">
+                                    Giới tính <span class="text-red-600">*</span>
+                                </label>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="inp-gender" value="Nam" class="peer sr-only" checked>
+                                        <div class="py-3.5 px-4 rounded-2xl border-2 border-slate-200 text-center font-extrabold text-sm text-slate-700 peer-checked:bg-deep-900 peer-checked:text-white peer-checked:border-deep-900 transition-all">
+                                            <i class="fa-solid fa-mars mr-1"></i> Nam
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="inp-gender" value="Nữ" class="peer sr-only">
+                                        <div class="py-3.5 px-4 rounded-2xl border-2 border-slate-200 text-center font-extrabold text-sm text-slate-700 peer-checked:bg-orange-600 peer-checked:text-white peer-checked:border-orange-600 transition-all">
+                                            <i class="fa-solid fa-venus mr-1"></i> Nữ
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="inp-hometown" class="block text-sm font-extrabold text-deep-900 mb-1.5">
+                                    Quê quán / Nơi ở hiện tại <span class="text-red-600">*</span>
+                                </label>
+                                <input type="text" id="inp-hometown" list="hometown-suggestions" required placeholder="VD: Phủ Lý, Duy Tiên, Thanh Liêm, Kim Bảng..." class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 outline-none text-base font-medium">
+                                <datalist id="hometown-suggestions">
+                                    <option value="TP. Phủ Lý, Hà Nam">
+                                    <option value="TX. Duy Tiên, Hà Nam">
+                                    <option value="Huyện Thanh Liêm, Hà Nam">
+                                    <option value="Huyện Kim Bảng, Hà Nam">
+                                    <option value="Huyện Bình Lục, Hà Nam">
+                                    <option value="Huyện Lý Nhân, Hà Nam">
+                                    <option value="Tỉnh Nam Định">
+                                    <option value="Tỉnh Thái Bình">
+                                    <option value="Tỉnh Ninh Bình">
+                                    <option value="Tỉnh Hòa Bình">
+                                </datalist>
+                                <p id="msg-err-hometown" class="hidden text-xs font-bold text-red-600 mt-1">Vui lòng nhập quê quán hoặc nơi ở hiện tại.</p>
+                            </div>
+
+                            <div>
+                                <label for="inp-starttime" class="block text-sm font-extrabold text-deep-900 mb-1.5">
+                                    Thời gian có thể đi làm
+                                </label>
+                                <select id="inp-starttime" class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-orange-500 outline-none text-base font-bold bg-white">
+                                    <option value="Đi làm ngay">⚡ Đi làm ngay</option>
+                                    <option value="Trong tuần này">📅 Trong tuần này</option>
+                                    <option value="Cần tìm phòng trọ trước khi đi làm">🏠 Cần hỗ trợ tìm phòng trọ trước</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="inp-company" class="block text-sm font-extrabold text-deep-900 mb-1.5">
+                                Công ty & Vị trí muốn đăng ký <span class="text-red-600">*</span>
+                            </label>
+                            <select id="inp-company" class="w-full px-4 py-3.5 rounded-2xl border-2 border-orange-300 bg-orange-50/40 focus:border-orange-500 outline-none text-base font-extrabold text-deep-900">
+                                <option value="Tư vấn vị trí phù hợp nhất tại KCN Châu Sơn">⭐ Tư vấn vị trí phù hợp nhất tại KCN Châu Sơn</option>
+                                <!-- Populated with all 12 job options -->
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="inp-note" class="block text-sm font-extrabold text-deep-900 mb-1.5">
+                                Ghi chú thêm (Không bắt buộc)
+                            </label>
+                            <input type="text" id="inp-note" placeholder="VD: Đi làm cùng 2 bạn, đã có kinh nghiệm điện tử, cần xe đưa đón..." class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-orange-500 outline-none text-base font-medium">
+                        </div>
+
+                        <div class="pt-2">
+                            <button type="submit" class="btn-shimmer w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 hover:from-red-700 hover:to-amber-600 text-white font-black text-base sm:text-xl shadow-xl shadow-orange-500/30 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-3">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>GỬI HỒ SƠ ĐĂNG KÝ NGAY</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Submitted Applications History Box -->
+                    <div id="submitted-history-box" class="hidden bg-slate-50 border-t border-slate-200 p-6 sm:px-9">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs sm:text-sm font-black text-deep-900 uppercase flex items-center gap-2">
+                                <i class="fa-solid fa-clock-rotate-left text-emerald-600"></i>
+                                <span>Danh sách hồ sơ bạn đã nộp trên thiết bị này</span>
+                            </h3>
+                            <button type="button" id="clear-history-btn" class="text-xs font-bold text-slate-500 hover:text-red-600">Xóa lịch sử</button>
+                        </div>
+                        <div id="submitted-history-list" class="space-y-2.5"></div>
+                    </div>
+
+                </div>
+            </div>
+
         </div>
+    </section>
 
-        <div class="bg-amber-50/90 border border-ambergold-500/40 rounded-xl p-3.5 text-xs sm:text-sm space-y-1">
-          <div class="font-extrabold text-navy-950"><i class="fa-solid fa-location-dot text-ambergold-600 mr-1"></i> Điểm tập trung &amp; Lịch phỏng vấn</div>
-          <div>• <strong>Địa điểm:</strong> ${c.meetingPoint}</div>
-          <div>• <strong>Khung giờ:</strong> ${c.interviewSlot}</div>
+    <!-- 6. FAQ ACCORDION SECTION (Câu hỏi thường gặp) -->
+    <section id="hoi-dap" class="py-12 sm:py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8">
+                <span class="text-xs font-black uppercase tracking-wider text-orange-600">Giải đáp thắc mắc</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-deep-900 mt-1">Câu Hỏi Thường Gặp Khi Xin Việc KCN Châu Sơn</h2>
+            </div>
+
+            <div class="space-y-3" id="faq-accordion">
+                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                    <button type="button" class="faq-trigger w-full px-5 py-4 text-left font-extrabold text-deep-900 flex items-center justify-between gap-4 bg-slate-50 hover:bg-orange-50/60 transition-colors">
+                        <span>1. Đi phỏng vấn cần chuẩn bị hồ sơ gì? Chưa có hồ sơ gốc có đi làm được không?</span>
+                        <i class="fa-solid fa-chevron-down text-orange-600 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 py-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+                        Bạn chỉ cần mang theo <strong>CCCD gốc</strong> (hoặc ảnh chụp CCCD rõ 2 mặt) là có thể đăng ký phỏng vấn ngay trong ngày. Hồ sơ giấy (Sơ yếu lý lịch, giấy khám sức khỏe, sổ hộ khẩu/xác nhận cư trú...) sẽ được chị Nguyễn Dung hướng dẫn bổ sung sau khi đỗ phỏng vấn.
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                    <button type="button" class="faq-trigger w-full px-5 py-4 text-left font-extrabold text-deep-900 flex items-center justify-between gap-4 bg-slate-50 hover:bg-orange-50/60 transition-colors">
+                        <span>2. Đăng ký qua chị Nguyễn Dung có mất phí giới thiệu hay bị trừ lương không?</span>
+                        <i class="fa-solid fa-chevron-down text-orange-600 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 py-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+                        <strong>Cam kết 100% MIỄN PHÍ!</strong> Người lao động được ký hợp đồng trực tiếp với công ty tại KCN Châu Sơn, hưởng nguyên 100% lương cơ bản, phụ cấp, tiền tăng ca và đóng BHXH đầy đủ theo quy định của nhà máy.
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                    <button type="button" class="faq-trigger w-full px-5 py-4 text-left font-extrabold text-deep-900 flex items-center justify-between gap-4 bg-slate-50 hover:bg-orange-50/60 transition-colors">
+                        <span>3. Người ở tỉnh xa (Nam Định, Thái Bình, Ninh Bình, Hòa Bình...) có hỗ trợ tìm nhà trọ không?</span>
+                        <i class="fa-solid fa-chevron-down text-orange-600 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 py-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+                        Có! Chị Nguyễn Dung hỗ trợ tìm phòng trọ khép kín, an ninh tốt ngay sát cổng KCN Châu Sơn (giá bình dân, có thể ở ghép tiết kiệm chi phí) và tư vấn chọn công ty có hỗ trợ phụ cấp nhà trọ từ 500.000đ - 800.000đ/tháng.
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                    <button type="button" class="faq-trigger w-full px-5 py-4 text-left font-extrabold text-deep-900 flex items-center justify-between gap-4 bg-slate-50 hover:bg-orange-50/60 transition-colors">
+                        <span>4. Trên 35 - 45 tuổi hoặc chưa từng làm công ty bao giờ có nhận không?</span>
+                        <i class="fa-solid fa-chevron-down text-orange-600 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 py-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+                        Nhiều nhà máy tại KCN Châu Sơn như <strong>Sumi Việt Nam, Honda Lock, Dream Plastic, JY Hà Nam, Number One</strong> nhận lao động phổ thông đến 42 - 45 tuổi, không yêu cầu kinh nghiệm và được đào tạo nghề bài bản hưởng nguyên lương.
+                    </div>
+                </div>
+            </div>
         </div>
-      `;
+    </section>
 
-      const applyBtn = document.getElementById('detail-apply-btn');
-      applyBtn.onclick = () => {
-        closeDetailModal();
-        openApplyModal(c.id);
-      };
+    <!-- FOOTER -->
+    <footer class="bg-deep-950 text-slate-300 py-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div>
+                <div class="text-lg font-black text-white">TUYỂN DỤNG VIỆC LÀM KCN CHÂU SƠN - HÀ NAM</div>
+                <p class="text-xs text-slate-400 mt-1">Địa chỉ: Khu Công Nghiệp Châu Sơn, TP. Phủ Lý, Tỉnh Hà Nam • Tuyển trực tiếp 100% miễn phí.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+                <a href="tel:0828223786" class="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-black text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-phone-volume"></i> 0828.223.786 (Nguyễn Dung)
+                </a>
+                <a href="https://zalo.me/0828223786" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-black text-sm flex items-center gap-2">
+                    <span class="px-1.5 py-0.5 rounded bg-white text-sky-600 text-[10px] font-black">Zalo</span> Chat Ngay
+                </a>
+            </div>
+        </div>
+    </footer>
 
-      document.getElementById('detail-modal').classList.remove('hidden');
-      document.body.classList.add('overflow-hidden');
-    }
+    <!-- FLOATING ACTION TOOLBAR (Desktop Corner) -->
+    <div class="hidden md:flex fixed bottom-6 right-6 z-40 flex-col gap-3">
+        <a href="#form-dang-ky" class="flex items-center gap-2.5 bg-deep-900 hover:bg-deep-950 text-amber-300 border border-amber-400/40 pl-3.5 pr-5 py-3 rounded-full shadow-xl transition-transform hover:scale-105">
+            <span class="w-8 h-8 rounded-full bg-amber-400 text-deep-950 flex items-center justify-center">
+                <i class="fa-solid fa-pen-to-square text-sm"></i>
+            </span>
+            <span class="text-xs font-black uppercase">Điền Form Nhanh</span>
+        </a>
+        <a href="https://zalo.me/0828223786" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 bg-sky-500 hover:bg-sky-600 text-white pl-3.5 pr-5 py-3 rounded-full shadow-xl shadow-sky-500/30 transition-transform hover:scale-105">
+            <span class="w-8 h-8 rounded-full bg-white text-sky-600 font-black text-xs flex items-center justify-center">Zalo</span>
+            <div class="leading-tight">
+                <span class="block text-[10px] text-sky-100">Tư vấn 24/7</span>
+                <span class="block text-xs font-black">Chị Nguyễn Dung</span>
+            </div>
+        </a>
+        <a href="tel:0828223786" class="btn-shimmer flex items-center gap-2.5 bg-gradient-to-r from-red-600 to-orange-500 text-white pl-3.5 pr-5 py-3 rounded-full shadow-xl shadow-orange-600/40 transition-transform hover:scale-105">
+            <span class="w-8 h-8 rounded-full bg-white text-red-600 flex items-center justify-center">
+                <i class="fa-solid fa-phone-volume text-sm animate-wiggle"></i>
+            </span>
+            <div class="leading-tight">
+                <span class="block text-[10px] text-amber-100">Gọi trực tiếp</span>
+                <span class="block text-xs font-black">0828.223.786</span>
+            </div>
+        </a>
+    </div>
 
-    function closeDetailModal() {
-      document.getElementById('detail-modal').classList.add('hidden');
-      document.body.classList.remove('overflow-hidden');
-    }
+    <!-- MOBILE STICKY BOTTOM BAR -->
+    <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-deep-950/95 backdrop-blur-md border-t border-white/15 px-3 py-2.5 shadow-2xl">
+        <div class="grid grid-cols-3 gap-2">
+            <a href="tel:0828223786" class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-gradient-to-r from-red-600 to-orange-500 text-white font-black text-xs shadow">
+                <i class="fa-solid fa-phone-volume animate-wiggle"></i>
+                <span>Gọi Ngay</span>
+            </a>
+            <a href="https://zalo.me/0828223786" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-sky-500 text-white font-black text-xs shadow">
+                <span class="px-1 py-0.5 rounded bg-white text-sky-600 text-[9px] font-black">Zalo</span>
+                <span>Chat Dung</span>
+            </a>
+            <a href="#form-dang-ky" class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-amber-400 text-deep-950 font-black text-xs shadow">
+                <i class="fa-solid fa-bolt"></i>
+                <span>Đăng Ký</span>
+            </a>
+        </div>
+    </div>
 
-    // Modal đăng ký ứng tuyển nhanh & Phiếu Hẹn Phỏng Vấn
-    function openApplyModal(companyId) {
-      populateCompanySelect();
-      if (companyId) {
-        document.getElementById('form-company').value = companyId;
-      }
-      resetTicketView();
-      document.getElementById('apply-modal').classList.remove('hidden');
-      document.body.classList.add('overflow-hidden');
-    }
+    <!-- MODAL 1: Job Benefits Detail Modal -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-deep-950/80 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <div class="sticky top-0 bg-white border-b border-slate-100 px-6 py-4 flex items-start justify-between gap-4 z-10">
+                <div>
+                    <span id="modal-industry-badge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-orange-100 text-orange-700"></span>
+                    <h3 id="modal-company-title" class="text-lg sm:text-xl font-black text-deep-900 mt-1"></h3>
+                    <p id="modal-role-subtitle" class="text-xs sm:text-sm font-bold text-slate-600"></p>
+                </div>
+                <button type="button" id="close-detail-modal" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
 
-    function closeApplyModal() {
-      document.getElementById('apply-modal').classList.add('hidden');
-      document.body.classList.remove('overflow-hidden');
-    }
+            <div class="p-6 space-y-5">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-orange-50/70 border border-orange-200 rounded-2xl p-4">
+                    <div>
+                        <span class="block text-[11px] font-bold text-slate-500">Thu nhập trung bình</span>
+                        <span id="modal-salary-val" class="block text-base font-black text-orange-600 mt-0.5"></span>
+                    </div>
+                    <div>
+                        <span class="block text-[11px] font-bold text-slate-500">Ca làm việc</span>
+                        <span id="modal-shift-val" class="block text-sm font-extrabold text-deep-900 mt-0.5"></span>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <span class="block text-[11px] font-bold text-slate-500">Độ tuổi nhận</span>
+                        <span id="modal-age-val" class="block text-sm font-extrabold text-deep-900 mt-0.5"></span>
+                    </div>
+                </div>
 
-    function resetTicketView() {
-      document.getElementById('apply-form').reset();
-      document.getElementById('apply-form').classList.remove('hidden');
-      document.getElementById('ticket-result').classList.add('hidden');
-      document.getElementById('copy-btn-label').textContent = 'Sao chép gửi Zalo';
-    }
+                <div>
+                    <h4 class="text-xs font-black uppercase tracking-wider text-deep-900 mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-briefcase text-orange-500"></i> Mô tả công việc
+                    </h4>
+                    <ul id="modal-work-list" class="space-y-1.5 text-sm text-slate-700 list-disc pl-5"></ul>
+                </div>
 
-    function submitApplication(event) {
-      event.preventDefault();
-      const companyId = document.getElementById('form-company').value;
-      const c = companiesData.find(item => item.id === companyId) || companiesData[0];
-      const fullname = document.getElementById('form-fullname').value.trim();
-      const phone = document.getElementById('form-phone').value.trim();
-      const birthyear = document.getElementById('form-birthyear').value.trim();
-      const hometown = document.getElementById('form-hometown').value.trim();
-      const note = document.getElementById('form-note').value.trim();
+                <div>
+                    <h4 class="text-xs font-black uppercase tracking-wider text-deep-900 mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-gift text-emerald-600"></i> Chế độ lương thưởng & Phúc lợi
+                    </h4>
+                    <ul id="modal-benefit-list" class="space-y-1.5 text-sm text-slate-700 list-disc pl-5"></ul>
+                </div>
 
-      const candidateCode = 'CS-' + Math.floor(1000 + Math.random() * 9000);
+                <div>
+                    <h4 class="text-xs font-black uppercase tracking-wider text-deep-900 mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-user-check text-sky-600"></i> Yêu cầu ứng tuyển
+                    </h4>
+                    <ul id="modal-req-list" class="space-y-1.5 text-sm text-slate-700 list-disc pl-5"></ul>
+                </div>
+            </div>
 
-      document.getElementById('ticket-code').textContent = 'Mã ứng viên: ' + candidateCode;
-      document.getElementById('ticket-summary').innerHTML = `
-        <div><strong>Ứng viên:</strong> ${fullname} (${birthyear}) — <strong>${phone}</strong></div>
-        <div><strong>Quê quán / Khu vực:</strong> ${hometown}</div>
-        <div><strong>Công ty &amp; Vị trí:</strong> ${c.name} (${c.lot}) — ${c.position}</div>
-        <div><strong>Địa điểm tập trung:</strong> ${c.meetingPoint}</div>
-        <div><strong>Khung giờ phỏng vấn:</strong> ${c.interviewSlot}</div>
-        ${note ? `<div><strong>Ghi chú:</strong> ${note}</div>` : ''}
-      `;
+            <div class="sticky bottom-0 bg-slate-50 border-t border-slate-200 px-6 py-4 flex flex-col sm:flex-row gap-2.5">
+                <button type="button" id="modal-apply-btn" class="btn-shimmer flex-1 py-3.5 px-5 rounded-2xl bg-gradient-to-r from-red-600 to-orange-500 text-white font-black text-sm shadow-lg flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>Ứng tuyển công ty này ngay</span>
+                </button>
+                <a href="tel:0828223786" class="py-3.5 px-5 rounded-2xl bg-deep-900 text-white font-bold text-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>Gọi 0828.223.786</span>
+                </a>
+            </div>
+        </div>
+    </div>
 
-      const zaloText = [
-        `PHIẾU HẸN PHỎNG VẤN - DUNG TUYỂN DỤNG (${candidateCode})`,
-        `- Họ tên: ${fullname} (SN ${birthyear})`,
-        `- SĐT: ${phone}`,
-        `- Quê quán/Khu vực: ${hometown}`,
-        `- Công ty: ${c.name} - ${c.lot} (${c.area})`,
-        `- Vị trí: ${c.position}`,
-        `- Thu nhập: ${c.salaryText}`,
-        `- Địa điểm tập trung: ${c.meetingPoint}`,
-        `- Khung giờ phỏng vấn: ${c.interviewSlot}`,
-        note ? `- Ghi chú: ${note}` : '- Ghi chú: Không có',
-        `- Liên hệ Chị Dung: 0828.223.786`
-      ].join('\n');
+    <!-- MODAL 2: Registration Success & 1-Tap Zalo Send -->
+    <div id="success-apply-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-deep-950/85 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 text-center">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3 text-3xl">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <span id="receipt-code-badge" class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-black mb-2"></span>
+            <h3 class="text-2xl font-black text-deep-900">Đăng Ký Thành Công!</h3>
+            <p class="text-slate-600 text-sm mt-1">
+                Hồ sơ của bạn đã được lưu. Bấm nút màu xanh bên dưới để <strong>tự động copy thông tin</strong> và gửi qua Zalo chị <strong>Nguyễn Dung (0828.223.786)</strong> nhận lịch đi làm ngay!
+            </p>
 
-      document.getElementById('ticket-zalo-text').value = zaloText;
-      document.getElementById('apply-form').classList.add('hidden');
-      document.getElementById('ticket-result').classList.remove('hidden');
-    }
+            <div id="receipt-summary-card" class="mt-4 bg-slate-50 border border-slate-200 rounded-2xl p-4 text-left text-xs sm:text-sm space-y-1.5"></div>
 
-    function copyZaloMessage() {
-      const textarea = document.getElementById('ticket-zalo-text');
-      textarea.select();
-      textarea.setSelectionRange(0, textarea.value.length);
-      try {
-        document.execCommand('copy');
-        document.getElementById('copy-btn-label').textContent = 'Đã sao chép!';
-      } catch (e) {
-        document.getElementById('copy-btn-label').textContent = 'Hãy bôi đen & sao chép';
-      }
-    }
+            <div id="zalo-copied-alert" class="hidden mt-3 py-2 px-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+                <i class="fa-solid fa-check-double mr-1"></i> Đã sao chép hồ sơ! Đang chuyển sang Zalo chị Nguyễn Dung...
+            </div>
 
-    document.addEventListener('DOMContentLoaded', () => {
-      populateCompanySelect();
-      renderCompanies(companiesData);
-    });
+            <div class="mt-5 space-y-2.5">
+                <button type="button" id="btn-one-tap-zalo" class="btn-shimmer w-full py-3.5 px-5 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-black text-sm sm:text-base shadow-lg shadow-sky-500/30 flex items-center justify-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-white text-sky-600 text-xs font-black">Zalo</span>
+                    <span>Gửi nhanh qua Zalo Chị Dung (0828.223.786)</span>
+                </button>
+                <a href="tel:0828223786" class="w-full py-3 px-5 rounded-2xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-phone-volume"></i>
+                    <span>Gọi trực tiếp: 0828.223.786</span>
+                </a>
+                <button type="button" id="btn-close-success-modal" class="w-full py-2 text-xs font-bold text-slate-500 hover:text-slate-800">
+                    Đóng cửa sổ
+                </button>
+            </div>
+        </div>
+    </div>
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeDetailModal();
-        closeApplyModal();
-      }
-    });
-  </script>
+    <!-- JAVASCRIPT: Marquee, Typewriter, Counters, Live Ticker, Jobs & Form Logic -->
+    <script>
+        // Complete Data of all 12 Companies & Roles at Chau Son Industrial Park
+        const CHAU_SON_JOBS = [
+            {
+                id: 'honda-lock',
+                company: 'Công ty TNHH Honda Lock Việt Nam',
+                role: 'Lắp ráp khóa ô tô / xe máy',
+                salaryText: '9.5 - 14.5 triệu',
+                salaryGroup: 'high14',
+                industry: 'Cơ khí/Ô tô',
+                shift: 'Xoay ca',
+                shiftLabel: 'Xoay ca ngày/đêm',
+                age: 'Nam/Nữ (18 - 42 tuổi)',
+                highlights: ['Thưởng 2 lần/năm', 'Xe đưa đón miễn phí', 'Chuyên cần + Nhà trọ 1.3tr', 'Ăn ca miễn phí'],
+                work: [
+                    'Lắp ráp bộ khóa điện, tay nắm cửa, gương chiếu hậu cho ô tô và xe máy Honda.',
+                    'Làm việc trong dây chuyền hiện đại, điều hòa mát mẻ, tiêu chuẩn Nhật Bản.'
+                ],
+                benefits: [
+                    'Thu nhập ổn định 9.5 - 14.5 triệu/tháng.',
+                    'Thưởng 2 lần/năm (thưởng Tết và thưởng giữa năm hấp dẫn).',
+                    'Có xe đưa đón nhiều tuyến tại Hà Nam, phụ cấp chuyên cần + nhà trọ đầy đủ.'
+                ],
+                reqs: [
+                    'Nam/Nữ từ 18 - 42 tuổi, sức khỏe tốt.',
+                    'Tốt nghiệp THCS trở lên, không yêu cầu kinh nghiệm.'
+                ]
+            },
+            {
+                id: 'sumi-vn',
+                company: 'Công ty TNHH Hệ thống Dây dẫn Sumi Việt Nam',
+                role: 'Sản xuất bộ dây điện ô tô',
+                salaryText: '9 - 13.5 triệu',
+                salaryGroup: 'under13',
+                industry: 'Điện tử',
+                shift: 'Xoay ca',
+                shiftLabel: 'Xoay ca ngày/đêm',
+                age: 'Nam/Nữ (18 - 45 tuổi)',
+                highlights: ['Chuyên cần 600k', 'Phụ cấp nhà trọ/đi lại', 'Công việc nhẹ nhàng', 'Thưởng tháng 13'],
+                work: [
+                    'Cắm giắc, quấn băng dính, lắp ráp hệ thống dây dẫn điện ô tô xuất khẩu.',
+                    'Công việc nhẹ nhàng, không độc hại, phỏng vấn đỗ đi làm ngay.'
+                ],
+                benefits: [
+                    'Thu nhập 9 - 13.5 triệu/tháng.',
+                    'Phụ cấp chuyên cần 600.000đ/tháng + phụ cấp nhà trọ, xăng xe, con nhỏ.',
+                    'Miễn phí ăn ca, đóng BHXH đầy đủ và thưởng tháng lương thứ 13.'
+                ],
+                reqs: [
+                    'Nam/Nữ độ tuổi 18 - 45 tuổi.',
+                    'Biết đọc biết viết, không mù màu, chăm chỉ chịu khó.'
+                ]
+            },
+            {
+                id: 'seoul-semi',
+                company: 'Công ty TNHH Seoul Semiconductor Vina',
+                role: 'Sản xuất đèn LED & linh kiện bán dẫn',
+                salaryText: '10 - 15.5 triệu',
+                salaryGroup: 'high14',
+                industry: 'Điện tử',
+                shift: 'Xoay ca',
+                shiftLabel: 'Xoay ca ngày/đêm',
+                age: 'Nam/Nữ (18 - 40 tuổi)',
+                highlights: ['Phòng sạch điều hòa 100%', 'Ăn ca miễn phí', 'Thu nhập top đầu KCN', 'Hỗ trợ KTX'],
+                work: [
+                    'Vận hành máy sản xuất chip LED, linh kiện điện tử bán dẫn trong phòng sạch điều hòa 100%.',
+                    'Kiểm tra ngoại quan sản phẩm và đóng gói.'
+                ],
+                benefits: [
+                    'Thu nhập cao 10 - 15.5 triệu/tháng.',
+                    'Phụ cấp phòng sạch, chuyên cần, nhà trọ và xăng xe đầy đủ.',
+                    'Ăn ca miễn phí tại công ty, hỗ trợ ký túc xá cho lao động ở xa.'
+                ],
+                reqs: [
+                    'Nam/Nữ từ 18 - 40 tuổi, tốt nghiệp THCS trở lên.',
+                    'Không yêu cầu kinh nghiệm, có thể xoay ca.'
+                ]
+            },
+            {
+                id: 'kmw-vn',
+                company: 'Công ty TNHH KMW Việt Nam',
+                role: 'Thiết bị viễn thông 5G & chiếu sáng LED',
+                salaryText: '9.5 - 15 triệu',
+                salaryGroup: 'high14',
+                industry: 'Điện tử',
+                shift: 'Xoay ca',
+                shiftLabel: 'Xoay ca ngày/đêm',
+                age: 'Nam/Nữ (18 - 42 tuổi)',
+                highlights: ['Tăng ca đều', 'Thưởng lễ tết cao', 'Ăn 2 bữa miễn phí', 'Phụ cấp 1.3 triệu'],
+                work: [
+                    'Lắp ráp thiết bị trạm thu phát sóng viễn thông 5G và đèn LED công nghiệp.',
+                    'Môi trường làm việc hiện đại, sạch sẽ, tăng ca ổn định quanh năm.'
+                ],
+                benefits: [
+                    'Thu nhập 9.5 - 15 triệu/tháng.',
+                    'Tăng ca đều, thưởng lễ tết cao và thưởng tháng lương 13.',
+                    'Phục vụ 2 bữa ăn ca miễn phí, đóng BHXH 100%.'
+                ],
+                reqs: [
+                    'Nam/Nữ từ 18 - 42 tuổi, sức khỏe tốt.',
+                    'Chấp nhận lao động phổ thông chưa có kinh nghiệm.'
+                ]
+            },
+            {
+                id: 'friesland',
+                company: 'Công ty TNHH FrieslandCampina Hà Nam',
+                role: 'Sữa Cô Gái Hà Lan - Vận hành & Đóng gói',
+                salaryText: '10 - 14 triệu',
+                salaryGroup: 'high14',
+                industry: 'Thực phẩm/Đồ uống',
+                shift: 'Xoay ca',
+                shiftLabel: 'Xoay ca ngày/đêm',
+                age: 'Nam/Nữ (18 - 42 tuổi)',
+                highlights: ['Tặng sữa hàng tháng', 'Bảo hiểm 24/24', 'Thưởng sản lượng', 'Tập đoàn Hà Lan'],
+                work: [
+                    'Vận hành dây chuyền chiết rót, đóng gói sữa Cô Gái Hà Lan tự động hóa cao.',
+                    'Kiểm tra chất lượng sản phẩm và hỗ trợ kho thành phẩm.'
+                ],
+                benefits: [
+                    'Thu nhập 10 - 14 triệu/tháng.',
+                    'Được tặng sữa Cô Gái Hà Lan hàng tháng, mua bảo hiểm tai nạn 24/24.',
+                    'Thưởng KPI hàng tháng và thưởng Tết lớn.'
+                ],
+                reqs: [
+                    'Nam/Nữ từ 18 - 42 tuổi, tốt nghiệp THPT hoặc Trung cấp/Cao đẳng.',
+                    'Nhanh nhẹn, trung thực, chịu được áp lực công việc.'
+                ]
+            },
+            {
+                id: 'number-one',
+                company: 'Công ty TNHH Number One Hà Nam',
+                role: 'Tập đoàn Tân Hiệp Phát - Sản xuất & Đóng gói',
+                salaryText: '9.5 - 14 triệu',
+                salaryGroup: 'high14',
+                industry: 'Thực phẩm/Đồ uống',
+                shift: 'Xoay ca',
+                shiftLabel: 'Xoay ca ngày/đêm',
+                age: 'Nam/Nữ (18 - 45 tuổi)',
+                highlights: ['Bao ăn 2 bữa', 'Thưởng sản lượng', 'Nhận đến 45 tuổi', 'Thưởng lễ Tết'],
+                work: [
+                    'Vận hành dây chuyền sản xuất & đóng gói nước giải khát đóng chai vô trùng.',
+                    'Sắp xếp hàng hóa thành phẩm và hỗ trợ bộ phận kho vận.'
+                ],
+                benefits: [
+                    'Thu nhập 9.5 - 14 triệu/tháng.',
+                    'Bao ăn 2 bữa miễn phí tại nhà ăn công ty, thưởng sản lượng hàng tháng.',
+                    'Đầy đủ chế độ BHXH, BHYT, BHTN và thưởng tháng 13.'
+                ],
+                reqs: [
+                    'Nam/Nữ từ 18 - 45 tuổi, sức khỏe tốt.',
+                    'Tốt nghiệp THCS trở lên, nhiệt tình trong công việc.'
+                ]
+            },
+            {
+                id: 'anam-elec',
+                company: 'Công ty TNHH Anam Electronics Việt Nam',
+                role: 'Lắp ráp thiết bị âm thanh cao cấp',
+                salaryText: '9 - 13.5 triệu',
+                salaryGroup: 'under13',
+                industry: 'Điện tử',
+                shift: 'Hành chính',
+                shiftLabel: 'Hành chính / Tăng ca',
+                age: 'Nam/Nữ (18 - 42 tuổi)',
+                highlights: ['Ngồi làm việc 100%', 'Môi trường sạch đẹp', 'Chuyên cần 500k', 'Ăn ca miễn phí'],
+                work: [
+                    'Lắp ráp thiết bị âm thanh cao cấp, loa, amply xuất khẩu.',
+                    'Ngồi làm việc 100% trong xưởng điều hòa sạch đẹp.'
+                ],
+                benefits: [
+                    'Thu nhập 9 - 13.5 triệu/tháng.',
+                    'Phụ cấp chuyên cần 500.000đ/tháng, xăng xe, nhà trọ và ăn ca miễn phí.',
+                    'Thưởng tháng 13, nghỉ Chủ Nhật.'
+                ],
+                reqs: [
+                    'Nam/Nữ từ 18 - 42 tuổi, khéo léo, mắt tốt.',
+                    'Không yêu cầu kinh nghiệm.'
+                ]
+            },
+            {
+                id: 'dream-plastic',
+                company: 'Công ty TNHH Dream Plastic',
+                role: 'Sản xuất đồ chơi xuất khẩu',
+                salaryText: '8.5 - 12.5 triệu',
+                salaryGroup: 'under13',
+                industry: 'May mặc/Nhựa',
+                shift: 'Hành chính',
+                shiftLabel: 'Hành chính / Tăng ca',
+                age: 'Nam/Nữ (18 - 45 tuổi)',
+                highlights: ['Không cần kinh nghiệm', 'Nhận từ 18-45 tuổi', 'Đào tạo hưởng lương', 'Nghỉ Chủ Nhật'],
+                work: [
+                    'May thú nhồi bông và lắp ráp chi tiết nhựa đồ chơi xuất khẩu.',
+                    'Công việc đơn giản, dễ học, phù hợp nhiều độ tuổi.'
+                ],
+                benefits: [
+                    'Thu nhập 8.5 - 12.5 triệu/tháng.',
+                    'Không yêu cầu kinh nghiệm, nhận từ 18 - 45 tuổi, đào tạo hưởng nguyên lương.',
+                    'Ăn ca miễn phí, chuyên cần 500.000đ/tháng, thưởng năng suất.'
+                ],
+                reqs: [
+                    'Nam/Nữ từ 18 - 45 tuổi, chăm chỉ, nhiệt tình.',
+                    'Không yêu cầu bằng cấp cao.'
+                ]
+            },
+            {
+                id: 'yuwa-vn',
+                company: 'Công ty TNHH Yuwa Việt Nam',
+                role: 'Ép nhựa kỹ thuật cao & khuôn mẫu',
+                salaryText: '9 - 13.5 triệu',
+                salaryGroup: 'under13',
+                industry: 'May mặc/Nhựa',
+                shift: 'Xoay ca',
+                shiftLabel: 'Xoay ca ngày/đêm',
+                age: 'Nam/Nữ (18 - 40 tuổi)',
+                highlights: ['Phụ cấp chuyên cần', 'Phụ cấp độc hại/phòng sạch', 'Thưởng Tết 2 tháng', 'Ăn ca miễn phí'],
+                work: [
+                    'Vận hành máy ép nhựa kỹ thuật cao và khuôn mẫu linh kiện máy ảnh, máy in Nhật Bản.',
+                    'Kiểm tra ngoại quan và đóng gói thành phẩm.'
+                ],
+                benefits: [
+                    'Thu nhập 9 - 13.5 triệu/tháng.',
+                    'Phụ cấp độc hại/phòng sạch và chuyên cần đầy đủ.',
+                    'Thưởng Tết trung bình 2 tháng lương, đóng BHXH 100%.'
+                ],
+                reqs: [
+                    'Nam/Nữ từ 18 - 40 tuổi, tốt nghiệp THCS trở lên.',
+                    'Không yêu cầu kinh nghiệm.'
+                ]
+            },
+            {
+                id: 'jy-hanam',
+                company: 'Công ty TNHH JY Hà Nam',
+                role: 'May mặc & phụ kiện xuất khẩu',
+                salaryText: '8.5 - 13 triệu',
+                salaryGroup: 'under13',
+                industry: 'May mặc/Nhựa',
+                shift: 'Hành chính',
+                shiftLabel: 'Hành chính / Tăng ca nhẹ',
+                age: 'Nam/Nữ (18 - 45 tuổi)',
+                highlights: ['Làm hành chính', 'Tăng ca nhẹ', 'Nghỉ Chủ Nhật', 'Thưởng sản lượng cao'],
+                work: [
+                    'May trang phục thời trang & phụ kiện xuất khẩu trên dây chuyền hiện đại.',
+                    'Làm giờ hành chính / tăng ca nhẹ, nghỉ Chủ Nhật hàng tuần.'
+                ],
+                benefits: [
+                    'Thu nhập 8.5 - 13 triệu/tháng.',
+                    'Thưởng sản lượng theo tay nghề, phụ cấp chuyên cần & xăng xe.',
+                    'Ăn trưa miễn phí, thưởng tháng 13 đầy đủ.'
+                ],
+                reqs: [
+                    'Nam/Nữ từ 18 - 45 tuổi. Nhận cả thợ may và lao động phổ thông học việc.'
+                ]
+            },
+            {
+                id: 'thoi-vu-kcn',
+                company: 'Tuyển Thời Vụ & Bán Thời Gian KCN Châu Sơn',
+                role: 'Nhận lương tuần / tháng - Đi làm ngay',
+                salaryText: '8.5 - 12 triệu',
+                salaryGroup: 'under13',
+                industry: 'Thời vụ/Kho vận',
+                shift: 'Hành chính',
+                shiftLabel: 'Linh hoạt / Theo ca',
+                age: 'Nam/Nữ (18 - 48 tuổi)',
+                highlights: ['Nhận lương tuần/tháng', 'Không cần hồ sơ gốc', 'Hỗ trợ ứng lương', 'Đi làm ngay'],
+                work: [
+                    'Đóng gói linh kiện điện tử, dán tem, phân loại hàng hóa nhẹ nhàng tại các nhà máy KCN Châu Sơn.',
+                    'Phù hợp người cần việc gấp, sinh viên hoặc người chờ việc.'
+                ],
+                benefits: [
+                    'Thu nhập 8.5 - 12 triệu/tháng (nhận lương theo tuần hoặc theo tháng linh hoạt).',
+                    'Đi làm ngay không cần hồ sơ gốc (chỉ cần CCCD), hỗ trợ ứng lương hàng tuần.'
+                ],
+                reqs: [
+                    'Nam/Nữ từ 18 - 48 tuổi, có CCCD gốc là đi làm ngay.'
+                ]
+            },
+            {
+                id: 'ky-thuat-kho-van',
+                company: 'Khối Kỹ Thuật Viên, Tổ Trưởng, KCS & Lái Xe Nâng/Kho Vận',
+                role: 'Phỏng vấn trực tiếp với quản lý nhà máy',
+                salaryText: '11 - 18 triệu',
+                salaryGroup: 'high14',
+                industry: 'Thời vụ/Kho vận',
+                shift: 'Hành chính',
+                shiftLabel: 'Hành chính / Theo ca',
+                age: 'Nam/Nữ (20 - 45 tuổi)',
+                highlights: ['Thu nhập 11 - 18 triệu', 'Phỏng vấn trực tiếp QL', 'Cơ hội thăng tiến', 'Đãi ngộ cấp quản lý'],
+                work: [
+                    'Bảo trì thiết bị, vận hành máy CNC/khuôn mẫu, quản lý chuyền sản xuất (Tổ trưởng), kiểm soát chất lượng (KCS), lái xe nâng & xuất nhập kho.',
+                    'Phỏng vấn trực tiếp với quản lý bộ phận của nhà máy.'
+                ],
+                benefits: [
+                    'Thu nhập hấp dẫn 11 - 18 triệu/tháng tùy vị trí và kinh nghiệm.',
+                    'Phụ cấp trách nhiệm, phụ cấp bằng cấp, thưởng KPI quý/năm.'
+                ],
+                reqs: [
+                    'Có kinh nghiệm tương đương hoặc có bằng Trung cấp/Cao đẳng/Đại học hoặc chứng chỉ lái xe nâng.'
+                ]
+            }
+        ];
+
+        // 1. Typewriter Text Phrases
+        const TYPEWRITER_PHRASES = [
+            'Thu nhập ổn định 9 - 16 Triệu/tháng',
+            'Đi làm ngay - Không qua trung gian',
+            'Hỗ trợ nhà trọ & Xe đưa đón miễn phí',
+            'Phỏng vấn hàng ngày - Đỗ nhận việc luôn'
+        ];
+
+        // 2. Live Applicant Ticker Feed
+        const LIVE_APPLICANTS = [
+            '🎉 Bạn Nguyễn Văn Hùng (24 tuổi) vừa đăng ký vào Honda Lock Việt Nam • 2 phút trước',
+            '🔥 Chị Trần Thị Mai (29 tuổi) vừa đăng ký vào Sumi Việt Nam • 4 phút trước',
+            '⚡ Anh Phạm Minh Tuấn (26 tuổi) vừa đăng ký vào Seoul Semiconductor Vina • 6 phút trước',
+            '🎉 Bạn Lê Thu Thảo (22 tuổi) vừa đăng ký vào KMW Việt Nam • 9 phút trước',
+            '🔥 Anh Vũ Văn Đức (31 tuổi) vừa đăng ký vào Number One Hà Nam • 12 phút trước',
+            '⚡ Chị Đặng Thị Lan (35 tuổi) vừa đăng ký vào Dream Plastic • 15 phút trước'
+        ];
+
+        let selectedModalJob = null;
+        let lastSubmittedCandidate = null;
+
+        // Initialize Typewriter Animation
+        function startTypewriter() {
+            const el = document.getElementById('typewriter-text');
+            if (!el) return;
+            let phraseIdx = 0;
+            let charIdx = TYPEWRITER_PHRASES[0].length;
+            let isDeleting = true;
+
+            setTimeout(function tick() {
+                const targetEl = document.getElementById('typewriter-text');
+                if (!targetEl) return;
+                const currentPhrase = TYPEWRITER_PHRASES[phraseIdx];
+                if (isDeleting) {
+                    charIdx--;
+                    targetEl.textContent = currentPhrase.substring(0, charIdx);
+                    if (charIdx === 0) {
+                        isDeleting = false;
+                        phraseIdx = (phraseIdx + 1) % TYPEWRITER_PHRASES.length;
+                        setTimeout(tick, 350);
+                        return;
+                    }
+                    setTimeout(tick, 32);
+                } else {
+                    charIdx++;
+                    targetEl.textContent = currentPhrase.substring(0, charIdx);
+                    if (charIdx === currentPhrase.length) {
+                        isDeleting = true;
+                        setTimeout(tick, 2200);
+                        return;
+                    }
+                    setTimeout(tick, 55);
+                }
+            }, 2200);
+        }
+
+        // Initialize Live Candidate Ticker Rotation
+        function startLiveApplicantTicker() {
+            const el = document.getElementById('live-applicant-ticker');
+            if (!el) return;
+            let idx = 0;
+            setInterval(() => {
+                const targetEl = document.getElementById('live-applicant-ticker');
+                if (!targetEl) return;
+                idx = (idx + 1) % LIVE_APPLICANTS.length;
+                targetEl.style.opacity = '0';
+                targetEl.style.transform = 'translateY(6px)';
+                setTimeout(() => {
+                    const innerEl = document.getElementById('live-applicant-ticker');
+                    if (!innerEl) return;
+                    innerEl.textContent = LIVE_APPLICANTS[idx];
+                    innerEl.style.opacity = '1';
+                    innerEl.style.transform = 'translateY(0)';
+                }, 280);
+            }, 3800);
+        }
+
+        // Initialize Animated Counters
+        function startCounters() {
+            const counters = document.querySelectorAll('.counter-num');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'), 10);
+                const duration = 1600;
+                const stepTime = 25;
+                const steps = duration / stepTime;
+                const increment = target / steps;
+                let current = 0;
+
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counter.textContent = target.toLocaleString('vi-VN');
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current).toLocaleString('vi-VN');
+                    }
+                }, stepTime);
+            });
+        }
+
+        // Populate Form Company Dropdown
+        function populateCompanySelect() {
+            const selectEl = document.getElementById('inp-company');
+            CHAU_SON_JOBS.forEach(job => {
+                const opt = document.createElement('option');
+                const label = `${job.company} — ${job.role} (${job.salaryText})`;
+                opt.value = label;
+                opt.textContent = label;
+                selectEl.appendChild(opt);
+            });
+        }
+
+        // Render Filtered Job Cards
+        function renderJobCards() {
+            const q = document.getElementById('search-job-input').value.trim().toLowerCase();
+            const ind = document.getElementById('filter-industry').value;
+            const sal = document.getElementById('filter-salary').value;
+            const shf = document.getElementById('filter-shift').value;
+
+            const filtered = CHAU_SON_JOBS.filter(j => {
+                const matchText = !q ||
+                    j.company.toLowerCase().includes(q) ||
+                    j.role.toLowerCase().includes(q) ||
+                    j.industry.toLowerCase().includes(q);
+                const matchInd = ind === 'all' || j.industry === ind;
+                const matchSal = sal === 'all' || j.salaryGroup === sal;
+                const matchShf = shf === 'all' || j.shift === shf;
+                return matchText && matchInd && matchSal && matchShf;
+            });
+
+            document.getElementById('job-count-label').textContent = filtered.length;
+            const container = document.getElementById('jobs-grid-container');
+            const emptyBox = document.getElementById('empty-jobs-state');
+
+            if (filtered.length === 0) {
+                container.classList.add('hidden');
+                emptyBox.classList.remove('hidden');
+                return;
+            }
+
+            emptyBox.classList.add('hidden');
+            container.classList.remove('hidden');
+
+            container.innerHTML = filtered.map((job, index) => `
+                <article class="tilt-card bg-white rounded-3xl border-2 border-slate-200/80 p-5 sm:p-6 flex flex-col justify-between shadow-sm">
+                    <div>
+                        <!-- Top Badges -->
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-deep-900 text-amber-300 text-[11px] font-extrabold">
+                                #${index + 1} • ${job.industry}
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-50 text-red-600 border border-red-200 text-[11px] font-black animate-pulse">
+                                <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span> TUYỂN GẤP
+                            </span>
+                        </div>
+
+                        <!-- Company Name & Role -->
+                        <h3 class="text-base sm:text-lg font-black text-deep-900 leading-snug">
+                            ${job.company}
+                        </h3>
+                        <p class="text-xs sm:text-sm font-bold text-slate-600 mt-1 mb-4">
+                            <i class="fa-solid fa-briefcase text-orange-500 mr-1"></i> ${job.role}
+                        </p>
+
+                        <!-- Salary Highlight Box -->
+                        <div class="bg-gradient-to-r from-orange-500/10 via-amber-500/10 to-red-500/10 border border-orange-300/70 rounded-2xl px-4 py-2.5 mb-4 flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-slate-600">Thu nhập:</span>
+                            <span class="text-base sm:text-lg font-black text-orange-600">${job.salaryText}</span>
+                        </div>
+
+                        <!-- Shift & Age -->
+                        <div class="space-y-1.5 text-xs text-slate-600 mb-4">
+                            <div><i class="fa-regular fa-clock text-sky-600 w-4"></i> Ca làm: <strong class="text-deep-900">${job.shiftLabel}</strong></div>
+                            <div><i class="fa-solid fa-users text-emerald-600 w-4"></i> Độ tuổi: <strong class="text-deep-900">${job.age}</strong></div>
+                        </div>
+
+                        <!-- Highlights Tags -->
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            ${job.highlights.map(h => `
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold">
+                                    ✓ ${h}
+                                </span>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Card Action Buttons -->
+                    <div class="pt-3.5 border-t border-slate-100 flex items-center gap-2.5">
+                        <button type="button" onclick="applyForJob('${job.id}')" class="btn-shimmer flex-1 py-3 px-3.5 rounded-xl bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 text-white font-black text-xs sm:text-sm shadow flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span>Ứng tuyển ngay</span>
+                        </button>
+                        <button type="button" onclick="openJobDetail('${job.id}')" class="py-3 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-deep-900 font-extrabold text-xs sm:text-sm transition-colors">
+                            Chi tiết
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+
+            attach3DTiltEffect();
+        }
+
+        // Subtle 3D Tilt on Mouse Move over Cards
+        function attach3DTiltEffect() {
+            const cards = document.querySelectorAll('.tilt-card');
+            cards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -4;
+                    const rotateY = ((x - centerX) / centerX) * 4;
+                    card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+                });
+            });
+        }
+
+        // Auto-select Job in Form & Scroll
+        window.applyForJob = function(jobId) {
+            const job = CHAU_SON_JOBS.find(j => j.id === jobId);
+            if (!job) return;
+            const selectEl = document.getElementById('inp-company');
+            selectEl.value = `${job.company} — ${job.role} (${job.salaryText})`;
+            closeDetailModal();
+
+            document.getElementById('form-dang-ky').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                document.getElementById('inp-fullname').focus();
+            }, 600);
+        };
+
+        // Open Job Benefits Modal
+        window.openJobDetail = function(jobId) {
+            const job = CHAU_SON_JOBS.find(j => j.id === jobId);
+            if (!job) return;
+            selectedModalJob = job;
+
+            document.getElementById('modal-industry-badge').textContent = job.industry;
+            document.getElementById('modal-company-title').textContent = job.company;
+            document.getElementById('modal-role-subtitle').textContent = job.role;
+            document.getElementById('modal-salary-val').textContent = job.salaryText;
+            document.getElementById('modal-shift-val').textContent = job.shiftLabel;
+            document.getElementById('modal-age-val').textContent = job.age;
+
+            document.getElementById('modal-work-list').innerHTML = job.work.map(w => `<li>${w}</li>`).join('');
+            document.getElementById('modal-benefit-list').innerHTML = job.benefits.map(b => `<li>${b}</li>`).join('');
+            document.getElementById('modal-req-list').innerHTML = job.reqs.map(r => `<li>${r}</li>`).join('');
+
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        };
+
+        function closeDetailModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Confetti Celebration Burst
+        function launchConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ['#FACC15', '#F97316', '#EF4444', '#10B981', '#38BDF8', '#EC4899'];
+            const pieces = Array.from({ length: 110 }, () => ({
+                x: Math.random() * canvas.width,
+                y: -20 - Math.random() * 120,
+                w: 8 + Math.random() * 8,
+                h: 6 + Math.random() * 6,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                vx: (Math.random() - 0.5) * 5,
+                vy: 3 + Math.random() * 5,
+                rot: Math.random() * 360,
+                vRot: (Math.random() - 0.5) * 10
+            }));
+
+            let frame = 0;
+            function animateConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pieces.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.rot += p.vRot;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rot * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                });
+                frame++;
+                if (frame < 130) {
+                    requestAnimationFrame(animateConfetti);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            animateConfetti();
+        }
+
+        // Form Submission Handler
+        function handleFormSubmit(e) {
+            e.preventDefault();
+
+            const fullname = document.getElementById('inp-fullname').value.trim();
+            const phone = document.getElementById('inp-phone').value.trim().replace(/\s+/g, '');
+            const birthyear = document.getElementById('inp-birthyear').value.trim();
+            const gender = document.querySelector('input[name="inp-gender"]:checked').value;
+            const hometown = document.getElementById('inp-hometown').value.trim();
+            const starttime = document.getElementById('inp-starttime').value;
+            const company = document.getElementById('inp-company').value;
+            const note = document.getElementById('inp-note').value.trim();
+
+            let isValid = true;
+            if (fullname.length < 2) {
+                document.getElementById('msg-err-name').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('msg-err-name').classList.add('hidden');
+            }
+
+            if (!/^(0|\+84)[0-9]{9}$/.test(phone)) {
+                document.getElementById('msg-err-phone').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('msg-err-phone').classList.add('hidden');
+            }
+
+            const yVal = parseInt(birthyear, 10);
+            if (!yVal || yVal < 1975 || yVal > 2008) {
+                document.getElementById('msg-err-year').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('msg-err-year').classList.add('hidden');
+            }
+
+            if (hometown.length < 2) {
+                document.getElementById('msg-err-hometown').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('msg-err-hometown').classList.add('hidden');
+            }
+
+            if (!isValid) return;
+
+            const code = 'CS-' + Math.floor(10000 + Math.random() * 90000);
+            const record = {
+                code,
+                fullname,
+                phone,
+                birthyear,
+                gender,
+                hometown,
+                starttime,
+                company,
+                note: note || 'Không có',
+                submittedAt: new Date().toLocaleString('vi-VN')
+            };
+
+            lastSubmittedCandidate = record;
+            saveCandidateHistory(record);
+            launchConfetti();
+
+            document.getElementById('receipt-code-badge').textContent = `MÃ HỒ SƠ: ${code}`;
+            document.getElementById('receipt-summary-card').innerHTML = `
+                <div class="flex justify-between"><span class="text-slate-500">Họ và tên:</span> <strong class="text-deep-900">${fullname} (${birthyear} - ${gender})</strong></div>
+                <div class="flex justify-between"><span class="text-slate-500">Số điện thoại:</span> <strong class="text-orange-600">${phone}</strong></div>
+                <div class="flex justify-between"><span class="text-slate-500">Quê quán:</span> <strong class="text-deep-900 text-right max-w-[65%]">${hometown}</strong></div>
+                <div class="pt-1.5 border-t border-slate-200">
+                    <span class="block text-slate-500 text-xs">Đăng ký vào:</span>
+                    <strong class="text-emerald-700">${company}</strong>
+                </div>
+                <div class="flex justify-between text-xs pt-1"><span class="text-slate-500">Thời gian đi làm:</span> <strong class="text-deep-900">${starttime}</strong></div>
+                <div class="flex justify-between text-xs"><span class="text-slate-500">Ghi chú:</span> <strong class="text-slate-700 text-right max-w-[65%]">${record.note}</strong></div>
+            `;
+
+            document.getElementById('zalo-copied-alert').classList.add('hidden');
+            const sModal = document.getElementById('success-apply-modal');
+            sModal.classList.remove('hidden');
+            sModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+
+            document.getElementById('worker-apply-form').reset();
+            document.getElementById('inp-company').value = company;
+        }
+
+        // 1-Tap Copy & Open Zalo Chị Nguyễn Dung (0828223786)
+        function handleZaloQuickSend() {
+            if (!lastSubmittedCandidate) return;
+            const c = lastSubmittedCandidate;
+            const text = `Chào chị Nguyễn Dung, em vừa đăng ký đi làm tại KCN Châu Sơn (${c.code}):\n- Họ tên: ${c.fullname} (${c.birthyear} - ${c.gender})\n- SĐT: ${c.phone}\n- Quê quán: ${c.hometown}\n- Công ty đăng ký: ${c.company}\n- Thời gian đi làm: ${c.starttime}\n- Ghi chú: ${c.note}`;
+
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                document.getElementById('zalo-copied-alert').classList.remove('hidden');
+            } catch (err) {
+                console.error(err);
+            }
+            document.body.removeChild(ta);
+
+            setTimeout(() => {
+                window.open('https://zalo.me/0828223786', '_blank', 'noopener,noreferrer');
+            }, 650);
+        }
+
+        // Save & Render History
+        function saveCandidateHistory(rec) {
+            try {
+                const arr = JSON.parse(localStorage.getItem('chau_son_animated_apps') || '[]');
+                arr.unshift(rec);
+                localStorage.setItem('chau_son_animated_apps', JSON.stringify(arr.slice(0, 5)));
+                renderCandidateHistory();
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function renderCandidateHistory() {
+            try {
+                const arr = JSON.parse(localStorage.getItem('chau_son_animated_apps') || '[]');
+                const box = document.getElementById('submitted-history-box');
+                const list = document.getElementById('submitted-history-list');
+
+                if (arr.length === 0) {
+                    box.classList.add('hidden');
+                    return;
+                }
+
+                box.classList.remove('hidden');
+                list.innerHTML = arr.map(item => `
+                    <div class="bg-white p-3.5 rounded-2xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                        <div>
+                            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-black mr-1.5">${item.code}</span>
+                            <strong class="text-deep-900">${item.fullname} (${item.phone})</strong>
+                            <div class="text-emerald-700 font-bold mt-1">${item.company}</div>
+                        </div>
+                        <div class="text-slate-400 shrink-0">${item.submittedAt}</div>
+                    </div>
+                `).join('');
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        // FAQ Accordion Toggle
+        function setupFaqAccordion() {
+            document.querySelectorAll('.faq-trigger').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const content = btn.nextElementSibling;
+                    const icon = btn.querySelector('i');
+                    const isHidden = content.classList.contains('hidden');
+                    content.classList.toggle('hidden');
+                    icon.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+                });
+            });
+        }
+
+        // Handle Recruiter Poster Fallback & Local File Upload
+        window.handlePosterFallback = function(imgEl) {
+            if (imgEl.dataset.triedAlt !== '1') {
+                imgEl.dataset.triedAlt = '1';
+                imgEl.src = '3333.jpg';
+                return;
+            }
+            imgEl.classList.add('hidden');
+            const fallbackEl = document.getElementById('rich-poster-fallback');
+            if (fallbackEl) fallbackEl.classList.remove('hidden');
+        };
+
+        function setupPosterUploader() {
+            const input = document.getElementById('upload-poster-input');
+            const imgEl = document.getElementById('recruiter-poster-img');
+            const fallbackEl = document.getElementById('rich-poster-fallback');
+
+            // Load previously saved custom poster if user uploaded one
+            try {
+                const savedPoster = localStorage.getItem('dung_tuyen_dung_poster');
+                if (savedPoster && imgEl) {
+                    imgEl.src = savedPoster;
+                    imgEl.classList.remove('hidden');
+                    if (fallbackEl) fallbackEl.classList.add('hidden');
+                }
+            } catch (e) {
+                console.error(e);
+            }
+
+            if (!input) return;
+            input.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    const dataUrl = evt.target.result;
+                    imgEl.src = dataUrl;
+                    imgEl.classList.remove('hidden');
+                    if (fallbackEl) fallbackEl.classList.add('hidden');
+                    try {
+                        localStorage.setItem('dung_tuyen_dung_poster', dataUrl);
+                    } catch (err) {
+                        console.warn('Ảnh dung lượng lớn nên chỉ hiển thị tạm thời:', err);
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Init Everything
+        window.addEventListener('DOMContentLoaded', () => {
+            setupPosterUploader();
+            startTypewriter();
+            startLiveApplicantTicker();
+            startCounters();
+            populateCompanySelect();
+            renderJobCards();
+            renderCandidateHistory();
+            setupFaqAccordion();
+
+            // Filter Listeners
+            document.getElementById('search-job-input').addEventListener('input', renderJobCards);
+            document.getElementById('filter-industry').addEventListener('change', renderJobCards);
+            document.getElementById('filter-salary').addEventListener('change', renderJobCards);
+            document.getElementById('filter-shift').addEventListener('change', renderJobCards);
+
+            const resetAll = () => {
+                document.getElementById('search-job-input').value = '';
+                document.getElementById('filter-industry').value = 'all';
+                document.getElementById('filter-salary').value = 'all';
+                document.getElementById('filter-shift').value = 'all';
+                renderJobCards();
+            };
+            document.getElementById('reset-filter-btn').addEventListener('click', resetAll);
+            document.getElementById('empty-reset-btn').addEventListener('click', resetAll);
+
+            // Modal Events
+            document.getElementById('close-detail-modal').addEventListener('click', closeDetailModal);
+            document.getElementById('detail-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'detail-modal') closeDetailModal();
+            });
+            document.getElementById('modal-apply-btn').addEventListener('click', () => {
+                if (selectedModalJob) applyForJob(selectedModalJob.id);
+            });
+
+            // Form & Success Modal Events
+            document.getElementById('worker-apply-form').addEventListener('submit', handleFormSubmit);
+            document.getElementById('btn-one-tap-zalo').addEventListener('click', handleZaloQuickSend);
+            document.getElementById('btn-close-success-modal').addEventListener('click', () => {
+                const sm = document.getElementById('success-apply-modal');
+                sm.classList.add('hidden');
+                sm.classList.remove('flex');
+                document.body.style.overflow = '';
+            });
+            document.getElementById('clear-history-btn').addEventListener('click', () => {
+                localStorage.removeItem('chau_son_animated_apps');
+                renderCandidateHistory();
+            });
+        });
+    </script>
 </body>
 </html>
