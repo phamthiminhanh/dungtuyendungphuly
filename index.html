@@ -242,11 +242,6 @@
 
             <!-- CTA Buttons -->
             <div class="flex items-center gap-2 sm:gap-2.5">
-                <button type="button" id="nav-admin-btn" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-amber-300 font-extrabold text-xs sm:text-sm transition-all">
-                    <i class="fa-solid fa-user-shield"></i>
-                    <span class="hidden md:inline">Quản Lý Hồ Sơ</span>
-                    <span class="md:hidden">Quản Lý</span>
-                </button>
                 <a href="https://zalo.me/0828223786" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-300 font-extrabold text-xs sm:text-sm transition-all">
                     <span class="px-1.5 py-0.5 rounded bg-sky-500 text-white text-[10px] font-black">Zalo</span>
                     <span>0828.223.786</span>
@@ -781,9 +776,9 @@
                 <a href="https://zalo.me/0828223786" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-black text-sm flex items-center gap-2">
                     <span class="px-1.5 py-0.5 rounded bg-white text-sky-600 text-[10px] font-black">Zalo</span> Chat Ngay
                 </a>
-                <button type="button" id="footer-admin-btn" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-amber-300 font-extrabold text-sm flex items-center gap-2 transition-colors">
-                    <i class="fa-solid fa-user-shield"></i> Quản Lý Hồ Sơ
-                </button>
+                <a href="?server=1#may-chu" id="footer-server-link" class="px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-slate-400 hover:text-amber-300 font-bold text-xs flex items-center gap-1.5 transition-colors" title="Mở Trạm Máy Chủ Tuyển Dụng">
+                    <i class="fa-solid fa-server"></i> Trạm Máy Chủ
+                </a>
             </div>
         </div>
     </footer>
@@ -899,52 +894,51 @@
 
     <!-- MODAL 2: Registration Success & 1-Tap Zalo Send -->
     <div id="success-apply-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-deep-950/85 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 text-center">
-            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3 text-3xl">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border-2 border-emerald-400/60 text-center">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-3 shadow-inner">
                 <i class="fa-solid fa-circle-check"></i>
             </div>
-            <span id="receipt-code-badge" class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-black mb-2"></span>
-            <h3 class="text-2xl font-black text-deep-900">Đăng Ký Thành Công!</h3>
-            <p class="text-slate-600 text-sm mt-1">
-                Hồ sơ của bạn đã được lưu. Bấm nút màu xanh bên dưới để <strong>tự động copy thông tin</strong> và gửi qua Zalo chị <strong>Nguyễn Dung (0828.223.786)</strong> nhận lịch đi làm ngay!
+            <span id="receipt-code-badge" class="inline-block px-3 py-1 rounded-full bg-deep-900 text-amber-300 text-xs font-black tracking-wider">MÃ HỒ SƠ: CS-0000</span>
+            <h3 class="text-xl sm:text-2xl font-black text-deep-900 mt-2">Đăng Ký Đi Làm Thành Công!</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                Hồ sơ của bạn đã được lưu trực tiếp lên hệ thống của <strong>Chị Nguyễn Dung (0828.223.786)</strong>.
             </p>
 
-            <div id="receipt-summary-card" class="mt-4 bg-slate-50 border border-slate-200 rounded-2xl p-4 text-left text-xs sm:text-sm space-y-1.5"></div>
+            <div id="receipt-summary-card" class="mt-4 bg-slate-50 border border-slate-200 rounded-2xl p-4 text-left text-xs sm:text-sm space-y-1.5">
+                <!-- Populated dynamically on form submit -->
+            </div>
 
-            <div id="zalo-copied-alert" class="hidden mt-3 py-2 px-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
-                <i class="fa-solid fa-check-double mr-1"></i> Đã sao chép hồ sơ! Đang chuyển sang Zalo chị Nguyễn Dung...
+            <div id="zalo-copied-alert" class="hidden mt-3 px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-extrabold">
+                ✓ Đã sao chép nội dung hồ sơ! Đang mở Zalo chị Nguyễn Dung...
             </div>
 
             <div class="mt-5 space-y-2.5">
-                <button type="button" id="btn-one-tap-zalo" class="btn-shimmer w-full py-3.5 px-5 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-black text-sm sm:text-base shadow-lg shadow-sky-500/30 flex items-center justify-center gap-2">
-                    <span class="px-2 py-0.5 rounded bg-white text-sky-600 text-xs font-black">Zalo</span>
-                    <span>Gửi nhanh qua Zalo Chị Dung (0828.223.786)</span>
+                <button type="button" id="btn-one-tap-zalo" class="btn-shimmer w-full py-3.5 px-5 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-black text-sm shadow-lg shadow-sky-500/30 flex items-center justify-center gap-2">
+                    <span class="px-1.5 py-0.5 rounded bg-white text-sky-600 text-[10px] font-black">Zalo</span>
+                    <span>Gửi Tin Nhắn Xác Nhận Qua Zalo Chị Dung</span>
                 </button>
-                <a href="tel:0828223786" class="w-full py-3 px-5 rounded-2xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-phone-volume"></i>
-                    <span>Gọi trực tiếp: 0828.223.786</span>
-                </a>
-                <button type="button" id="btn-close-success-modal" class="w-full py-2 text-xs font-bold text-slate-500 hover:text-slate-800">
-                    Đóng cửa sổ
+                <button type="button" id="btn-close-success-modal" class="w-full py-3 px-5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-deep-900 font-extrabold text-xs sm:text-sm transition-colors">
+                    Đóng thông báo
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- MODAL 3: Admin Login Modal (Dành cho Chị Nguyễn Dung) -->
-    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-deep-950/85 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200">
+    <!-- MODAL 3: Dedicated Server Portal Login (Trạm Máy Chủ Tuyển Dụng) -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-deep-950/95 backdrop-blur-md">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border-2 border-amber-400/50">
             <div class="flex items-center justify-between mb-4">
                 <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-2xl bg-deep-900 text-amber-400 flex items-center justify-center text-lg shadow">
-                        <i class="fa-solid fa-user-shield"></i>
+                    <div class="w-12 h-12 rounded-2xl bg-deep-950 text-amber-400 flex items-center justify-center text-xl shadow-lg">
+                        <i class="fa-solid fa-server"></i>
                     </div>
                     <div>
-                        <h3 class="text-lg font-black text-deep-900">Quản Lý Hồ Sơ Ứng Viên</h3>
-                        <p class="text-xs font-semibold text-slate-500">Dành riêng cho Chị Nguyễn Dung</p>
+                        <span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-black uppercase tracking-wider">Cổng Máy Chủ Đám Mây</span>
+                        <h3 class="text-lg font-black text-deep-900 mt-0.5">Trạm Máy Chủ Tuyển Dụng</h3>
+                        <p class="text-xs font-semibold text-slate-500">KCN Châu Sơn • Chị Nguyễn Dung</p>
                     </div>
                 </div>
-                <button type="button" id="close-admin-login-btn" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                <button type="button" id="close-admin-login-btn" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center" title="Quay lại Trang Đăng Ký Công Nhân">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -952,7 +946,7 @@
             <form id="admin-login-form" class="space-y-4">
                 <div>
                     <label for="admin-password-input" class="block text-xs font-extrabold text-deep-900 uppercase mb-1.5">
-                        Nhập mật khẩu quản lý
+                        Mật khẩu xác thực máy chủ
                     </label>
                     <input type="password" id="admin-password-input" required placeholder="Nhập mật khẩu..." class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-orange-500 outline-none text-base font-bold">
                     <p id="admin-login-error" class="hidden text-xs font-bold text-red-600 mt-1.5">
@@ -960,34 +954,46 @@
                     </p>
                 </div>
 
-                <button type="submit" class="btn-shimmer w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-deep-900 to-slate-800 hover:from-deep-950 hover:to-slate-900 text-amber-300 font-black text-sm shadow-lg flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-unlock-keyhole"></i>
-                    <span>MỞ BẢNG QUẢN LÝ HỒ SƠ</span>
+                <button type="submit" class="btn-shimmer w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-deep-950 via-deep-900 to-slate-800 hover:from-black hover:to-slate-900 text-amber-300 font-black text-sm shadow-lg flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-power-off"></i>
+                    <span>KÍCH HOẠT TRẠM MÁY CHỦ</span>
+                </button>
+
+                <button type="button" id="btn-switch-to-worker-from-login" class="w-full py-2 text-xs font-bold text-slate-500 hover:text-deep-900 flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Chuyển về giao diện Trang Đăng Ký Công Nhân</span>
                 </button>
             </form>
         </div>
     </div>
 
-    <!-- MODAL 4: Fullscreen Admin Dashboard (Cập nhật dữ liệu thời gian thực từ đám mây) -->
+    <!-- MODAL 4: Fullscreen Dedicated Recruitment Server Station (Trạm Máy Chủ Tuyển Dụng KCN Châu Sơn) -->
     <div id="admin-dashboard-modal" class="fixed inset-0 z-50 hidden flex-col bg-slate-100 overflow-hidden">
-        <!-- Top Admin Header -->
+        <!-- Top Server Station Header -->
         <div class="bg-deep-950 text-white px-4 sm:px-8 py-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 shrink-0 shadow-lg">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-deep-950 flex items-center justify-center font-black text-lg">
-                    <i class="fa-solid fa-database"></i>
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-red-500 text-deep-950 flex items-center justify-center font-black text-xl shadow-lg shadow-orange-500/30">
+                    <i class="fa-solid fa-server"></i>
                 </div>
                 <div>
-                    <div class="flex items-center gap-2">
-                        <h2 class="text-base sm:text-xl font-black">QUẢN LÝ ỨNG VIÊN KCN CHÂU SƠN</h2>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h2 class="text-base sm:text-xl font-black tracking-tight">TRẠM MÁY CHỦ TUYỂN DỤNG KCN CHÂU SƠN</h2>
                         <span id="admin-realtime-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> TRỰC TIẾP
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> ĐÁM MÂY TRỰC TUYẾN
+                        </span>
+                        <span id="server-wakelock-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-300 text-[10px] font-extrabold">
+                            <i class="fa-solid fa-display"></i> <span id="wakelock-status-text">Giữ sáng màn hình: Sẵn sàng</span>
                         </span>
                     </div>
-                    <p class="text-xs text-slate-400">Chị Nguyễn Dung • Tự động đồng bộ hồ sơ từ mọi điện thoại</p>
+                    <p class="text-xs text-slate-400 mt-0.5">Chị Nguyễn Dung (0828.223.786) • Nhận hồ sơ & đổ chuông 5s tự động từ mọi điện thoại</p>
                 </div>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="btn-toggle-wakelock" class="px-3.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-300 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 transition-colors">
+                    <i class="fa-solid fa-sun"></i>
+                    <span id="wakelock-btn-label">Chống tắt màn hình: BẬT</span>
+                </button>
                 <button type="button" id="btn-toggle-sound" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-deep-950 font-black text-xs sm:text-sm flex items-center gap-1.5 shadow transition-colors">
                     <i id="sound-toggle-icon" class="fa-solid fa-bell"></i>
                     <span id="sound-toggle-label">Chuông báo: BẬT</span>
@@ -1005,9 +1011,29 @@
                     <span class="hidden sm:inline">Đổi mật khẩu</span>
                 </button>
                 <button type="button" id="btn-close-admin-dashboard" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs sm:text-sm flex items-center gap-1.5">
-                    <i class="fa-solid fa-xmark"></i>
-                    <span>Thoát</span>
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Trang Công Nhân</span>
                 </button>
+            </div>
+        </div>
+
+        <!-- Dual Link Share Bar (Sao chép riêng Link Trang Công Nhân & Link Trạm Máy Chủ) -->
+        <div class="bg-slate-900 text-slate-200 px-4 sm:px-8 py-2.5 border-b border-white/10 shrink-0">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 font-black">2 CHẾ ĐỘ ĐỘC LẬP</span>
+                    <span class="text-slate-300">Gửi <strong>Link Công Nhân</strong> lên Zalo/Facebook • Mở <strong>Link Máy Chủ</strong> trên máy tính/điện thoại trực tuyến của chị Dung</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="btn-copy-worker-link" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold flex items-center gap-1.5 transition-colors">
+                        <i class="fa-solid fa-copy"></i>
+                        <span id="copy-worker-link-label">Sao chép Link Trang Công Nhân</span>
+                    </button>
+                    <button type="button" id="btn-copy-server-link" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-deep-950 font-black flex items-center gap-1.5 transition-colors">
+                        <i class="fa-solid fa-link"></i>
+                        <span id="copy-server-link-label">Sao chép Link Trang Máy Chủ</span>
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -1169,6 +1195,135 @@
         let pendingDeleteDocId = null;
         let isInitialApplicantsLoaded = false;
         const knownApplicantIds = new Set();
+
+        // ================= DEDICATED SERVER MODE & SCREEN WAKE LOCK =================
+        let wakeLockSentinel = null;
+        let wakeLockDesired = true;
+
+        function isServerModeURL() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const hash = (window.location.hash || '').toLowerCase();
+                return params.get('server') === '1' || params.get('mode') === 'server' || hash === '#may-chu' || hash === '#server';
+            } catch (_) {
+                return false;
+            }
+        }
+
+        function setServerModeURL(enableServer) {
+            try {
+                const url = new URL(window.location.href);
+                if (enableServer) {
+                    url.searchParams.set('server', '1');
+                    url.hash = 'may-chu';
+                } else {
+                    url.searchParams.delete('server');
+                    url.searchParams.delete('mode');
+                    if (url.hash === '#may-chu' || url.hash === '#server') {
+                        url.hash = '';
+                    }
+                }
+                window.history.replaceState({}, '', url.toString());
+            } catch (_) {}
+        }
+
+        function getCleanWorkerURL() {
+            try {
+                const url = new URL(window.location.href);
+                url.searchParams.delete('server');
+                url.searchParams.delete('mode');
+                url.hash = '';
+                return url.toString();
+            } catch (_) {
+                return window.location.origin + window.location.pathname;
+            }
+        }
+
+        function getDedicatedServerURL() {
+            try {
+                const url = new URL(window.location.href);
+                url.searchParams.set('server', '1');
+                url.hash = 'may-chu';
+                return url.toString();
+            } catch (_) {
+                return window.location.origin + window.location.pathname + '?server=1#may-chu';
+            }
+        }
+
+        function copyTextSafe(text, buttonLabelEl, defaultText) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                if (buttonLabelEl) {
+                    buttonLabelEl.textContent = '✓ Đã sao chép link!';
+                    setTimeout(() => {
+                        buttonLabelEl.textContent = defaultText;
+                    }, 2200);
+                }
+            } catch (err) {
+                console.error('Copy failed:', err);
+            }
+            document.body.removeChild(ta);
+        }
+
+        function updateWakeLockUI(isActive) {
+            const statusText = document.getElementById('wakelock-status-text');
+            const btnLabel = document.getElementById('wakelock-btn-label');
+            const btn = document.getElementById('btn-toggle-wakelock');
+            if (!statusText || !btnLabel || !btn) return;
+            if (wakeLockDesired) {
+                statusText.textContent = isActive ? 'Giữ sáng màn hình: ĐANG HOẠT ĐỘNG' : 'Giữ sáng màn hình: Đã bật';
+                btnLabel.textContent = 'Chống tắt màn hình: BẬT';
+                btn.className = 'px-3.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-300 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 transition-colors';
+            } else {
+                statusText.textContent = 'Giữ sáng màn hình: TẮT';
+                btnLabel.textContent = 'Chống tắt màn hình: TẮT';
+                btn.className = 'px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-400 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 transition-colors';
+            }
+        }
+
+        async function requestScreenWakeLock() {
+            if (!wakeLockDesired) {
+                updateWakeLockUI(false);
+                return;
+            }
+            try {
+                if ('wakeLock' in navigator && !wakeLockSentinel) {
+                    wakeLockSentinel = await navigator.wakeLock.request('screen');
+                    updateWakeLockUI(true);
+                    wakeLockSentinel.addEventListener('release', () => {
+                        wakeLockSentinel = null;
+                        updateWakeLockUI(false);
+                    });
+                } else {
+                    updateWakeLockUI(Boolean(wakeLockSentinel));
+                }
+            } catch (_) {
+                updateWakeLockUI(false);
+            }
+        }
+
+        async function releaseScreenWakeLock() {
+            try {
+                if (wakeLockSentinel) {
+                    await wakeLockSentinel.release();
+                    wakeLockSentinel = null;
+                }
+            } catch (_) {}
+            updateWakeLockUI(false);
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            const dash = document.getElementById('admin-dashboard-modal');
+            if (document.visibilityState === 'visible' && dash && !dash.classList.contains('hidden') && wakeLockDesired) {
+                requestScreenWakeLock();
+            }
+        });
 
         function loadBackupApplicants() {
             try {
@@ -2228,6 +2383,7 @@
 
         // ================= ADMIN DASHBOARD FUNCTIONS =================
         function openAdminLoginModal() {
+            setServerModeURL(true);
             const modal = document.getElementById('admin-login-modal');
             document.getElementById('admin-login-error').classList.add('hidden');
             document.getElementById('admin-password-input').value = '';
@@ -2237,19 +2393,25 @@
             setTimeout(() => document.getElementById('admin-password-input').focus(), 100);
         }
 
-        function closeAdminLoginModal() {
+        function closeAdminLoginModal(switchBackToWorker = false) {
             const modal = document.getElementById('admin-login-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
             document.body.style.overflow = '';
+            if (switchBackToWorker) {
+                setServerModeURL(false);
+            }
         }
 
         function openAdminDashboard() {
-            closeAdminLoginModal();
+            closeAdminLoginModal(false);
+            setServerModeURL(true);
             const dash = document.getElementById('admin-dashboard-modal');
             dash.classList.remove('hidden');
             dash.classList.add('flex');
             document.body.style.overflow = 'hidden';
+            ensureAudioContext();
+            requestScreenWakeLock();
             renderAdminDashboard();
         }
 
@@ -2258,6 +2420,8 @@
             dash.classList.add('hidden');
             dash.classList.remove('flex');
             document.body.style.overflow = '';
+            releaseScreenWakeLock();
+            setServerModeURL(false);
         }
 
         function getStatusBadgeClass(status) {
@@ -2464,6 +2628,14 @@
             });
         }
 
+        function bindEvent(id, eventName, handler) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener(eventName, handler);
+            }
+            return el;
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             initCloudBackend();
             startTypewriter();
@@ -2473,67 +2645,109 @@
             renderJobCards();
             setupFaqAccordion();
 
-            // Job Filter Listeners
-            document.getElementById('search-job-input').addEventListener('input', renderJobCards);
-            document.getElementById('filter-industry').addEventListener('change', renderJobCards);
-            document.getElementById('filter-salary').addEventListener('change', renderJobCards);
-            document.getElementById('filter-shift').addEventListener('change', renderJobCards);
+            // Job Filter Listeners (null-safe)
+            bindEvent('search-job-input', 'input', renderJobCards);
+            bindEvent('filter-industry', 'change', renderJobCards);
+            bindEvent('filter-salary', 'change', renderJobCards);
+            bindEvent('filter-shift', 'change', renderJobCards);
 
             const resetAll = () => {
-                document.getElementById('search-job-input').value = '';
-                document.getElementById('filter-industry').value = 'all';
-                document.getElementById('filter-salary').value = 'all';
-                document.getElementById('filter-shift').value = 'all';
+                const searchEl = document.getElementById('search-job-input');
+                const indEl = document.getElementById('filter-industry');
+                const salEl = document.getElementById('filter-salary');
+                const shfEl = document.getElementById('filter-shift');
+                if (searchEl) searchEl.value = '';
+                if (indEl) indEl.value = 'all';
+                if (salEl) salEl.value = 'all';
+                if (shfEl) shfEl.value = 'all';
                 renderJobCards();
             };
-            document.getElementById('reset-filter-btn').addEventListener('click', resetAll);
-            document.getElementById('empty-reset-btn').addEventListener('click', resetAll);
+            bindEvent('reset-filter-btn', 'click', resetAll);
+            bindEvent('empty-reset-btn', 'click', resetAll);
 
             // Job Detail Modal Events
-            document.getElementById('close-detail-modal').addEventListener('click', closeDetailModal);
-            document.getElementById('detail-modal').addEventListener('click', (e) => {
-                if (e.target.id === 'detail-modal') closeDetailModal();
+            bindEvent('close-detail-modal', 'click', closeDetailModal);
+            bindEvent('detail-modal', 'click', (e) => {
+                if (e.target && e.target.id === 'detail-modal') closeDetailModal();
             });
-            document.getElementById('modal-apply-btn').addEventListener('click', () => {
+            bindEvent('modal-apply-btn', 'click', () => {
                 if (selectedModalJob) applyForJob(selectedModalJob.id);
             });
 
             // Form & Success Modal Events
-            document.getElementById('worker-apply-form').addEventListener('submit', handleFormSubmit);
-            document.getElementById('btn-one-tap-zalo').addEventListener('click', handleZaloQuickSend);
-            document.getElementById('btn-close-success-modal').addEventListener('click', () => {
+            bindEvent('worker-apply-form', 'submit', handleFormSubmit);
+            bindEvent('btn-one-tap-zalo', 'click', handleZaloQuickSend);
+            bindEvent('btn-close-success-modal', 'click', () => {
                 const sm = document.getElementById('success-apply-modal');
-                sm.classList.add('hidden');
-                sm.classList.remove('flex');
+                if (sm) {
+                    sm.classList.add('hidden');
+                    sm.classList.remove('flex');
+                }
                 document.body.style.overflow = '';
             });
-
-            // Admin Login & Dashboard Listeners
-            document.getElementById('nav-admin-btn').addEventListener('click', openAdminLoginModal);
-            document.getElementById('footer-admin-btn').addEventListener('click', openAdminLoginModal);
-            document.getElementById('close-admin-login-btn').addEventListener('click', closeAdminLoginModal);
-            document.getElementById('admin-login-modal').addEventListener('click', (e) => {
-                if (e.target.id === 'admin-login-modal') closeAdminLoginModal();
-            });
-
-            document.getElementById('admin-login-form').addEventListener('submit', (e) => {
-                e.preventDefault();
-                const entered = document.getElementById('admin-password-input').value.trim();
-                if (entered === adminPassword) {
-                    openAdminDashboard();
-                } else {
-                    document.getElementById('admin-login-error').classList.remove('hidden');
+            bindEvent('success-apply-modal', 'click', (e) => {
+                if (e.target && e.target.id === 'success-apply-modal') {
+                    const sm = document.getElementById('success-apply-modal');
+                    if (sm) {
+                        sm.classList.add('hidden');
+                        sm.classList.remove('flex');
+                    }
+                    document.body.style.overflow = '';
                 }
             });
 
-            document.getElementById('btn-close-admin-dashboard').addEventListener('click', closeAdminDashboard);
-            document.getElementById('admin-search-input').addEventListener('input', renderAdminDashboard);
-            document.getElementById('admin-filter-company').addEventListener('change', renderAdminDashboard);
-            document.getElementById('admin-filter-status').addEventListener('change', renderAdminDashboard);
-            document.getElementById('btn-export-csv').addEventListener('click', exportApplicantsToCSV);
+            // Admin Login & Dashboard Listeners
+            bindEvent('footer-server-link', 'click', (e) => {
+                e.preventDefault();
+                openAdminLoginModal();
+            });
+            bindEvent('close-admin-login-btn', 'click', () => closeAdminLoginModal(true));
+            bindEvent('btn-switch-to-worker-from-login', 'click', () => closeAdminLoginModal(true));
+            bindEvent('admin-login-modal', 'click', (e) => {
+                if (e.target && e.target.id === 'admin-login-modal') closeAdminLoginModal(true);
+            });
+
+            bindEvent('admin-login-form', 'submit', (e) => {
+                e.preventDefault();
+                const passInput = document.getElementById('admin-password-input');
+                const errEl = document.getElementById('admin-login-error');
+                const entered = passInput ? passInput.value.trim() : '';
+                if (entered === adminPassword) {
+                    openAdminDashboard();
+                } else if (errEl) {
+                    errEl.classList.remove('hidden');
+                }
+            });
+
+            bindEvent('btn-close-admin-dashboard', 'click', closeAdminDashboard);
+            bindEvent('admin-search-input', 'input', renderAdminDashboard);
+            bindEvent('admin-filter-company', 'change', renderAdminDashboard);
+            bindEvent('admin-filter-status', 'change', renderAdminDashboard);
+            bindEvent('btn-export-csv', 'click', exportApplicantsToCSV);
+
+            // Wake Lock & Dual Link Copy Controls in Server Station
+            bindEvent('btn-toggle-wakelock', 'click', () => {
+                wakeLockDesired = !wakeLockDesired;
+                if (wakeLockDesired) {
+                    requestScreenWakeLock();
+                } else {
+                    releaseScreenWakeLock();
+                }
+            });
+            bindEvent('btn-copy-worker-link', 'click', () => {
+                copyTextSafe(getCleanWorkerURL(), document.getElementById('copy-worker-link-label'), 'Sao chép Link Trang Công Nhân');
+            });
+            bindEvent('btn-copy-server-link', 'click', () => {
+                copyTextSafe(getDedicatedServerURL(), document.getElementById('copy-server-link-label'), 'Sao chép Link Trang Máy Chủ');
+            });
+
+            // Auto-launch Dedicated Server Portal if accessed via ?server=1 or #may-chu
+            if (isServerModeURL()) {
+                openAdminLoginModal();
+            }
 
             // Sound Alert & Realtime Toast Controls
-            document.getElementById('btn-toggle-sound').addEventListener('click', () => {
+            bindEvent('btn-toggle-sound', 'click', () => {
                 soundAlertEnabled = !soundAlertEnabled;
                 updateSoundToggleUI();
                 if (soundAlertEnabled) {
@@ -2542,38 +2756,43 @@
                     stopRingingSound();
                 }
             });
-            document.getElementById('btn-test-sound').addEventListener('click', () => {
+            bindEvent('btn-test-sound', 'click', () => {
                 playTingSound(true);
             });
-            document.getElementById('toast-stop-ring-btn').addEventListener('click', () => {
+            bindEvent('toast-stop-ring-btn', 'click', () => {
                 stopRingingSound();
             });
-            document.getElementById('toast-call-link').addEventListener('click', () => {
+            bindEvent('toast-call-link', 'click', () => {
                 stopRingingSound();
             });
-            document.getElementById('btn-close-toast').addEventListener('click', () => {
+            bindEvent('btn-close-toast', 'click', () => {
                 stopRingingSound();
-                document.getElementById('new-applicant-toast').classList.add('hidden');
+                const toast = document.getElementById('new-applicant-toast');
+                if (toast) toast.classList.add('hidden');
             });
-            document.getElementById('toast-view-admin-btn').addEventListener('click', () => {
+            bindEvent('toast-view-admin-btn', 'click', () => {
                 stopRingingSound();
-                document.getElementById('new-applicant-toast').classList.add('hidden');
+                const toast = document.getElementById('new-applicant-toast');
+                if (toast) toast.classList.add('hidden');
                 const dash = document.getElementById('admin-dashboard-modal');
-                if (dash.classList.contains('hidden')) {
+                if (dash && dash.classList.contains('hidden')) {
                     openAdminLoginModal();
                 }
             });
 
             // Change Password Controls
-            document.getElementById('btn-toggle-change-pass').addEventListener('click', () => {
-                document.getElementById('admin-change-pass-bar').classList.toggle('hidden');
+            bindEvent('btn-toggle-change-pass', 'click', () => {
+                const bar = document.getElementById('admin-change-pass-bar');
+                if (bar) bar.classList.toggle('hidden');
             });
-            document.getElementById('btn-cancel-change-pass').addEventListener('click', () => {
-                document.getElementById('admin-change-pass-bar').classList.add('hidden');
+            bindEvent('btn-cancel-change-pass', 'click', () => {
+                const bar = document.getElementById('admin-change-pass-bar');
+                if (bar) bar.classList.add('hidden');
             });
-            document.getElementById('admin-change-pass-form').addEventListener('submit', async (e) => {
+            bindEvent('admin-change-pass-form', 'submit', async (e) => {
                 e.preventDefault();
-                const newPass = document.getElementById('new-admin-pass-input').value.trim();
+                const newPassInput = document.getElementById('new-admin-pass-input');
+                const newPass = newPassInput ? newPassInput.value.trim() : '';
                 if (newPass.length < 4) return;
                 adminPassword = newPass;
                 window._cachedAdminPass = newPass;
@@ -2586,16 +2805,18 @@
                         console.error('Failed to save password to cloud:', err);
                     }
                 }
-                document.getElementById('new-admin-pass-input').value = '';
-                document.getElementById('admin-change-pass-bar').classList.add('hidden');
+                if (newPassInput) newPassInput.value = '';
+                const bar = document.getElementById('admin-change-pass-bar');
+                if (bar) bar.classList.add('hidden');
             });
 
             // Delete Confirmation Controls
-            document.getElementById('btn-confirm-delete-doc').addEventListener('click', executeDeleteApplicant);
-            document.getElementById('btn-cancel-delete-doc').addEventListener('click', () => {
+            bindEvent('btn-confirm-delete-doc', 'click', executeDeleteApplicant);
+            bindEvent('btn-cancel-delete-doc', 'click', () => {
                 pendingDeleteDocId = null;
                 pendingDeleteCode = null;
-                document.getElementById('admin-delete-confirm-bar').classList.add('hidden');
+                const bar = document.getElementById('admin-delete-confirm-bar');
+                if (bar) bar.classList.add('hidden');
             });
         });
     </script>
