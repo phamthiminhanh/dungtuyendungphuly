@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuyển Dụng KCN Châu Sơn Hà Nam - Nguyễn Dung 0828.223.786</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        deep: {
+                            900: '#070E26',
+                            950: '#040817'
+                        }
+                    }
+                }
+            }
+        };
+
+        // Dự phòng ảnh poster sớm trong <head> để inline onerror không báo lỗi ReferenceError
+        window.handlePosterFallback = function(imgEl) {
+            if (!imgEl) return;
+            if (imgEl.dataset.triedAlt !== '1') {
+                imgEl.dataset.triedAlt = '1';
+                imgEl.src = '3333.jpg';
+                return;
+            }
+            imgEl.classList.add('hidden');
+            var fallbackEl = document.getElementById('rich-poster-fallback');
+            if (fallbackEl) fallbackEl.classList.remove('hidden');
+        };
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* 1. Continuous Marquee Ticker */
+        @keyframes marqueeLeft {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee-left {
+            display: flex;
+            width: max-content;
+            animation: marqueeLeft 28s linear infinite;
+        }
+        .marquee-wrapper:hover .animate-marquee-left {
+            animation-play-state: paused;
+        }
+
+        /* 2. Animated Multi-Color Gradient Text */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .animated-gradient-text {
+            background: linear-gradient(90deg, #FACC15, #FB923C, #F43F5E, #38BDF8, #34D399, #FACC15);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 5s ease infinite;
+        }
+
+        /* 3. Typewriter Cursor Blink */
+        @keyframes blinkCursor {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+        .typewriter-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.05em;
+            background-color: #FACC15;
+            margin-left: 4px;
+            vertical-align: middle;
+            animation: blinkCursor 0.8s infinite;
+        }
+
+        /* 4. Animated Glowing Conic Border */
+        @keyframes spinGlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .glow-border-box {
+            position: relative;
+            border-radius: 28px;
+            padding: 3px;
+            overflow: hidden;
+        }
+        .glow-border-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, #F97316, #FACC15, #10B981, #38BDF8, #EC4899, #F97316);
+            animation: spinGlow 6s linear infinite;
+            z-index: 0;
+        }
+        .glow-border-inner {
+            position: relative;
+            z-index: 1;
+            border-radius: 25px;
+        }
+
+        /* 5. Light Sweep Shimmer Effect */
+        @keyframes shimmerSweep {
+            0% { transform: translateX(-140%) skewX(-22deg); }
+            60%, 100% { transform: translateX(240%) skewX(-22deg); }
+        }
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+            animation: shimmerSweep 3.2s infinite;
+            pointer-events: none;
+        }
+
+        /* 6. Floating & Phone Ring Animations */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        @keyframes phoneWiggle {
+            0%, 100% { transform: rotate(0deg); }
+            15% { transform: rotate(-14deg); }
+            30% { transform: rotate(12deg); }
+            45% { transform: rotate(-10deg); }
+            60% { transform: rotate(8deg); }
+            75% { transform: rotate(-4deg); }
+        }
+        .animate-wiggle {
+            animation: phoneWiggle 1.8s infinite;
+        }
+
+        /* 7. Hero Dynamic Background Mesh */
+        .hero-vibrant-bg {
+            background-color: #070E26;
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(249, 115, 22, 0.25), transparent 42%),
+                radial-gradient(circle at 88% 22%, rgba(14, 165, 233, 0.28), transparent 45%),
+                radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.22), transparent 50%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        }
+
+        /* 8. Smooth Modal Pop & Gentle Shake */
+        @keyframes modalPopShake {
+            0% { opacity: 0; transform: scale(0.92) translateY(14px); }
+            55% { opacity: 1; transform: scale(1.02) translateY(0); }
+            72% { transform: translateX(-5px); }
+            84% { transform: translateX(5px); }
+            93% { transform: translateX(-2px); }
+            100% { opacity: 1; transform: scale(1) translateX(0); }
+        }
+        .animate-warning-pop {
+            animation: modalPopShake 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes pulseGlowRed {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
+            50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+        }
+        .pulse-overload-ring {
+            animation: pulseGlowRed 2s infinite;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 antialiased pb-20 md:pb-0">
+
+    <!-- 1. TOP FIXED MAINTENANCE & OVERLOAD BANNER + MARQUEE TICKER (Kept at the very top) -->
+    <div class="relative z-50 shadow-lg">
+        <!-- Fixed Prominent Top Maintenance Alert Strip -->
+        <div class="bg-deep-950 border-b border-amber-400/40 text-white px-4 py-2.5">
+            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-2 text-center">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-600 text-white text-[11px] font-black uppercase tracking-wider shrink-0">
+                    <span class="w-2 h-2 rounded-full bg-amber-300 animate-ping"></span> BẢO TRÌ HỆ THỐNG
+                </span>
+                <p class="text-xs sm:text-sm font-extrabold text-amber-300">
+                    ⚠️ THÔNG BÁO BẢO TRÌ & QUÁ TẢI HỆ THỐNG: Trang đang bị quá lượt truy cập, Quản Lý Trang đang xử lý lại hệ thống, vui lòng chờ!
+                </p>
+            </div>
+        </div>
+
+        <!-- Continuous Breaking Marquee Ticker -->
+        <div class="bg-gradient-to-r from-red-600 via-orange-600 to-amber-500 text-white py-2 border-b border-yellow-300/40 marquee-wrapper overflow-hidden">
+            <div class="animate-marquee-left items-center gap-8 text-xs sm:text-sm font-black tracking-wide uppercase">
+                <span>⚠️ THÔNG BÁO BẢO TRÌ & QUÁ TẢI HỆ THỐNG: Trang đang bị quá lượt truy cập, Quản Lý Trang đang xử lý lại hệ thống, vui lòng chờ! ⚠️</span>
+                <span>🔥 TUYỂN DỤNG KCN CHÂU SƠN HÀ NAM • PHỤ TRÁCH HỒ SƠ: CHỊ NGUYỄN DUNG — 0828.223.786 • HỆ THỐNG ĐANG NÂNG CẤP BĂNG THÔNG 🔥</span>
+                <span>⚠️ THÔNG BÁO BẢO TRÌ & QUÁ TẢI HỆ THỐNG: Trang đang bị quá lượt truy cập, Quản Lý Trang đang xử lý lại hệ thống, vui lòng chờ! ⚠️</span>
+                <span>🔥 TUYỂN DỤNG KCN CHÂU SƠN HÀ NAM • PHỤ TRÁCH HỒ SƠ: CHỊ NGUYỄN DUNG — 0828.223.786 • HỆ THỐNG ĐANG NÂNG CẤP BĂNG THÔNG 🔥</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- STICKY NAVIGATION HEADER -->
+    <header class="sticky top-0 z-40 bg-deep-950/90 backdrop-blur-xl border-b border-white/10 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand -->
+            <a href="#" data-warn-action="true" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-orange-500 via-red-500 to-amber-400 flex items-center justify-center text-white shadow-lg shadow-orange-500/30 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-bullhorn text-lg animate-wiggle"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-black text-base sm:text-xl tracking-tight text-white uppercase">DUNG TUYỂN DỤNG</span>
+                        <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-extrabold">KCN CHÂU SƠN</span>
+                    </div>
+                    <p class="text-[11px] text-amber-300 font-bold">Phụ trách: Chị Nguyễn Dung • 0828.223.786</p>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-bold text-slate-200">
+                <a href="#trang-thai-he-thong" class="hover:text-amber-300 transition-colors">Trạng Thái Hệ Thống</a>
+                <a href="#form-dang-ky" class="hover:text-amber-300 transition-colors">Điền Hồ Sơ Đi Làm</a>
+                <a href="#hoi-dap" class="hover:text-amber-300 transition-colors">Hỏi Đáp Nhanh</a>
+            </nav>
+
+            <!-- CTA Buttons (Bright & Active Visuals, Trigger Warning Modal on Click) -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <a href="https://zalo.me/0828223786" data-warn-action="true" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-300 font-extrabold text-xs sm:text-sm transition-all">
+                    <span class="px-1.5 py-0.5 rounded bg-sky-500 text-white text-[10px] font-black">Zalo</span>
+                    <span>0828.223.786</span>
+                </a>
+                <button type="button" data-warn-action="true" class="btn-shimmer inline-flex items-center gap-2 px-3.5 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 via-orange-500 to-red-500 text-deep-950 font-black text-xs sm:text-sm shadow-lg shadow-orange-500/30 hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>ĐĂNG KÝ NGAY</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION WITH TYPEWRITER EFFECT, LIVE SYSTEM TICKER & GLOWING RECRUITER POSTER -->
+    <section class="hero-vibrant-bg text-white pt-8 pb-14 sm:pt-12 sm:pb-16 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <!-- Live System Maintenance Ticker Bar -->
+            <div class="mb-7 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-2.5 flex items-center gap-3 overflow-hidden shadow-inner">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-400 text-deep-950 text-[11px] font-black uppercase shrink-0">
+                    <span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span> HỆ THỐNG
+                </span>
+                <p id="live-applicant-ticker" class="text-xs sm:text-sm font-bold text-amber-200 truncate transition-all duration-300">
+                    ⚠️ Hệ thống đang quá lượt truy cập • Quản Lý Trang đang xử lý lại hệ thống, vui lòng chờ...
+                </p>
+            </div>
+
+            <!-- 2-Column Hero Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <!-- Left Column -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-extrabold">
+                        <i class="fa-solid fa-location-dot text-orange-400"></i>
+                        <span>Khu Công Nghiệp Châu Sơn — TP. Phủ Lý, Hà Nam</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-black leading-[1.15] tracking-tight">
+                        Tuyển Dụng Lao Động <br class="hidden sm:inline">
+                        <span class="animated-gradient-text">KCN Châu Sơn</span>
+                        <span class="block text-xl sm:text-3xl text-white mt-2.5 min-h-[2.4em] sm:min-h-[1.5em]">
+                            <span id="typewriter-text">Hệ thống đang quá lượt truy cập...</span><span class="typewriter-cursor"></span>
+                        </span>
+                    </h1>
+
+                    <p class="text-slate-200 text-sm sm:text-lg max-w-2xl leading-relaxed">
+                        Hệ thống tiếp nhận hồ sơ trực tuyến tại <strong>KCN Châu Sơn</strong> hiện đang ghi nhận lưu lượng truy cập tăng đột biến. <strong>Quản Lý Trang (Chị Nguyễn Dung)</strong> đang xử lý và tối ưu lại hệ thống, vui lòng chờ trong giây lát!
+                    </p>
+
+                    <!-- Animated Counters -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-xl">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 sm:p-4 text-center">
+                            <div class="text-2xl sm:text-3xl font-black text-red-400">99.8%</div>
+                            <div class="text-[11px] sm:text-xs font-bold text-slate-300 mt-1">Lưu lượng truy cập</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 sm:p-4 text-center">
+                            <div class="text-2xl sm:text-3xl font-black text-amber-300"><span class="counter-num" data-target="1500">1,500</span>+</div>
+                            <div class="text-[11px] sm:text-xs font-bold text-slate-300 mt-1">Lượt chờ xử lý</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 sm:p-4 text-center">
+                            <div class="text-2xl sm:text-3xl font-black text-emerald-300"><span class="counter-num" data-target="100">100</span>%</div>
+                            <div class="text-[11px] sm:text-xs font-bold text-slate-300 mt-1">Miễn phí hồ sơ</div>
+                        </div>
+                    </div>
+
+                    <!-- Primary Hero CTAs -->
+                    <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
+                        <button type="button" data-warn-action="true" class="btn-shimmer px-6 py-4 rounded-2xl bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 text-white font-black text-sm sm:text-base shadow-xl shadow-orange-500/30 flex items-center justify-center gap-2.5 hover:scale-[1.02] transition-transform">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            <span>ĐIỀN THÔNG TIN XIN VIỆC NGAY</span>
+                        </button>
+                        <button type="button" data-warn-action="true" class="px-6 py-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 transition-colors">
+                            <i class="fa-solid fa-server text-amber-300"></i>
+                            <span>Kiểm Tra Trạng Thái Bảo Trì</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Glowing Glassmorphism Frame with Official Recruiter Poster -->
+                <div class="lg:col-span-5">
+                    <div class="glow-border-box shadow-2xl animate-float max-w-lg mx-auto">
+                        <div class="glow-border-inner bg-deep-900/95 backdrop-blur-xl p-3 sm:p-4">
+                            <!-- Top Verified Header inside Frame -->
+                            <div class="flex items-center justify-between gap-2 mb-3 px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/10">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                                    <span class="text-xs font-extrabold text-emerald-300 uppercase tracking-wider">Đại diện tuyển dụng trực tiếp</span>
+                                </div>
+                                <span class="text-xs font-black text-amber-400">0828.223.786</span>
+                            </div>
+
+                            <!-- Official Poster Image Container -->
+                            <div class="btn-shimmer rounded-2xl overflow-hidden border border-white/20 shadow-lg bg-gradient-to-b from-sky-400 via-sky-200 to-emerald-100 relative">
+                                <img 
+                                    id="recruiter-poster-img"
+                                    src="3333_4.jpg" 
+                                    alt="Tuyển Dụng Việc Làm Tại KCN Châu Sơn - Chị Nguyễn Dung 0828223786" 
+                                    class="w-full h-auto object-cover block"
+                                    onerror="handlePosterFallback(this)"
+                                >
+                                <!-- Seamless Built-in Poster Fallback -->
+                                <div id="rich-poster-fallback" class="hidden p-4 sm:p-5 text-slate-900 relative overflow-hidden select-none">
+                                    <div class="flex items-center justify-between gap-2 mb-2">
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-600 text-white text-[11px] font-black shadow">
+                                            <i class="fa-solid fa-bullhorn animate-wiggle"></i> THÔNG BÁO TUYỂN GẤP
+                                        </span>
+                                        <span class="px-2.5 py-1 rounded-lg bg-blue-900 text-amber-300 text-[11px] font-black tracking-wide shadow">
+                                            CỔNG KCN CHÂU SƠN
+                                        </span>
+                                    </div>
+
+                                    <div class="text-center my-2">
+                                        <div class="text-2xl sm:text-3xl font-black text-blue-900 tracking-tight drop-shadow-sm leading-none">
+                                            TUYỂN DỤNG
+                                        </div>
+                                        <div class="inline-block mt-1.5 px-6 py-1.5 rounded-full bg-gradient-to-r from-red-600 to-red-500 text-white text-xl sm:text-2xl font-black shadow-md border-2 border-white">
+                                            VIỆC LÀM
+                                        </div>
+                                        <div class="mt-1.5 inline-block px-4 py-1 rounded-xl bg-amber-300 text-blue-950 font-black text-base sm:text-lg italic shadow-sm">
+                                            Tại KCN Châu Sơn
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-12 gap-3 items-center mt-3 bg-white/85 backdrop-blur-sm rounded-2xl p-3 border border-white shadow">
+                                        <div class="col-span-4 flex flex-col items-center text-center">
+                                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-amber-300 via-orange-400 to-red-500 p-1 shadow-md">
+                                                <div class="w-full h-full rounded-full bg-amber-50 flex flex-col items-center justify-center text-blue-950">
+                                                    <i class="fa-solid fa-user-tie text-2xl sm:text-3xl text-orange-600"></i>
+                                                    <span class="text-[9px] font-black uppercase mt-0.5">HR KCN</span>
+                                                </div>
+                                            </div>
+                                            <span class="mt-1.5 px-2 py-0.5 rounded-full bg-blue-900 text-white text-[10px] font-black">Nguyễn Dung</span>
+                                        </div>
+
+                                        <div class="col-span-8 space-y-1.5 text-xs font-extrabold text-blue-950">
+                                            <div class="flex items-center gap-2 bg-sky-50 px-2.5 py-1.5 rounded-xl border border-sky-200">
+                                                <i class="fa-solid fa-circle-check text-blue-700"></i>
+                                                <span>Nhiều vị trí hấp dẫn</span>
+                                            </div>
+                                            <div class="flex items-center gap-2 bg-sky-50 px-2.5 py-1.5 rounded-xl border border-sky-200">
+                                                <i class="fa-solid fa-circle-check text-blue-700"></i>
+                                                <span>Thu nhập ổn định</span>
+                                            </div>
+                                            <div class="flex items-center gap-2 bg-sky-50 px-2.5 py-1.5 rounded-xl border border-sky-200">
+                                                <i class="fa-solid fa-circle-check text-blue-700"></i>
+                                                <span>Môi trường chuyên nghiệp</span>
+                                            </div>
+                                            <div class="flex items-center gap-2 bg-sky-50 px-2.5 py-1.5 rounded-xl border border-sky-200">
+                                                <i class="fa-solid fa-circle-check text-blue-700"></i>
+                                                <span>Cơ hội phát triển lâu dài</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mt-3 grid grid-cols-12 gap-2 items-center">
+                                        <div class="col-span-6 bg-blue-900 text-white rounded-2xl p-2.5 text-center shadow">
+                                            <div class="text-xs font-black text-amber-300">Gia nhập ngay hôm nay!</div>
+                                            <div class="text-[10px] text-sky-100 mt-0.5">Cùng xây dựng tương lai tại KCN Châu Sơn!</div>
+                                        </div>
+                                        <a href="tel:0828223786" data-warn-action="true" class="col-span-6 bg-white border-2 border-red-600 rounded-2xl p-2 text-center shadow hover:scale-[1.02] transition-transform">
+                                            <span class="inline-block px-2 py-0.5 rounded-full bg-red-600 text-white text-[9px] font-black">
+                                                <i class="fa-solid fa-phone mr-0.5"></i> Số Điện Thoại Liên Hệ:
+                                            </span>
+                                            <div class="text-base sm:text-lg font-black text-red-600 leading-tight mt-0.5">0828223786</div>
+                                            <div class="text-[11px] font-black text-blue-950">— Nguyễn Dung —</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Quick Action Strip Below Poster -->
+                            <div class="mt-3 flex items-center justify-between gap-2 bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-400/30 rounded-2xl px-4 py-2.5">
+                                <div>
+                                    <span class="block text-[11px] text-amber-200 font-semibold">Phụ trách hồ sơ & phỏng vấn:</span>
+                                    <span class="block text-sm sm:text-base font-black text-white">Chị Nguyễn Dung — 0828.223.786</span>
+                                </div>
+                                <button type="button" data-warn-action="true" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-deep-950 font-black text-xs shrink-0 transition-colors">
+                                    Điền hồ sơ ↓
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SYSTEM OVERLOAD & MAINTENANCE STATUS BANNER (Replaces All 12 Companies Listings) -->
+    <section id="trang-thai-he-thong" class="py-12 sm:py-16 bg-white border-b border-slate-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glow-border-box shadow-2xl">
+                <div class="glow-border-inner hero-vibrant-bg p-6 sm:p-10 text-white relative overflow-hidden">
+                    <div class="flex flex-col lg:flex-row items-center gap-8">
+                        <!-- Animated Server Warning Icon -->
+                        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-br from-red-600 via-orange-500 to-amber-400 flex items-center justify-center text-white text-4xl sm:text-5xl shadow-2xl pulse-overload-ring shrink-0">
+                            <i class="fa-solid fa-server"></i>
+                        </div>
+
+                        <!-- Main Status Message -->
+                        <div class="flex-1 text-center lg:text-left space-y-3">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-red-600/30 border border-red-400/50 text-amber-300 text-xs font-black uppercase tracking-wider">
+                                <i class="fa-solid fa-triangle-exclamation animate-bounce"></i>
+                                <span>Thông Báo Bảo Trì & Điều Tiết Lưu Lượng</span>
+                            </div>
+
+                            <h2 class="text-2xl sm:text-3xl font-black leading-tight text-white">
+                                HỆ THỐNG ĐANG QUÁ LƯỢT TRUY CẬP — QUẢN LÝ TRANG ĐANG XỬ LÝ LẠI HỆ THỐNG, VUI LÒNG CHỜ
+                            </h2>
+
+                            <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                                Danh sách vị trí tuyển dụng tại <strong>KCN Châu Sơn</strong> đang tạm thời được bảo trì để nâng cấp băng thông do lượng truy cập quá lớn cùng lúc. <strong>Quản Lý Trang (Chị Nguyễn Dung)</strong> đang khẩn trương xử lý lại máy chủ để hệ thống hoạt động ổn định trở lại.
+                            </p>
+
+                            <!-- Live Server Processing Meter -->
+                            <div class="pt-2">
+                                <div class="bg-black/40 border border-white/15 rounded-2xl p-4">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold mb-2">
+                                        <span class="text-amber-300 flex items-center gap-1.5">
+                                            <i class="fa-solid fa-gear fa-spin"></i> Trạng thái xử lý máy chủ:
+                                        </span>
+                                        <span id="live-load-percent" class="text-red-400 font-black">Tải hiện tại: 99.8% (Đang tối ưu...)</span>
+                                    </div>
+                                    <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden">
+                                        <div id="live-load-bar" class="h-full rounded-full bg-gradient-to-r from-amber-400 via-orange-500 to-red-600 transition-all duration-700" style="width: 96%;"></div>
+                                    </div>
+                                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300 font-semibold mt-2">
+                                        <span>Quản Lý Trang phụ trách: <strong class="text-white">Chị Nguyễn Dung (0828.223.786)</strong></span>
+                                        <span id="live-queue-count" class="text-emerald-300 font-extrabold">Hàng chờ: 1,428 lượt truy cập</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. WORKER APPLICATION FORM SECTION (Inputs & Buttons Bright & Active, Triggers Warning Modal on Click/Submit) -->
+    <section id="form-dang-ky" class="py-12 sm:py-20 bg-gradient-to-b from-slate-100 to-slate-200/70">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="glow-border-box shadow-2xl">
+                <div class="glow-border-inner bg-white overflow-hidden">
+                    
+                    <div class="hero-vibrant-bg p-6 sm:p-9 text-white">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-deep-950 text-xs font-black uppercase mb-2">
+                                    <i class="fa-solid fa-pen-to-square"></i> Phiếu Đăng Ký Đi Làm Nhanh
+                                </span>
+                                <h2 class="text-2xl sm:text-3xl font-black">Điền Thông Tin Ứng Tuyển Ngay</h2>
+                                <p class="text-slate-200 text-sm sm:text-base mt-1">
+                                    Không cần hồ sơ phức tạp — Điền thông tin bên dưới, chị <strong>Nguyễn Dung</strong> sẽ gọi xác nhận lịch đi làm ngay!
+                                </p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-3 text-center shrink-0">
+                                <span class="block text-[11px] text-amber-300 font-bold uppercase">Hotline / Zalo</span>
+                                <a href="tel:0828223786" data-warn-action="true" class="block text-xl font-black text-white hover:text-amber-300">0828.223.786</a>
+                                <span class="block text-xs font-bold text-emerald-300">Chị Nguyễn Dung</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="worker-apply-form" class="p-6 sm:p-9 space-y-5" novalidate>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="inp-fullname" class="block text-sm font-extrabold text-deep-900 mb-1.5">
+                                    Họ và tên công nhân <span class="text-red-600">*</span>
+                                </label>
+                                <input type="text" id="inp-fullname" placeholder="Nhập họ tên đầy đủ (VD: Lê Văn Nam)" class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 outline-none text-base font-medium bg-white">
+                            </div>
+
+                            <div>
+                                <label for="inp-phone" class="block text-sm font-extrabold text-deep-900 mb-1.5">
+                                    Số điện thoại / Zalo liên hệ <span class="text-red-600">*</span>
+                                </label>
+                                <input type="tel" id="inp-phone" placeholder="Nhập SĐT 10 số (VD: 0987654321)" class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 outline-none text-base font-medium bg-white">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="inp-birthyear" class="block text-sm font-extrabold text-deep-900 mb-1.5">
+                                    Năm sinh <span class="text-red-600">*</span>
+                                </label>
+                                <input type="number" id="inp-birthyear" min="1975" max="2008" placeholder="VD: 1998" class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 outline-none text-base font-medium bg-white">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-extrabold text-deep-900 mb-1.5">
+                                    Giới tính <span class="text-red-600">*</span>
+                                </label>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="inp-gender" value="Nam" class="peer sr-only" checked>
+                                        <div class="py-3.5 px-4 rounded-2xl border-2 border-slate-200 text-center font-extrabold text-sm text-slate-700 peer-checked:bg-deep-900 peer-checked:text-white peer-checked:border-deep-900 transition-all">
+                                            <i class="fa-solid fa-mars mr-1"></i> Nam
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="inp-gender" value="Nữ" class="peer sr-only">
+                                        <div class="py-3.5 px-4 rounded-2xl border-2 border-slate-200 text-center font-extrabold text-sm text-slate-700 peer-checked:bg-orange-600 peer-checked:text-white peer-checked:border-orange-600 transition-all">
+                                            <i class="fa-solid fa-venus mr-1"></i> Nữ
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="inp-hometown" class="block text-sm font-extrabold text-deep-900 mb-1.5">
+                                    Quê quán / Nơi ở hiện tại <span class="text-red-600">*</span>
+                                </label>
+                                <input type="text" id="inp-hometown" list="hometown-suggestions" placeholder="VD: Phủ Lý, Duy Tiên, Thanh Liêm, Kim Bảng..." class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 outline-none text-base font-medium bg-white">
+                                <datalist id="hometown-suggestions">
+                                    <option value="TP. Phủ Lý, Hà Nam">
+                                    <option value="TX. Duy Tiên, Hà Nam">
+                                    <option value="Huyện Thanh Liêm, Hà Nam">
+                                    <option value="Huyện Kim Bảng, Hà Nam">
+                                    <option value="Huyện Bình Lục, Hà Nam">
+                                    <option value="Huyện Lý Nhân, Hà Nam">
+                                    <option value="Tỉnh Nam Định">
+                                    <option value="Tỉnh Thái Bình">
+                                    <option value="Tỉnh Ninh Bình">
+                                    <option value="Tỉnh Hòa Bình">
+                                </datalist>
+                            </div>
+
+                            <div>
+                                <label for="inp-starttime" class="block text-sm font-extrabold text-deep-900 mb-1.5">
+                                    Thời gian có thể đi làm / Ca làm
+                                </label>
+                                <select id="inp-starttime" class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-orange-500 outline-none text-base font-bold bg-white">
+                                    <option value="Đi làm ngay (Xoay ca)">⚡ Đi làm ngay (Xoay ca ngày/đêm)</option>
+                                    <option value="Đi làm ngay (Hành chính)">☀️ Đi làm ngay (Ca hành chính)</option>
+                                    <option value="Trong tuần này">📅 Trong tuần này</option>
+                                    <option value="Cần tìm phòng trọ trước khi đi làm">🏠 Cần hỗ trợ tìm phòng trọ trước</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="inp-company" class="block text-sm font-extrabold text-deep-900 mb-1.5">
+                                Vị trí / Nhu cầu đăng ký <span class="text-red-600">*</span>
+                            </label>
+                            <select id="inp-company" class="w-full px-4 py-3.5 rounded-2xl border-2 border-orange-300 bg-orange-50/40 focus:border-orange-500 outline-none text-base font-extrabold text-deep-900">
+                                <option value="Đăng ký chờ xếp lịch đi làm tại KCN Châu Sơn">⭐ Đăng ký chờ xếp lịch đi làm tại KCN Châu Sơn</option>
+                                <option value="Tư vấn vị trí phù hợp sau khi hệ thống hoạt động lại">📋 Tư vấn vị trí phù hợp sau khi hệ thống hoạt động lại</option>
+                                <option value="Đăng ký đi làm theo nhóm bạn / cặp vợ chồng">👥 Đăng ký đi làm theo nhóm bạn / cặp vợ chồng</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="inp-note" class="block text-sm font-extrabold text-deep-900 mb-1.5">
+                                Kinh nghiệm / Ghi chú thêm (Không bắt buộc)
+                            </label>
+                            <input type="text" id="inp-note" placeholder="VD: Đi làm cùng 2 bạn, đã có kinh nghiệm điện tử, cần xe đưa đón..." class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-orange-500 outline-none text-base font-medium bg-white">
+                        </div>
+
+                        <div class="pt-2">
+                            <button type="submit" id="btn-submit-application" data-warn-action="true" class="btn-shimmer w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 hover:from-red-700 hover:to-amber-600 text-white font-black text-base sm:text-xl shadow-xl shadow-orange-500/30 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-3">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>GỬI HỒ SƠ ĐĂNG KÝ ĐI LÀM</span>
+                            </button>
+                            <p class="text-center text-[11px] font-semibold text-amber-700 mt-2 flex items-center justify-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                                <span>Hệ thống đang quá lượt truy cập — Quản Lý Trang đang xử lý lại hệ thống, vui lòng chờ</span>
+                            </p>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 5. FAQ ACCORDION SECTION -->
+    <section id="hoi-dap" class="py-12 sm:py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8">
+                <span class="text-xs font-black uppercase tracking-wider text-orange-600">Giải đáp thắc mắc</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-deep-900 mt-1">Câu Hỏi Thường Gặp Khi Xin Việc KCN Châu Sơn</h2>
+            </div>
+
+            <div class="space-y-3" id="faq-accordion">
+                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                    <button type="button" class="faq-trigger w-full px-5 py-4 text-left font-extrabold text-deep-900 flex items-center justify-between gap-4 bg-slate-50 hover:bg-orange-50/60 transition-colors">
+                        <span>1. Vì sao trang báo quá lượt truy cập và khi nào gửi hồ sơ lại được?</span>
+                        <i class="fa-solid fa-chevron-down text-orange-600 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 py-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+                        Do số lượng công nhân đăng ký đi làm tại KCN Châu Sơn tăng đột biến cùng lúc nên hệ thống máy chủ tạm quá tải. <strong>Quản Lý Trang (Chị Nguyễn Dung)</strong> đang xử lý và nâng cấp băng thông để tránh thất lạc hồ sơ, vui lòng chờ trong giây lát rồi thử lại.
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                    <button type="button" class="faq-trigger w-full px-5 py-4 text-left font-extrabold text-deep-900 flex items-center justify-between gap-4 bg-slate-50 hover:bg-orange-50/60 transition-colors">
+                        <span>2. Đi phỏng vấn cần chuẩn bị hồ sơ gì? Chưa có hồ sơ gốc có đi làm được không?</span>
+                        <i class="fa-solid fa-chevron-down text-orange-600 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 py-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+                        Bạn chỉ cần mang theo <strong>CCCD gốc</strong> (hoặc ảnh chụp CCCD rõ 2 mặt) là có thể đăng ký phỏng vấn ngay trong ngày. Hồ sơ giấy sẽ được chị Nguyễn Dung hướng dẫn bổ sung sau khi đỗ phỏng vấn.
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                    <button type="button" class="faq-trigger w-full px-5 py-4 text-left font-extrabold text-deep-900 flex items-center justify-between gap-4 bg-slate-50 hover:bg-orange-50/60 transition-colors">
+                        <span>3. Đăng ký qua chị Nguyễn Dung có mất phí giới thiệu hay bị trừ lương không?</span>
+                        <i class="fa-solid fa-chevron-down text-orange-600 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 py-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+                        <strong>Cam kết 100% MIỄN PHÍ!</strong> Người lao động được ký hợp đồng trực tiếp với công ty tại KCN Châu Sơn, hưởng nguyên 100% lương cơ bản, phụ cấp, tiền tăng ca và đóng BHXH đầy đủ theo quy định của nhà máy.
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                    <button type="button" class="faq-trigger w-full px-5 py-4 text-left font-extrabold text-deep-900 flex items-center justify-between gap-4 bg-slate-50 hover:bg-orange-50/60 transition-colors">
+                        <span>4. Người ở tỉnh xa (Nam Định, Thái Bình, Ninh Bình, Hòa Bình...) có hỗ trợ tìm nhà trọ không?</span>
+                        <i class="fa-solid fa-chevron-down text-orange-600 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 py-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+                        Có! Chị Nguyễn Dung hỗ trợ tìm phòng trọ khép kín, an ninh tốt ngay sát cổng KCN Châu Sơn (giá bình dân, có thể ở ghép tiết kiệm chi phí) và tư vấn chọn công ty có hỗ trợ phụ cấp nhà trọ từ 500.000đ - 800.000đ/tháng.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-deep-950 text-slate-300 py-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div>
+                <div class="text-lg font-black text-white">TUYỂN DỤNG VIỆC LÀM KCN CHÂU SƠN - HÀ NAM</div>
+                <p class="text-xs text-slate-400 mt-1">Địa chỉ: Khu Công Nghiệp Châu Sơn, TP. Phủ Lý, Tỉnh Hà Nam • Tuyển trực tiếp 100% miễn phí.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+                <a href="tel:0828223786" data-warn-action="true" class="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-black text-sm flex items-center gap-2 transition-colors">
+                    <i class="fa-solid fa-phone-volume"></i> 0828.223.786 (Nguyễn Dung)
+                </a>
+                <a href="https://zalo.me/0828223786" data-warn-action="true" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-black text-sm flex items-center gap-2 transition-colors">
+                    <span class="px-1.5 py-0.5 rounded bg-white text-sky-600 text-[10px] font-black">Zalo</span> Chat Ngay
+                </a>
+                <button type="button" data-warn-action="true" class="px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-slate-400 hover:text-amber-300 font-bold text-xs flex items-center gap-1.5 transition-colors">
+                    <i class="fa-solid fa-server"></i> Trạm Máy Chủ
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING ACTION TOOLBAR (Desktop Corner) -->
+    <div class="hidden md:flex fixed bottom-6 right-6 z-40 flex-col gap-3">
+        <button type="button" data-warn-action="true" class="flex items-center gap-2.5 bg-deep-900 hover:bg-deep-950 text-amber-300 border border-amber-400/40 pl-3.5 pr-5 py-3 rounded-full shadow-xl transition-transform hover:scale-105">
+            <span class="w-8 h-8 rounded-full bg-amber-400 text-deep-950 flex items-center justify-center">
+                <i class="fa-solid fa-pen-to-square text-sm"></i>
+            </span>
+            <span class="text-xs font-black uppercase">Điền Form Nhanh</span>
+        </button>
+        <a href="https://zalo.me/0828223786" data-warn-action="true" class="flex items-center gap-2.5 bg-sky-500 hover:bg-sky-600 text-white pl-3.5 pr-5 py-3 rounded-full shadow-xl shadow-sky-500/30 transition-transform hover:scale-105">
+            <span class="w-8 h-8 rounded-full bg-white text-sky-600 font-black text-xs flex items-center justify-center">Zalo</span>
+            <div class="leading-tight">
+                <span class="block text-[10px] text-sky-100">Tư vấn 24/7</span>
+                <span class="block text-xs font-black">Chị Nguyễn Dung</span>
+            </div>
+        </a>
+        <a href="tel:0828223786" data-warn-action="true" class="btn-shimmer flex items-center gap-2.5 bg-gradient-to-r from-red-600 to-orange-500 text-white pl-3.5 pr-5 py-3 rounded-full shadow-xl shadow-orange-600/40 transition-transform hover:scale-105">
+            <span class="w-8 h-8 rounded-full bg-white text-red-600 flex items-center justify-center">
+                <i class="fa-solid fa-phone-volume text-sm animate-wiggle"></i>
+            </span>
+            <div class="leading-tight">
+                <span class="block text-[10px] text-amber-100">Gọi trực tiếp</span>
+                <span class="block text-xs font-black">0828.223.786</span>
+            </div>
+        </a>
+    </div>
+
+    <!-- MOBILE STICKY BOTTOM BAR -->
+    <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-deep-950/95 backdrop-blur-md border-t border-white/15 px-3 py-2.5 shadow-2xl">
+        <div class="grid grid-cols-3 gap-2">
+            <a href="tel:0828223786" data-warn-action="true" class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-gradient-to-r from-red-600 to-orange-500 text-white font-black text-xs shadow">
+                <i class="fa-solid fa-phone-volume animate-wiggle"></i>
+                <span>Gọi Ngay</span>
+            </a>
+            <a href="https://zalo.me/0828223786" data-warn-action="true" class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-sky-500 text-white font-black text-xs shadow">
+                <span class="px-1 py-0.5 rounded bg-white text-sky-600 text-[9px] font-black">Zalo</span>
+                <span>Chat Dung</span>
+            </a>
+            <button type="button" data-warn-action="true" class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-amber-400 text-deep-950 font-black text-xs shadow">
+                <i class="fa-solid fa-bolt"></i>
+                <span>Đăng Ký</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- CENTRAL TRAFFIC OVERLOAD WARNING POPUP MODAL -->
+    <div id="traffic-overload-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-deep-950/85 backdrop-blur-md">
+        <div id="traffic-overload-card" class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border-2 border-red-500 text-center relative overflow-hidden">
+            <!-- Top Accent Bar -->
+            <div class="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-red-600 via-orange-500 to-amber-400"></div>
+
+            <!-- Animated Warning Icon -->
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-red-100 border-4 border-red-200 text-red-600 flex items-center justify-center text-3xl sm:text-4xl mx-auto mb-4 pulse-overload-ring">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-black uppercase tracking-wider">
+                <i class="fa-solid fa-server"></i> Cảnh Báo Bảo Trì Hệ Thống
+            </span>
+
+            <h3 class="text-xl sm:text-2xl font-black text-deep-900 mt-3 leading-snug">
+                HỆ THỐNG ĐANG QUÁ LƯỢT TRUY CẬP
+            </h3>
+
+            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                Trang hiện đang bị quá lượt truy cập. <strong>Quản Lý Trang</strong> đang xử lý lại hệ thống, vui lòng chờ trong giây lát và thử lại sau!
+            </p>
+
+            <!-- Live Server Processing Box -->
+            <div class="mt-4 bg-slate-900 text-left rounded-2xl p-3.5 border border-slate-700 space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                    <span class="text-slate-400 font-semibold">Trạng thái máy chủ:</span>
+                    <span class="text-amber-300 font-extrabold flex items-center gap-1.5">
+                        <i class="fa-solid fa-gear fa-spin"></i> Đang bảo trì & xử lý...
+                    </span>
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                    <span class="text-slate-400 font-semibold">Bộ phận kỹ thuật:</span>
+                    <span class="text-red-400 font-extrabold">Quản Lý Trang (Nguyễn Dung)</span>
+                </div>
+            </div>
+
+            <!-- Dismiss Button -->
+            <button type="button" id="btn-dismiss-overload-modal" class="btn-shimmer mt-6 w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-deep-950 via-deep-900 to-slate-800 hover:from-black hover:to-slate-900 text-amber-300 font-black text-sm sm:text-base shadow-xl transition-transform active:scale-95 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-check"></i>
+                <span>Đã hiểu / Đóng cảnh báo</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT: SMOOTH VISUAL EFFECTS & INSTANT WARNING POPUP TRIGGER -->
+    <script>
+        const LIVE_TICKER_MESSAGES = [
+            '⚠️ Hệ thống đang quá lượt truy cập • Quản Lý Trang đang xử lý lại hệ thống, vui lòng chờ...',
+            '🔧 Tải máy chủ đạt 99.8% • Hệ thống đang tự động cân bằng tải dữ liệu hồ sơ công nhân...',
+            '⏳ Quản Lý Trang (Chị Nguyễn Dung) đang nâng cấp tốc độ tiếp nhận • Vui lòng chờ trong giây lát!',
+            '📢 Cảm ơn anh/chị công nhân đã kiên nhẫn chờ hệ thống hoàn tất bảo trì!'
+        ];
+
+        const TYPEWRITER_PHRASES = [
+            'Hệ thống đang quá lượt truy cập...',
+            'Quản Lý Trang đang xử lý lại hệ thống...',
+            'Vui lòng chờ trong giây lát...',
+            'Đang nâng cấp máy chủ KCN Châu Sơn...'
+        ];
+
+        function showTrafficOverloadWarning() {
+            const modal = document.getElementById('traffic-overload-modal');
+            const card = document.getElementById('traffic-overload-card');
+            if (!modal || !card) return;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+
+            card.classList.remove('animate-warning-pop');
+            void card.offsetWidth;
+            card.classList.add('animate-warning-pop');
+        }
+
+        function hideTrafficOverloadWarning() {
+            const modal = document.getElementById('traffic-overload-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function startTypewriter() {
+            const el = document.getElementById('typewriter-text');
+            if (!el) return;
+            let phraseIdx = 0;
+            let charIdx = TYPEWRITER_PHRASES[0].length;
+            let isDeleting = true;
+
+            function tick() {
+                const currentPhrase = TYPEWRITER_PHRASES[phraseIdx];
+                if (isDeleting) {
+                    charIdx--;
+                    el.textContent = currentPhrase.substring(0, charIdx);
+                    if (charIdx === 0) {
+                        isDeleting = false;
+                        phraseIdx = (phraseIdx + 1) % TYPEWRITER_PHRASES.length;
+                        setTimeout(tick, 400);
+                        return;
+                    }
+                    setTimeout(tick, 35);
+                } else {
+                    charIdx++;
+                    el.textContent = currentPhrase.substring(0, charIdx);
+                    if (charIdx === currentPhrase.length) {
+                        isDeleting = true;
+                        setTimeout(tick, 2400);
+                        return;
+                    }
+                    setTimeout(tick, 55);
+                }
+            }
+            setTimeout(tick, 2200);
+        }
+
+        function startLiveTicker() {
+            const tickerEl = document.getElementById('live-applicant-ticker');
+            if (!tickerEl) return;
+            let idx = 0;
+            setInterval(() => {
+                idx = (idx + 1) % LIVE_TICKER_MESSAGES.length;
+                tickerEl.style.opacity = '0';
+                setTimeout(() => {
+                    tickerEl.textContent = LIVE_TICKER_MESSAGES[idx];
+                    tickerEl.style.opacity = '1';
+                }, 250);
+            }, 4200);
+        }
+
+        function startLiveServerLoadMeter() {
+            const pctEl = document.getElementById('live-load-percent');
+            const barEl = document.getElementById('live-load-bar');
+            const queueEl = document.getElementById('live-queue-count');
+            if (!pctEl || !barEl || !queueEl) return;
+
+            setInterval(() => {
+                const load = (98.5 + Math.random() * 1.4).toFixed(1);
+                const queue = Math.floor(1390 + Math.random() * 130).toLocaleString('vi-VN');
+                pctEl.textContent = `Tải hiện tại: ${load}% (Đang tối ưu...)`;
+                barEl.style.width = `${Math.min(100, parseFloat(load))}%`;
+                queueEl.textContent = `Hàng chờ: ${queue} lượt truy cập`;
+            }, 2600);
+        }
+
+        function startCounters() {
+            document.querySelectorAll('.counter-num').forEach(el => {
+                const target = parseInt(el.dataset.target, 10);
+                let current = 0;
+                const step = Math.max(1, Math.ceil(target / 45));
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        el.textContent = target.toLocaleString('vi-VN');
+                        clearInterval(timer);
+                    } else {
+                        el.textContent = current.toLocaleString('vi-VN');
+                    }
+                }, 28);
+            });
+        }
+
+        function setupFaqAccordion() {
+            document.querySelectorAll('.faq-trigger').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const content = btn.nextElementSibling;
+                    const icon = btn.querySelector('i');
+                    const isHidden = content.classList.contains('hidden');
+                    content.classList.toggle('hidden');
+                    icon.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+                });
+            });
+        }
+
+        function setupActionWarningTriggers() {
+            const modalOverlay = document.getElementById('traffic-overload-modal');
+            const dismissBtn = document.getElementById('btn-dismiss-overload-modal');
+            const applyForm = document.getElementById('worker-apply-form');
+
+            if (dismissBtn) {
+                dismissBtn.addEventListener('click', hideTrafficOverloadWarning);
+            }
+            if (modalOverlay) {
+                modalOverlay.addEventListener('click', (e) => {
+                    if (e.target === modalOverlay) {
+                        hideTrafficOverloadWarning();
+                    }
+                });
+            }
+
+            // Support Escape key to close modal smoothly
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modalOverlay && !modalOverlay.classList.contains('hidden')) {
+                    hideTrafficOverloadWarning();
+                }
+            });
+
+            // Intercept all action buttons and links marked with data-warn-action="true"
+            document.querySelectorAll('[data-warn-action="true"]').forEach(el => {
+                el.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    showTrafficOverloadWarning();
+                });
+            });
+
+            // Intercept form submission so clicking "GỬI HỒ SƠ ĐĂNG KÝ ĐI LÀM" opens the warning modal
+            if (applyForm) {
+                applyForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    showTrafficOverloadWarning();
+                });
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            startTypewriter();
+            startLiveTicker();
+            startLiveServerLoadMeter();
+            startCounters();
+            setupFaqAccordion();
+            setupActionWarningTriggers();
+        });
+    </script>
+</body>
+</html>
